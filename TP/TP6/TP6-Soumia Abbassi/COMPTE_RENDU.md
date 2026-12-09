@@ -206,16 +206,18 @@ Une image Docker peut être partagée. Pour éviter de divulguer les secrets, la
 
 Docker ajoute un environnement d'exécution reproductible avec Python, les bibliothèques et le code applicatif. Il fournit également une méthode standard pour lancer l'API et l'interface, gérer leurs ports, leurs volumes et leur réseau.
 
+
 ## 8. Le rendu Git
 
 - Branche personnelle : `tp6-soumia`.
-- Commit initial : `cbabcaf`.
 - Dossier du rendu : `TP/TP6/TP6-Soumia Abbassi/`.
-- Fichiers rendus : Dockerfile, .dockerignore, requirements-docker.txt, compose.yaml, COMPTE_RENDU.md, ui/app.py et docs/adr/005-image-docker.md.
-- Lien de la pull request : non encore créée.
-- Le tag `tp6` existe sur GitHub : non vérifié à ce stade.
-- `git status` avant le commit : les fichiers .env, models/ et data/*.csv n'apparaissaient pas dans les éléments non suivis affichés.
-- Seuls les sept fichiers personnels ont été ajoutés au commit, sans données ni secrets.
+- Lien de la pull request : https://github.com/Soumia191/comptage-vehicules-yolo/pull/12
+- Pull request : fusionnée dans `main`.
+- Commit de fusion : `3fe58a7`.
+- Le tag `tp6` existe sur GitHub : oui.
+- `git status` avant le commit : `.env`, `models/` et `data/*.csv` n'apparaissaient pas dans les fichiers sélectionnés.
+- Seuls les sept fichiers du rendu individuel ont été ajoutés, sans secrets ni données locales.
+
 
 ## 9. Ce qui reste flou
 
