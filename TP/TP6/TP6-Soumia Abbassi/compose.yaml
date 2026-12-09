@@ -1,0 +1,55 @@
+
+# TP6 — MaintAI avec Docker Compose
+# Deux services : API FastAPI et interface Streamlit.
+# Démarrer : docker compose up -d --build
+# Arrêter : docker compose down
+
+services:
+  api:
+    # Construire l'image à partir du Dockerfile du TP6.
+    build: .
+    image: maintai:0.4.0
+
+    # Charger la clé API sans l'intégrer dans l'image.
+    env_file: .env
+
+    # Port Windows 8001 -> port Docker 8000.
+    # Le port 8000 du PC est déjà utilisé par E2S.
+    ports:
+      - "8001:8000"
+
+    # Monter le modèle entraîné en lecture seule.
+    volumes:
+      - ./models:/app/models:ro
+
+  ui:
+    # Réutiliser la même image pour Streamlit.
+    image: maintai:0.4.0
+
+    # Lancer Streamlit avec Python.
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - ui/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+
+    # Depuis le conteneur UI, l'API s'appelle "api".
+    environment:
+      MAINTAI_API_URL: http://api:8000
+
+    # Port Windows 8502 -> port Docker 8501.
+    # Le port 8501 du PC est déjà utilisé par un autre projet.
+    ports:
+      - "8502:8501"
+
+    # Monter les données pour l'affichage dans Streamlit.
+    volumes:
+      - ./data:/app/data:ro
+
+    # Démarrer l'API avant l'interface.
+    depends_on:
+      - api
