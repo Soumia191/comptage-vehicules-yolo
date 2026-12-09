@@ -1,0 +1,25 @@
+
+# Environnements et fichiers temporaires
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.git/
+dist/
+build/
+*.egg-info/
+tests/
+
+# Données et modèles : montés dans le conteneur
+data/
+models/
+
+# Secrets : jamais intégrés à l'image Docker
+.env
+
+# Fichiers MLflow
+mlflow.db
+mlruns/
+
+# Cache DVC
+.dvc/
