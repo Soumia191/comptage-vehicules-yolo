@@ -208,9 +208,14 @@ Docker ajoute un environnement d'exécution reproductible avec Python, les bibli
 
 ## 8. Le rendu Git
 
-- Lien de la pull request : **à compléter après création de la PR**.
-- Le tag `tp6` existe sur GitHub : **à vérifier après la fusion**.
-- `git status` avant le commit : `.env`, `models/` ou `data/*.csv` apparaissaient-ils ? **À vérifier avant le commit**.
+- Branche personnelle : `tp6-soumia`.
+- Commit initial : `cbabcaf`.
+- Dossier du rendu : `TP/TP6/TP6-Soumia Abbassi/`.
+- Fichiers rendus : Dockerfile, .dockerignore, requirements-docker.txt, compose.yaml, COMPTE_RENDU.md, ui/app.py et docs/adr/005-image-docker.md.
+- Lien de la pull request : non encore créée.
+- Le tag `tp6` existe sur GitHub : non vérifié à ce stade.
+- `git status` avant le commit : les fichiers .env, models/ et data/*.csv n'apparaissaient pas dans les éléments non suivis affichés.
+- Seuls les sept fichiers personnels ont été ajoutés au commit, sans données ni secrets.
 
 ## 9. Ce qui reste flou
 
