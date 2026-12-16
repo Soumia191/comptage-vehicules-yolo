@@ -1,3 +1,3 @@
-"""MaintAI : prédiction de panne à partir de relevés de capteurs."""
+﻿"""MaintAI : prÃ©diction de panne Ã  partir de relevÃ©s de capteurs."""
 
-__version__ = "0.5.0"
+__version__ = "0.5.1"
