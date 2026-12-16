@@ -5,7 +5,7 @@
 **Établissement :** EMSI Anfa
 **Date :** 16 décembre 2026
 
-> Ce compte rendu distingue les opérations réalisées et vérifiées localement des opérations GitHub ou de déploiement qui restent à exécuter. Aucun résultat distant n'est inventé.
+> Ce compte rendu présente les résultats vérifiés localement et sur GitHub Actions le 16 décembre 2026. Les opérations GHCR et de déploiement distant non effectuées sont signalées explicitement.
 
 ---
 
@@ -28,7 +28,7 @@ TP/TP7/TP7-Soumia-Abbassi/
 **Dernière ligne de `python -m pytest` après la mise en place :**
 
 ```text
-50 passed, 4 warnings in 41.90s
+50 passed, 4 warnings in 32.38s
 ```
 
 La vérification de Ruff a également été exécutée localement :
@@ -41,7 +41,7 @@ La vérification de Ruff a également été exécutée localement :
 All checks passed!
 ```
 
-Les quatre avertissements de pytest n'ont pas empêché la réussite des 50 tests. Ces résultats concernent le poste de développement Windows, pas encore un runner GitHub Actions.
+Les quatre avertissements de pytest n'ont pas empêché la réussite des 50 tests. Ces résultats concernent le poste de développement Windows. Le workflow GitHub Actions a également réussi sur son runner Ubuntu (voir section 2).
 
 ## 2. Sprint 1 : le fichier `ci.yml`
 
@@ -109,15 +109,17 @@ jobs:
 
 Le workflow installe les dépendances Python, exécute Ruff, génère un jeu de données, entraîne le modèle, lance pytest et dépose les artefacts. Le job `image` dépend de la réussite du job `test`. La commande de publication GHCR n'est exécutée que pour un tag commençant par `v`.
 
-**Premier run de la Pull Request :**
+**Premier run de la Pull Request #19 :**
 
 | Question | Réponse constatée |
 |---|---|
-| Lien du run (onglet Actions) | Aucun : Pull Request non créée |
-| Durée | Non mesurée : run non exécuté |
-| Étape en échec | Non applicable : aucun run distant |
-| Étapes et job « skipped » | Non observés ; aucun journal GitHub Actions disponible |
-| Tests en échec (journal de l'étape rouge) | Non applicable ; 50 tests réussis localement |
+| Lien du run (onglet Actions) | [Workflow CI de la PR #19](https://github.com/Soumia191/comptage-vehicules-yolo/pull/19/checks) (l'URL individuelle du run n'a pas été relevée) |
+| Durée | Job `test` : **1 min 35 s** ; job `image` : **49 s**. Durée totale exacte du workflow non relevée. |
+| Étape en échec | **Aucune** dans le run observé : les deux jobs ont réussi. |
+| Étapes et job « skipped » | Dans le job `image`, l'étape **« Publier l'image (tags v* seulement) »** est marquée « skipped » : il s'agit d'une Pull Request, pas d'un tag `v*`. Aucun job entier n'a été observé « skipped ». |
+| Tests en échec (journal de l'étape rouge) | **Aucun** ; l'étape `python -m pytest` a réussi sur GitHub Actions. Localement : 50 tests réussis, 4 avertissements. |
+
+**Résultats confirmés sur GitHub Actions :** le job `test` a réussi (installation des dépendances, Ruff, génération du dataset, entraînement et pytest). Le job `image` a réussi et `docker build -t maintai:ci .` s'est terminé avec succès en **46 secondes**. L'artefact **`maintai-modele` (45,5 Ko)** a été produit. Aucune image n'a été publiée sur GHCR lors de cette Pull Request.
 
 **Piège : que se passe-t-il si `ci.yml` reste dans `TP/TP7/.github/workflows/` ? Pourquoi ?**
 
@@ -127,7 +129,7 @@ GitHub Actions recherche les workflows dans `.github/workflows/` **à la racine 
 
 Une Pull Request rouge signifie qu'au moins un contrôle requis a échoué. La fusion pourrait introduire des erreurs, des régressions ou un projet qui ne se construit plus. Il faut analyser les journaux, corriger les problèmes et relancer les vérifications avant de fusionner.
 
-**Statut du Sprint 1 :** configuration préparée, dépendance Ruff vérifiée dans `requirements.txt` (`ruff==0.17.4`), et contrôles locaux réussis. La réussite du workflow sur GitHub reste à confirmer.
+**Statut du Sprint 1 :** workflow placé au bon endroit, dépendance Ruff vérifiée dans `requirements.txt` (`ruff==0.17.4`), tests locaux réussis et **jobs GitHub Actions `test` et `image` tous deux verts sur la Pull Request #19**.
 
 ## 3. Sprint 2 : surveiller
 
@@ -171,7 +173,7 @@ Les valeurs 0 et 1 sont des **codes de sortie attendus** selon les conditions de
 
 **Environnement local :** API `http://localhost:8001` ; interface Streamlit `http://localhost:8502` afin de ne pas entrer en conflit avec les autres conteneurs Docker du poste.
 
-**Run GitHub Actions après le Sprint 2 :** non exécuté, faute de push et de Pull Request à ce stade.
+**Run GitHub Actions après le Sprint 2 :** déclenché par la Pull Request #19 ; jobs `test` et `image` réussis. L'étape de publication GHCR a été ignorée conformément à la condition `v*`.
 
 ## 4. Sprint 3 : publier et déployer
 
@@ -251,15 +253,16 @@ Le niveau **surveillance des données et du modèle** est le plus pertinent. La 
 
 ## 8. Le rendu Git
 
-- **Branche locale :** `tp7-soumia`.
-- **Lien de la Pull Request :** non créée ; aucun lien disponible.
-- **La CI est-elle verte sur la Pull Request ?** Non vérifié ; aucune Pull Request ni exécution GitHub Actions.
-- **Le tag `tp7` existe-t-il sur GitHub ?** Non vérifié à distance ; aucun tag n'a été créé pendant cette préparation.
-- **`git status` avant le commit :** les éléments `.env`, `models/`, `logs/`, `data/sensors.csv`, `.venv/` et `mlruns/` apparaissent comme **ignorés** (`!!`) dans `git status --short --ignored -- .` ; ils ne font pas partie du rendu simulé.
-- **Fichiers prévus pour le rendu :** code `maintai/`, tests `tests/`, interface `ui/`, pages `web/`, Dockerfile et fichiers Compose, dépendances, `COMPTE_RENDU.md`, `docs/adr/006-deploiement.md`, et le workflow racine `.github/workflows/ci.yml`.
-- **Autres TP :** les dossiers TP5 et TP6 étaient visibles comme non suivis, mais absents de la sélection `git add --dry-run -- . ../../../.github/workflows/ci.yml`.
-- **État du dépôt :** sélection vérifiée en simulation uniquement ; pas de `git add` réel, de commit ou de push lors de cette phase.
+- **Branche :** `tp7-soumia` (publiée sur GitHub).
+- **Commit :** `05a96b1` — `TP7 Soumia Abbassi - CI monitoring et deploiement`.
+- **Lien de la Pull Request :** https://github.com/Soumia191/comptage-vehicules-yolo/pull/19
+- **La CI est-elle verte sur la Pull Request ?** **Oui** : les deux jobs `test` (1 min 35 s) et `image` (49 s) sont verts d'après les captures GitHub Actions.
+- **Le tag `tp7` existe-t-il sur GitHub ?** Non vérifié ; aucun tag `tp7` n'a été créé dans cette procédure. Ne pas confondre ce tag éventuel avec les tags de publication `v*`.
+- **`git status` avant le commit :** les éléments `.env`, `models/`, `logs/`, `data/sensors.csv`, `.venv/` et `mlruns/` sont apparus comme **ignorés** (`!!`) dans `git status --short --ignored -- .` ; ils n'ont pas été ajoutés au commit.
+- **Contenu du rendu :** 49 fichiers, dont `maintai/`, `tests/`, `ui/`, `web/`, Dockerfile et fichiers Compose, dépendances, `COMPTE_RENDU.md`, `docs/adr/006-deploiement.md` et le workflow racine `.github/workflows/ci.yml`.
+- **Autres TP :** TP5 et TP6 n'ont pas été inclus dans les 49 fichiers du commit.
+- **État Git :** commit créé sur `tp7-soumia` et branche publiée ; Pull Request #19 créée mais **non fusionnée** dans `main`.
 
 ## 9. Ce qui reste flou / ce qui reste à valider
 
-Les outils de surveillance fonctionnent sur le poste de développement et le code a passé 50 tests ainsi que Ruff. Il reste à exécuter la CI sur GitHub et à relever le lien, la durée, les étapes et les éventuels échecs du premier run. Il reste également à publier une véritable image versionnée sur GHCR, transférer les artefacts sur un autre PC, vérifier la disponibilité, réaliser les simulations et la détection de dérive sur ce PC, puis mesurer une mise à jour et un retour arrière réels. Ces résultats ne sont pas encore disponibles et ne sont donc pas présentés comme accomplis.
+Les outils de surveillance fonctionnent sur le poste de développement et le code a passé 50 tests ainsi que Ruff. La Pull Request #19 a déclenché GitHub Actions : les jobs `test` et `image` ont réussi, et l’artefact du modèle a été créé. Il reste à relever l’URL individuelle du run si elle est exigée, à publier une image versionnée sur GHCR avec un tag `v*`, à transférer les artefacts sur un autre PC, à vérifier les services et les simulations sur ce PC, puis à mesurer une mise à jour et un retour arrière réels. La Pull Request n’a pas été fusionnée. Ces opérations restantes ne sont pas déclarées comme réalisées.
