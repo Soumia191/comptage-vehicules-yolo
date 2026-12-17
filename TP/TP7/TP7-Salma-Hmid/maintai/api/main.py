@@ -2,7 +2,8 @@
 
 Lancement : uvicorn maintai.api.main:app --reload
 """
-import time  # noqa: F401  (sprint 2)
+
+import time
 from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
@@ -12,7 +13,7 @@ from maintai import __version__
 from maintai.api.schemas import HealthOut, PredictionOut, SensorReading
 from maintai.api.security import require_api_key
 from maintai.config import get_settings
-from maintai.monitoring import RequestStats, log_prediction, logger  # noqa: F401  (sprint 2)
+from maintai.monitoring import RequestStats, log_prediction, logger
 from maintai.predict import Predictor
 
 state: dict = {}
@@ -21,11 +22,11 @@ stats = RequestStats()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Le modèle est chargé une seule fois, au démarrage, et non à chaque requête
+    # Le modèle est chargé une seule fois, au démarrage.
     try:
         state["predictor"] = Predictor.load(get_settings())
     except FileNotFoundError:
-        state["predictor"] = None  # l'API démarre quand même ; /health le signale
+        state["predictor"] = None  # L'API démarre quand même ; /health le signale.
     yield
     state.clear()
 
@@ -44,13 +45,21 @@ app.add_middleware(
 )
 
 
-
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
-    """Chaque requête : une ligne dans le journal et un passage dans les compteurs."""
-    # TODO sprint 2 : mesurer la durée de call_next avec time.perf_counter(), en millisecondes,
-    #   l'ajouter aux compteurs (stats.record) et écrire la ligne « GET /health 200 0.7 ms » (logger.info)
+    """Journalise chaque requête et met à jour les compteurs."""
+    started = time.perf_counter()
     response = await call_next(request)
+    duration_ms = (time.perf_counter() - started) * 1000
+
+    stats.record(response.status_code, duration_ms)
+    logger.info(
+        "%s %s %d %.1f ms",
+        request.method,
+        request.url.path,
+        response.status_code,
+        duration_ms,
+    )
     return response
 
 
@@ -64,7 +73,7 @@ def health() -> HealthOut:
 
 @app.get("/stats")
 def get_stats() -> dict:
-    """Compteurs depuis le démarrage : nombre de requêtes, erreurs 5xx, durée moyenne."""
+    """Renvoie les compteurs de requêtes depuis le démarrage."""
     return stats.summary()
 
 
@@ -76,8 +85,10 @@ def predict(reading: SensorReading) -> PredictionOut:
             status_code=503,
             detail="Modèle non chargé : lancez python -m maintai.train puis redémarrez l'API",
         )
-    result = predictor.predict(reading.model_dump())
-    # TODO sprint 2 : écrire le relevé et le résultat dans le journal (log_prediction, settings.predictions_log)
+
+    reading_data = reading.model_dump()
+    result = predictor.predict(reading_data)
+    log_prediction(get_settings().predictions_log, reading_data, result)
     return PredictionOut(**result)
 
 
