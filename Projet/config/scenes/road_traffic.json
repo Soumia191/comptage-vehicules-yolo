@@ -1,0 +1,30 @@
+{
+  "name": "road_traffic",
+  "videos": [
+    "road_traffic",
+    "Road traffic video for object recognition (online-video-cutter.com)"
+  ],
+  "description": "Autoroute 2x3 voies filmée depuis un pont (vidéo YouTube « Road traffic video for object recognition »). Chaussée de droite : véhicules qui viennent vers la caméra (approche) ; chaussée de gauche : véhicules qui s'éloignent (depart). Pas de feu ; vitesse désactivée faute d'étalonnage.",
+  "anchor": "bottom_center",
+  "counting_lines": [
+    {
+      "id": "L1",
+      "p1": [
+        0.0,
+        0.75
+      ],
+      "p2": [
+        1.0,
+        0.75
+      ],
+      "pos_name": "approche",
+      "neg_name": "depart"
+    }
+  ],
+  "stop_line": null,
+  "traffic_light": {
+    "mode": "none"
+  },
+  "homography": null,
+  "speed_limit_kmh": null
+}

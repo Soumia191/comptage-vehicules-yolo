@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+outputs/*
+!outputs/.gitkeep
+reports/*
+!reports/demo/
+models/*.pt
+models/*_openvino_model/
+data/videos/uploads/
+data/synthetic/
+*_h264.mp4
+# fine-tuning : images, jeux de données et entraînements (volumineux)
+data/finetune/
+data/public/
+runs/
+# secrets : clé API OpenAI (ne jamais versionner)
+.streamlit/secrets.toml
+.env
