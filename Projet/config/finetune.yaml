@@ -1,0 +1,77 @@
+# Fine-tuning de YOLO sur des véhicules « locaux » (Casablanca).
+# Utilisé par scripts/extract_frames.py, autolabel.py, build_dataset.py et train_finetune.py.
+
+# Classes du modèle fine-tuné. L'ORDRE donne les identifiants YOLO (0, 1, 2…).
+classes: [voiture, moto, bus, camion, triporteur]
+
+# Correspondance « nom de classe d'une source » -> classe du projet.
+# Les noms sont comparés en minuscules, espaces/tirets remplacés par « _ ».
+# null = boîte supprimée (objet hors périmètre : piéton, vélo…).
+mapping:
+  # Noms du projet (annotations faites à la main dans CVAT / Label Studio)
+  voiture: voiture
+  moto: moto
+  bus: bus
+  camion: camion
+  triporteur: triporteur
+  petit_taxi: voiture          # à séparer en classe propre si la décision en a besoin
+  grand_taxi: voiture
+  # COCO (pré-annotation par un modèle pré-entraîné)
+  car: voiture
+  motorcycle: moto
+  truck: camion
+  person: null
+  bicycle: null
+  # UA-DETRAC (attribut vehicle_type)
+  van: voiture
+  others: camion
+  # MIO-TCD (localisation)
+  articulated_truck: camion
+  single_unit_truck: camion
+  pickup_truck: voiture        # véhicule léger pour un comptage de trafic
+  work_van: voiture
+  motorized_vehicle: voiture
+  non_motorized_vehicle: null
+  pedestrian: null
+  # Dhaka-AI / jeux d'Asie du Sud (Roboflow)
+  three_wheelers_(cng): triporteur
+  three_wheelers: triporteur
+  auto_rickshaw: triporteur
+  rickshaw: triporteur
+  human_hauler: triporteur
+  motorbike: moto
+  scooter: moto
+  suv: voiture
+  minivan: voiture
+  pickup: voiture
+  taxi: voiture
+  policecar: voiture
+  ambulance: camion
+  army_vehicle: camion
+  garbagevan: camion
+  minibus: bus
+  wheelbarrow: null
+  # VisDrone2019-DET (drone, 14 villes de Chine) ; « ignored regions » et « others » sont masqués
+  tricycle: triporteur
+  awning_tricycle: triporteur
+  motor: moto
+  people: null
+
+# Construction du jeu de données
+dataset:
+  val_ratio: 0.2              # part des GROUPES (vidéos / séquences) mis en validation
+  seed: 42
+  every_s: 1.0                # extraction : une image par seconde de vidéo
+  ua_detrac_stride: 10        # UA-DETRAC : une image sur 10 (images consécutives quasi identiques)
+  manifest: annotations/manifest.csv   # les vidéos « test » ne servent JAMAIS à l'entraînement
+
+# Entraînement (Ultralytics)
+train:
+  model: yolo26n.pt           # point de départ (poids pré-entraînés COCO)
+  epochs: 50
+  imgsz: 640
+  batch: 16                   # baisser à 8 si la mémoire du GPU est insuffisante
+  patience: 15                # arrêt anticipé si la validation ne progresse plus
+  device: auto                # auto = GPU 0 s'il existe, sinon CPU
+  workers: 4                  # 0 conseillé sous Windows en cas d'erreur de multiprocessing
+  project: runs/finetune

@@ -1,0 +1,5 @@
+video,line_id,direction,class_name,timestamp_s
+demo_parking,L1,montant,voiture,6.32
+demo_parking,L1,descendant,voiture,16.56
+demo_parking,L1,montant,voiture,16.72
+demo_parking,L1,descendant,voiture,26.64

@@ -1,0 +1,5 @@
+video,condition,split
+demo_parking,jour,test
+demo_carrefour_feu,jour,test
+demo_autoroute,jour,reglage
+road_traffic,jour,reglage

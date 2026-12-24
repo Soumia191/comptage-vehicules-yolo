@@ -1,0 +1,16 @@
+{
+  "name": "demo_carrefour_feu",
+  "description": "Carrefour à feux filmé depuis le trottoir (Pexels 3777654, German Korb). Deux sens : approche (vers la caméra, à gauche) et départ (vers le carrefour, à droite). Le feu des voies de départ est rouge pendant toute la vidéo ; homographie estimée (2 voies de 3,5 m, pointillés de 12 m).",
+  "anchor": "bottom_center",
+  "counting_lines": [
+    {"id": "L1_approche", "p1": [0.0, 0.70], "p2": [0.46, 0.70], "pos_name": "approche", "neg_name": "depart"},
+    {"id": "L2_depart", "p1": [0.13, 0.86], "p2": [0.70, 0.86], "pos_name": "approche", "neg_name": "depart"}
+  ],
+  "stop_line": {"id": "arret", "p1": [0.56, 0.63], "p2": [0.86, 0.63], "pos_name": "approche", "neg_name": "depart", "violation_direction": "neg"},
+  "traffic_light": {"mode": "hsv", "roi": [0.730, 0.305, 0.748, 0.340], "smoothing_frames": 7},
+  "homography": {
+    "image_points": [[0.395, 0.73], [0.752, 0.73], [0.6955, 0.86], [0.126, 0.86]],
+    "world_points": [[0.0, 0.0], [7.0, 0.0], [7.0, 24.0], [0.0, 24.0]]
+  },
+  "speed_limit_kmh": null
+}
