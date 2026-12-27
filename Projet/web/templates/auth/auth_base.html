@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | TrafficVision AI</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="preload" href="{{ url_for('static', filename='vendor/barlow/barlow-condensed-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<div class="auth-wrap">
+  <section class="auth-side">
+    <a class="tv-brand" href="{{ url_for('main.home') }}">
+      <span class="tv-brand-mark"><i class="bi bi-stoplights"></i></span>
+      <span><span class="tv-brand-name d-block">TrafficVision AI</span><span class="tv-brand-sub">Comptage et sécurité routière</span></span>
+    </a>
+    <div>
+      <h2>De la caméra de carrefour aux données de trafic.</h2>
+      <div class="lane-rule"></div>
+      <p class="mb-0">Comptage des véhicules par classe et par sens, vitesses et franchissements au feu rouge,
+        à partir d'une vidéo enregistrée ou d'une caméra en direct.</p>
+      <ul>
+        <li><i class="bi bi-check2-circle"></i><span>Comptages par tranches de 15 minutes, exportables en CSV</span></li>
+        <li><i class="bi bi-check2-circle"></i><span>Webcam ou caméra IP analysée en direct</span></li>
+        <li><i class="bi bi-check2-circle"></i><span>Alertes avec clip, validées par un opérateur</span></li>
+      </ul>
+    </div>
+    <div class="foot">EMSI Casablanca, filière Intelligence artificielle et Data science</div>
+  </section>
+  <section class="auth-form">
+    <div class="auth-card">
+      {% include "partials/_flash.html" %}
+      {% block content %}{% endblock %}
+    </div>
+  </section>
+</div>
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import kpi, status_badge, alert_badge, empty, csrf %}
+{% block title %}Analyse #{{ analysis.id }}{% endblock %}
+{% block breadcrumb %}<ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.analyses') }}">Mes analyses</a></li><li class="breadcrumb-item active">#{{ analysis.id }}</li></ol>{% endblock %}
+{% block heading %}{{ analysis.video.original_name|truncate(60, True) }} {{ status_badge(analysis) }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div class="text-muted small">
+    Scène <strong>{{ analysis.scene.label }}</strong>, {{ ('YOLO, modèle ' ~ analysis.weights) if (analysis.method == 'yolo' and analysis.weights) else ('YOLO' if analysis.method == 'yolo' else 'baseline MOG2') }},
+    lancée le {{ analysis.created_at|dt }}{% if current_user.is_admin and analysis.owner != current_user %} par <strong>{{ analysis.owner.full_name }}</strong>{% endif %}
+  </div>
+  <div class="page-actions">
+    {% if analysis.status == 'terminee' %}
+    <a class="btn btn-outline-secondary" href="{{ url_for('assistant.index', contexte='analyse:' ~ analysis.id) }}"><i class="bi bi-chat-square-text me-1"></i>Interroger l'assistant</a>
+    <div class="dropdown">
+      <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-download me-1"></i>Exporter</button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        {% for kind, label in [('evenements', 'Franchissements (events.csv)'), ('comptages', 'Comptages 15 min (counts_15min.csv)'), ('alertes', 'Alertes (violations.csv)')] %}
+        {% if files.get(kind) %}<li><a class="dropdown-item" href="{{ url_for('main.download_file', analysis_id=analysis.id, kind=kind) }}">{{ label }}</a></li>{% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if analysis.status == 'terminee' %}
+    <a class="btn btn-outline-secondary" href="{{ url_for('main.calibrate_analysis', analysis_id=analysis.id) }}"><i class="bi bi-rulers me-1"></i>Calibrer la vitesse</a>
+    {% endif %}
+    {% if analysis.status == 'erreur' %}
+    <form method="post" action="{{ url_for('main.rerun_analysis', analysis_id=analysis.id) }}">{{ csrf() }}
+      <button class="btn btn-primary" type="submit"><i class="bi bi-arrow-repeat me-1"></i>Relancer</button></form>
+    {% endif %}
+    {% if analysis.status != 'en_cours' %}
+    <form method="post" action="{{ url_for('main.delete_analysis', analysis_id=analysis.id) }}" data-confirm="Supprimer définitivement cette analyse et ses résultats ?">{{ csrf() }}
+      <button class="btn btn-outline-danger" type="submit"><i class="bi bi-trash me-1"></i>Supprimer</button></form>
+    {% endif %}
+  </div>
+</div>
+
+{% if analysis.status in ('en_attente', 'en_cours') %}
+<div class="card mb-4" data-poll-url="{{ url_for('main.api_status', analysis_id=analysis.id) }}">
+  <div class="card-body py-4">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <div class="spinner-border text-primary" role="status"></div>
+      <div><div class="fw-semibold" data-progress-label>{{ analysis.status_label }}{% if analysis.status == 'en_cours' %} — {{ analysis.progress }} %{% endif %}</div>
+        <div class="small text-muted">{{ "L'analyse démarrera dès que les analyses précédentes seront terminées." if analysis.status == 'en_attente' else "Détection, suivi et comptage image par image. La page se met à jour automatiquement." }}</div></div>
+    </div>
+    <div class="progress"><div class="progress-bar progress-bar-striped progress-bar-animated" style="width: {{ analysis.progress }}%" aria-valuenow="{{ analysis.progress }}" aria-valuemin="0" aria-valuemax="100"></div></div>
+  </div>
+</div>
+{% elif analysis.status == 'erreur' %}
+<div class="alert alert-danger"><strong>L'analyse a échoué.</strong><br><code class="text-danger">{{ analysis.error_message }}</code></div>
+{% endif %}
+
+{% if analysis.status == 'terminee' %}
+<div class="kpi-strip mb-4">
+  {{ kpi('car-front', 'blue', analysis.n_events, 'Véhicules comptés') }}
+  {{ kpi('exclamation-triangle', 'orange', analysis.n_violations, 'Alertes produites') }}
+  {% set approx = charts.speed_mode == 'approximative' %}
+  {{ kpi('speedometer', 'green', (('≈ ' if approx else '') ~ charts.speed_stats.median ~ ' km/h') if charts.speed_stats else '—', 'Vitesse médiane' ~ (' (approx.)' if approx else '')) }}
+  {{ kpi('cpu', 'navy', ('%.1f'|format(analysis.processing_fps) ~ ' img/s') if analysis.processing_fps else '—', 'Débit de traitement') }}
+</div>
+{% if charts.speed_mode != 'calibree' %}
+<div class="alert alert-light border d-flex flex-wrap align-items-center gap-2 mb-4">
+  <i class="bi bi-rulers"></i>
+  <span class="flex-grow-1">{% if charts.speed_mode == 'approximative' %}<strong>Vitesses approximatives</strong> : caméra non calibrée, vitesse donnée seulement pour les véhicules vus de côté ou de dessus.{% else %}<strong>Pas de vitesse</strong> : la caméra n'est pas calibrée.{% endif %}
+    Calibrez-la en 4 clics pour obtenir la vitesse exacte de tous les véhicules.</span>
+  <a class="btn btn-sm btn-primary" href="{{ url_for('main.calibrate_analysis', analysis_id=analysis.id) }}">Calibrer la vitesse</a>
+</div>
+{% endif %}
+
+<div class="row g-4 mb-4">
+  <div class="col-xl-7">
+    <div class="card h-100">
+      <div class="card-header">Vidéo annotée</div>
+      <div class="card-body">
+        {% if has_video %}
+        <video class="video-frame" controls preload="metadata" src="{{ url_for('main.annotated_video', analysis_id=analysis.id) }}"></video>
+        {% else %}{{ empty('film', "Vidéo annotée non produite pour cette analyse.") }}{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-5">
+    <div class="card h-100">
+      <div class="card-header">Détails</div>
+      <div class="card-body">
+        <dl class="meta-list">
+          <dt>Vidéo</dt><dd>{{ analysis.video.original_name }}</dd>
+          <dt>Format</dt><dd>{{ analysis.video.width }}×{{ analysis.video.height }}, {{ analysis.video.fps }} img/s</dd>
+          <dt>Durée</dt><dd>{{ analysis.video.duration_s|duree }}</dd>
+          <dt>Scène</dt><dd>{{ analysis.scene.label }}</dd>
+          <dt>Comptage</dt><dd>{{ 'Sans ligne : chaque véhicule en mouvement, toute l\'image' if analysis.scene.is_generic else 'Franchissement des lignes de la scène' }}</dd>
+          <dt>Méthode</dt><dd>{{ 'YOLO26 + ByteTrack' if analysis.method == 'yolo' else 'Baseline MOG2' }}</dd>
+          {% if analysis.weights %}<dt>Modèle</dt><dd>{{ analysis.weights }}</dd>{% endif %}
+          <dt>Images analysées</dt><dd>{{ 'toutes' if analysis.stride == 1 else '1 sur ' ~ analysis.stride }}</dd>
+          <dt>Temps de calcul</dt><dd>{{ analysis.duration_s|duree }}</dd>
+          <dt>Terminée le</dt><dd>{{ analysis.finished_at|dt }}</dd>
+          {% if charts.speed_stats %}<dt>Vitesses</dt><dd>{{ charts.speed_stats.p10 }}–{{ charts.speed_stats.p90 }} km/h (10e–90e centile, {{ charts.speed_stats.n }} véhicules){% if charts.speed_mode == 'approximative' %}, <strong>approximatives</strong> : caméra non calibrée, seulement pour les véhicules vus de côté ou de dessus{% endif %}</dd>{% endif %}
+        </dl>
+        {% if analysis.scene.description %}<p class="small text-muted mt-3 mb-0">{{ analysis.scene.description }}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-4"><div class="card h-100"><div class="card-header">Par classe</div><div class="card-body"><div class="chart-box sm">
+    <canvas data-chart="doughnut" data-labels='{{ charts.classes['labels']|tojson }}' data-values='{{ charts.classes['values']|tojson }}'></canvas></div></div></div></div>
+  <div class="col-lg-8"><div class="card h-100"><div class="card-header">Chronologie des passages <span class="sub ms-1">véhicules par tranche de 10 s</span></div><div class="card-body"><div class="chart-box sm">
+    <canvas data-chart="line" data-label="Véhicules" data-labels='{{ charts.timeline['labels']|tojson }}' data-values='{{ charts.timeline['values']|tojson }}'></canvas></div></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Par ligne et par sens</div><div class="card-body"><div class="chart-box sm">
+    <canvas data-chart="bar" data-horizontal="1" data-label="Véhicules" data-color="#18212d" data-labels='{{ charts.directions['labels']|tojson }}' data-values='{{ charts.directions['values']|tojson }}'></canvas></div></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Distribution des vitesses <span class="sub ms-1">km/h</span></div><div class="card-body"><div class="chart-box sm">
+    <canvas data-chart="bar" data-label="Véhicules" data-color="#17804f" data-labels='{{ charts.speeds['labels']|tojson }}' data-values='{{ charts.speeds['values']|tojson }}'></canvas></div></div></div></div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-xl-5">
+    <div class="card h-100">
+      <div class="card-header">Comptages par ligne, sens et classe</div>
+      {% if counts %}
+      <div class="table-responsive"><table class="table table-sm">
+        <thead><tr><th>Ligne</th><th>Sens</th><th>Classe</th><th class="text-end">Véhicules</th></tr></thead>
+        <tbody>{% for r in counts %}<tr><td>{{ r.line }}</td><td>{{ r.direction }}</td><td>{{ r.class_name }}</td><td class="text-end fw-semibold">{{ r.count }}</td></tr>{% endfor %}</tbody>
+        <tfoot><tr><th colspan="3">Total</th><th class="text-end">{{ counts|sum(attribute='count') }}</th></tr></tfoot>
+      </table></div>
+      {% else %}<div class="card-body">{{ empty('car-front', 'Aucun franchissement détecté.') }}</div>{% endif %}
+    </div>
+  </div>
+  <div class="col-xl-7">
+    <div class="card h-100">
+      <div class="card-header">Comptages par tranche de 15 minutes</div>
+      {% if intervals %}
+      {% set classes = intervals|map(attribute='classes')|map('list')|sum(start=[])|unique|list %}
+      <div class="table-responsive"><table class="table table-sm">
+        <thead><tr><th>Tranche</th><th>Ligne</th><th>Sens</th>{% for c in classes %}<th class="text-end">{{ c }}</th>{% endfor %}<th class="text-end">Total</th></tr></thead>
+        <tbody>{% for r in intervals %}<tr><td>{{ r.tranche }}</td><td>{{ r.line }}</td><td>{{ r.direction }}</td>
+          {% for c in classes %}<td class="text-end">{{ r.classes.get(c, 0) }}</td>{% endfor %}<td class="text-end fw-semibold">{{ r.total }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="card-body">{{ empty('table', 'Aucun comptage agrégé.') }}</div>{% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card" id="alertes">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>Alertes <span class="sub ms-1">à valider par un opérateur, le système ne sanctionne rien</span></span>
+    <span class="badge text-bg-light border">{{ analysis.alerts|length }}</span>
+  </div>
+  {% if analysis.alerts %}
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>#</th><th>Type</th><th>Instant</th><th>Véhicule</th><th>Vitesse</th><th>Remarque</th><th>Statut</th><th class="text-end">Décision</th></tr></thead>
+    <tbody>
+    {% for al in analysis.alerts %}
+      <tr>
+        <td class="text-muted">{{ al.id }}</td>
+        <td class="fw-semibold">{{ al.type_label }}</td>
+        <td>{{ '%.1f'|format(al.timestamp_s) }} s</td>
+        <td>{{ al.class_name or '—' }}{% if al.track_id is not none %} <span class="text-muted small">piste {{ al.track_id }}</span>{% endif %}</td>
+        <td>{{ (al.speed_kmh|round|int ~ ' km/h') if al.speed_kmh else '—' }}</td>
+        <td class="small text-muted" style="max-width:260px">{{ al.note or '' }}{% if al.reviewed_by %}<br>Décision de {{ al.reviewed_by.full_name }} le {{ al.reviewed_at|dt }}{% if al.review_comment %} : « {{ al.review_comment }} »{% endif %}{% endif %}</td>
+        <td>{{ alert_badge(al) }}</td>
+        <td class="text-end text-nowrap">
+          {% if al.clip_path %}<button class="btn btn-sm btn-light" type="button" data-bs-toggle="modal" data-bs-target="#clip{{ al.id }}"><i class="bi bi-play-circle me-1"></i>Clip</button>{% endif %}
+          <form method="post" action="{{ url_for('main.alert_decision', alert_id=al.id) }}" class="d-inline">{{ csrf() }}
+            <input type="hidden" name="decision" value="confirmee"><button class="btn btn-sm btn-outline-danger" type="submit" {{ 'disabled' if al.status == 'confirmee' }}>Confirmer</button></form>
+          <form method="post" action="{{ url_for('main.alert_decision', alert_id=al.id) }}" class="d-inline">{{ csrf() }}
+            <input type="hidden" name="decision" value="rejetee"><button class="btn btn-sm btn-outline-secondary" type="submit" {{ 'disabled' if al.status == 'rejetee' }}>Rejeter</button></form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% for al in analysis.alerts if al.clip_path %}
+  <div class="modal fade" id="clip{{ al.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Alerte {{ al.id }} : {{ al.type_label|lower }} à {{ '%.1f'|format(al.timestamp_s) }} s</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button></div>
+      <div class="modal-body">
+        <video class="video-frame" controls preload="none" src="{{ url_for('main.alert_clip', alert_id=al.id) }}"></video>
+        {% if al.note %}<div class="notice mt-3">{{ al.note }}</div>{% endif %}
+        <form method="post" action="{{ url_for('main.alert_decision', alert_id=al.id) }}" class="mt-3">{{ csrf() }}
+          <label class="form-label" for="c{{ al.id }}">Commentaire (facultatif)</label>
+          <input class="form-control mb-3" id="c{{ al.id }}" name="commentaire" value="{{ al.review_comment }}" maxlength="500">
+          <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-outline-secondary" name="decision" value="rejetee" type="submit">Rejeter (fausse alerte)</button>
+            <button class="btn btn-danger" name="decision" value="confirmee" type="submit">Confirmer l'infraction</button>
+          </div>
+        </form>
+      </div>
+    </div></div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="card-body">{{ empty('shield-check', 'Aucune alerte pour cette analyse.') }}</div>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

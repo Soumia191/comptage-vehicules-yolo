@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import status_badge, progress_cell, pagination_nav, empty %}
+{% block title %}Mes analyses{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div class="btn-group" role="group" aria-label="Filtrer par statut">
+    <a class="btn btn-sm {{ 'btn-navy' if not status else 'btn-outline-secondary' }}" href="{{ url_for('main.analyses') }}">Toutes</a>
+    {% for key, label in AnalysisStatus.LABELS.items() %}
+    <a class="btn btn-sm {{ 'btn-navy' if status == key else 'btn-outline-secondary' }}" href="{{ url_for('main.analyses', statut=key) }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('main.new_analysis') }}"><i class="bi bi-plus-lg me-1"></i>Nouvelle analyse</a>
+</div>
+<div class="card">
+  {% if pagination.items %}
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead><tr><th>#</th><th>Vidéo</th><th>Scène</th><th>Méthode</th><th>Statut</th><th>Durée</th><th class="text-end">Véhicules</th><th class="text-end">Alertes</th><th>Créée le</th><th></th></tr></thead>
+      <tbody>
+      {% for a in pagination.items %}
+        <tr>
+          <td class="text-muted">{{ a.id }}</td>
+          <td><a class="fw-semibold" href="{{ url_for('main.analysis_detail', analysis_id=a.id) }}">{{ a.video.original_name|truncate(38, True) }}</a>
+            {% if a.video.is_demo %}<span class="badge text-bg-light border ms-1">démo</span>{% endif %}</td>
+          <td class="text-muted">{{ a.scene.name }}</td>
+          <td>{{ 'YOLO' if a.method == 'yolo' else 'Baseline MOG2' }}{% if a.stride > 1 %} <span class="text-muted small">1 image sur {{ a.stride }}</span>{% endif %}</td>
+          <td>{{ status_badge(a) }}</td>
+          <td>{{ progress_cell(a) }}</td>
+          <td class="text-end">{{ a.n_events if a.status == 'terminee' else '—' }}</td>
+          <td class="text-end">{{ a.n_violations if a.status == 'terminee' else '—' }}</td>
+          <td class="text-muted small">{{ a.created_at|dt }}</td>
+          <td class="text-end"><a class="btn btn-sm btn-light btn-icon" href="{{ url_for('main.analysis_detail', analysis_id=a.id) }}" title="Ouvrir"><i class="bi bi-chevron-right"></i></a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {{ pagination_nav(pagination, 'main.analyses', statut=status) }}
+  {% else %}
+  <div class="card-body">{{ empty('camera-video', 'Aucune analyse ne correspond à ce filtre.') }}</div>
+  {% endif %}
+</div>
+{% endblock %}

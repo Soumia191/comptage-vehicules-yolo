@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %} | {{ app_name }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="tv-app">
+{% set ep = request.endpoint or '' %}
+<aside class="tv-sidebar">
+  <a class="tv-brand" href="{{ url_for('main.dashboard') }}">
+    <span class="tv-brand-mark"><i class="bi bi-stoplights"></i></span>
+    <span><span class="tv-brand-name d-block">TrafficVision AI</span><span class="tv-brand-sub">Comptage &amp; sécurité routière</span></span>
+  </a>
+  <nav class="tv-nav">
+    <div class="tv-nav-title">Mon espace</div>
+    <a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if ep == 'main.dashboard' }}"><i class="bi bi-grid-1x2"></i>Tableau de bord</a>
+    <a href="{{ url_for('main.new_analysis') }}" class="{{ 'active' if ep == 'main.new_analysis' }}"><i class="bi bi-plus-circle"></i>Nouvelle analyse</a>
+    <a href="{{ url_for('camera.index') }}" class="{{ 'active' if ep.startswith('camera.') }}"><i class="bi bi-webcam"></i>Caméra en direct{% if live_running %}<span class="tv-live-dot" title="Une caméra est en cours d'analyse"></span>{% endif %}</a>
+    <a href="{{ url_for('main.analyses') }}" class="{{ 'active' if ep in ('main.analyses', 'main.analysis_detail') }}"><i class="bi bi-camera-video"></i>Mes analyses</a>
+    <a href="{{ url_for('main.alerts') }}" class="{{ 'active' if ep == 'main.alerts' }}"><i class="bi bi-exclamation-triangle"></i>Alertes à valider</a>
+    <a href="{{ url_for('assistant.index') }}" class="{{ 'active' if ep.startswith('assistant.') }}"><i class="bi bi-chat-square-text"></i>Assistant IA</a>
+    {% if current_user.is_admin %}
+    <div class="tv-nav-title">Administration</div>
+    <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if ep == 'admin.dashboard' }}"><i class="bi bi-speedometer2"></i>Vue d'ensemble</a>
+    <a href="{{ url_for('admin.users') }}" class="{{ 'active' if ep.startswith('admin.user') }}"><i class="bi bi-people"></i>Utilisateurs</a>
+    <a href="{{ url_for('admin.analyses') }}" class="{{ 'active' if ep == 'admin.analyses' }}"><i class="bi bi-collection-play"></i>Toutes les analyses</a>
+    <a href="{{ url_for('admin.alerts') }}" class="{{ 'active' if ep == 'admin.alerts' }}"><i class="bi bi-shield-exclamation"></i>Toutes les alertes</a>
+    <a href="{{ url_for('admin.scenes') }}" class="{{ 'active' if ep.startswith('admin.scene') }}"><i class="bi bi-bounding-box"></i>Scènes caméra</a>
+    <a href="{{ url_for('admin.logs') }}" class="{{ 'active' if ep == 'admin.logs' }}"><i class="bi bi-journal-text"></i>Journal d'activité</a>
+    {% endif %}
+  </nav>
+  <div class="tv-sidebar-foot">EMSI Casablanca, filière IA &amp; Data<br>Projet 2026-2027</div>
+</aside>
+
+<div class="tv-main">
+  <header class="tv-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-light d-lg-none" type="button" data-sidebar-toggle aria-label="Menu"><i class="bi bi-list"></i></button>
+      <div>
+        {% block breadcrumb %}{% endblock %}
+        <h1>{% block heading %}{{ self.title() }}{% endblock %}</h1>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="tv-user-btn" data-bs-toggle="dropdown" aria-expanded="false">
+        <span class="tv-avatar">{{ current_user.initials }}</span>
+        <span class="d-none d-md-block"><span class="name d-block">{{ current_user.full_name or current_user.username }}</span><span class="role">{{ current_user.role_label }}</span></span>
+        <i class="bi bi-chevron-down small text-muted"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+        <li><a class="dropdown-item" href="{{ url_for('auth.profile') }}"><i class="bi bi-person me-2"></i>Mon profil</a></li>
+        <li><a class="dropdown-item" href="{{ url_for('auth.change_password') }}"><i class="bi bi-key me-2"></i>Changer le mot de passe</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li>
+          <form method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Se déconnecter</button>
+          </form>
+        </li>
+      </ul>
+    </div>
+  </header>
+  <main class="tv-content">
+    {% include "partials/_flash.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

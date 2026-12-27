@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import role_badge, empty, csrf %}
+{% block title %}Utilisateurs{% endblock %}
+{% block content %}
+<div class="card mb-3"><div class="card-body py-3">
+  <form class="row g-2 align-items-end" method="get">
+    <div class="col-md-5"><label class="form-label" for="q">Rechercher</label><input class="form-control" id="q" name="q" value="{{ search }}" placeholder="Nom, identifiant ou e-mail"></div>
+    <div class="col-md-2"><label class="form-label" for="role">Rôle</label><select class="form-select" id="role" name="role"><option value="">Tous</option>{% for k, v in Role.LABELS.items() %}<option value="{{ k }}" {{ 'selected' if role == k }}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label" for="etat">État</label><select class="form-select" id="etat" name="etat"><option value="">Tous</option><option value="actif" {{ 'selected' if state == 'actif' }}>Actifs</option><option value="inactif" {{ 'selected' if state == 'inactif' }}>Inactifs</option></select></div>
+    <div class="col-md-3 d-flex gap-2"><button class="btn btn-navy flex-fill" type="submit"><i class="bi bi-search me-1"></i>Filtrer</button>
+      <a class="btn btn-primary flex-fill" href="{{ url_for('admin.user_create') }}"><i class="bi bi-person-plus me-1"></i>Nouveau</a></div>
+  </form>
+</div></div>
+<div class="card">
+  {% if users %}
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>Utilisateur</th><th>E-mail</th><th>Rôle</th><th>État</th><th class="text-end">Analyses</th><th>Dernière connexion</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td><div class="d-flex align-items-center gap-2"><span class="tv-avatar">{{ u.initials }}</span><div><div class="fw-semibold">{{ u.full_name }}</div><div class="small text-muted">{{ u.username }}</div></div></div></td>
+        <td>{{ u.email }}</td>
+        <td>{{ role_badge(u) }}</td>
+        <td>{% if u.is_active_account %}<span class="text-success small fw-semibold"><i class="bi bi-circle-fill me-1" style="font-size:.5rem"></i>Actif</span>{% else %}<span class="text-muted small fw-semibold"><i class="bi bi-circle me-1" style="font-size:.5rem"></i>Inactif</span>{% endif %}</td>
+        <td class="text-end"><a href="{{ url_for('admin.analyses', utilisateur=u.id) }}">{{ u.analyses|length }}</a></td>
+        <td class="text-muted small">{{ u.last_login|dt }}</td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-light btn-icon" href="{{ url_for('admin.user_edit', user_id=u.id) }}" title="Modifier"><i class="bi bi-pencil"></i></a>
+          {% if u.id != current_user.id %}
+          <form class="d-inline" method="post" action="{{ url_for('admin.user_toggle', user_id=u.id) }}">{{ csrf() }}
+            <input type="hidden" name="retour" value="{{ request.full_path }}">
+            <button class="btn btn-sm btn-light btn-icon" type="submit" title="{{ 'Désactiver' if u.is_active_account else 'Activer' }}"><i class="bi bi-{{ 'pause-circle' if u.is_active_account else 'play-circle' }}"></i></button></form>
+          <form class="d-inline" method="post" action="{{ url_for('admin.user_delete', user_id=u.id) }}" data-confirm="Supprimer le compte {{ u.username }} et toutes ses analyses ?">{{ csrf() }}
+            <button class="btn btn-sm btn-light btn-icon text-danger" type="submit" title="Supprimer"><i class="bi bi-trash"></i></button></form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<div class="card-body">{{ empty('people', 'Aucun utilisateur ne correspond.') }}</div>{% endif %}
+</div>
+{% endblock %}

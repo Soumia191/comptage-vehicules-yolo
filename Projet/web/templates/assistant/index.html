@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Assistant IA{% endblock %}
+{% block content %}
+<div id="assistant-app" data-url="{{ url_for('assistant.question') }}" data-csrf="{{ csrf_token() }}"
+     data-ollama-embed="{{ '1' if has_ollama_embed else '0' }}">
+  <p class="page-intro">Posez une question sur la méthode ou sur les résultats d'une analyse. L'assistant répond
+    uniquement à partir de la documentation du projet et des fichiers de l'analyse choisie, et cite ses sources.</p>
+
+  <div class="chat-grid">
+    <section class="card chat-panel">
+      <div class="chat-log" id="chatLog" aria-live="polite">
+        <div class="chat-empty" id="chatEmpty">
+          <h2 class="h4 mb-1">Par où commencer</h2>
+          <p class="text-muted mb-3">Quelques questions auxquelles l'assistant sait répondre :</p>
+          <div class="suggestions">
+            {% for s in suggestions %}<button class="btn btn-outline-secondary btn-sm" type="button" data-suggest>{{ s }}</button>{% endfor %}
+          </div>
+        </div>
+      </div>
+      <form class="chat-input" id="chatForm">
+        <label class="visually-hidden" for="chatQ">Votre question</label>
+        <textarea class="form-control" id="chatQ" rows="2" maxlength="1000"
+                  placeholder="Ex. : combien de camions dans le sens descendant ?"></textarea>
+        <button class="btn btn-primary" type="submit" id="chatSend"><i class="bi bi-send me-1"></i>Envoyer</button>
+      </form>
+      <div class="chat-foot">Entrée pour envoyer, Maj + Entrée pour aller à la ligne. Les chiffres viennent des fichiers
+        de l'analyse ; les alertes restent à valider par un opérateur.</div>
+    </section>
+
+    <aside>
+      <div class="card mb-3">
+        <div class="card-header">Contexte</div>
+        <div class="card-body">
+          <label class="form-label" for="ctx">Analyse interrogée</label>
+          <select class="form-select" id="ctx">
+            <option value="">Documentation seule</option>
+            {% for group in contexts|groupby('group') %}
+            <optgroup label="{{ group.grouper }}">
+              {% for c in group.list %}<option value="{{ c.value }}" {{ 'selected' if c.value == selected }}>{{ c.label }}</option>{% endfor %}
+            </optgroup>
+            {% endfor %}
+          </select>
+          <div class="form-text">Ses comptages, vitesses et alertes sont ajoutés aux documents consultés.</div>
+        </div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-header">Modèle de langage</div>
+        <div class="card-body">
+          <label class="form-label visually-hidden" for="llm">Modèle de langage</label>
+          <select class="form-select" id="llm">
+            {% for o in llms %}<option value="{{ o.value }}">{{ o.label }}</option>{% endfor %}
+          </select>
+          <div class="form-text" id="llmHelp" data-key="{{ '1' if key_ok else '0' }}"></div>
+          <div class="form-check form-switch mt-3">
+            <input class="form-check-input" type="checkbox" id="emb" {{ 'checked' if embeddings_available else 'disabled' }}>
+            <label class="form-check-label" for="emb">Recherche sémantique (embeddings)</label>
+          </div>
+          <label class="form-label mt-3" for="topk">Passages consultés : <span id="topkVal">5</span></label>
+          <input class="form-range" type="range" id="topk" min="2" max="10" value="5">
+        </div>
+      </div>
+      <div class="card mb-3 d-none" id="indexCard">
+        <div class="card-header">Index</div>
+        <div class="card-body small" id="indexInfo"></div>
+      </div>
+      <button class="btn btn-outline-secondary w-100" type="button" id="chatReset"><i class="bi bi-arrow-counterclockwise me-1"></i>Nouvelle conversation</button>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>{% endblock %}

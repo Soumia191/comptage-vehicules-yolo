@@ -1,0 +1,87 @@
+# Configuration globale du système de comptage de véhicules.
+# Les paramètres propres à un carrefour (lignes, feu, homographie) sont dans config/scenes/*.json
+
+model:
+  weights: yolo26n.pt        # yolo26n.pt (défaut), yolo11n.pt, yolo26s.pt… téléchargés automatiquement
+  imgsz: 640
+  conf: 0.10                 # seuil bas volontaire : ByteTrack exploite aussi les détections faibles
+  iou: 0.50
+  device: null               # null = auto ; "cpu" ; "0" pour le premier GPU
+  tracker: bytetrack.yaml    # ou botsort.yaml
+
+# Classes COCO suivies -> nom affiché
+classes:
+  2: voiture
+  3: moto
+  5: bus
+  7: camion
+
+counting:
+  mode: lines                # lines : franchissement des lignes de la scène | tracks : sans ligne (tous les véhicules en mouvement)
+  min_track_hits: 3          # un véhicule doit être vu au moins 3 images avant d'être compté
+  forget_after_s: 10.0       # oubli des pistes disparues depuis plus de 10 s
+  duplicate_iou: 0.7         # anti-doublon : 2e piste sur un véhicule déjà compté (0 = désactivé)
+  duplicate_containment: 0.8 # anti-doublon : petite boîte contenue à 80 % dans celle d'un véhicule déjà compté
+  tracks:                    # mode sans ligne (automatique pour une scène sans ligne, ex. image_entiere)
+    min_track_hits: 5        # piste vue au moins 5 images analysées
+    min_move: 0.05           # déplacement minimal : 5 % de la diagonale (exclut les véhicules garés)
+    min_move_box: 0.4        # … et au moins 0,4 × la taille du véhicule (boîte qui « respire » ≠ mouvement)
+    relink_s: 2.0            # rattachement après occultation : piste disparue depuis moins de 2 s…
+    relink_dist: 0.08        # … et nouvelle piste à moins de 8 % de la diagonale de la position prévue (ou dans sa dernière boîte)
+    duplicate_iou: 0.6       # anti-doublon du mode sans ligne
+    duplicate_containment: 0.65  # boîte contenue à 65 % dans celle d'un véhicule compté (ou l'inverse)
+
+speed:
+  window_s: 0.6              # fenêtre temporelle pour mesurer le déplacement
+  smoothing: 7               # médiane glissante sur les N dernières mesures
+  auto:                      # caméra non calibrée : vitesse approximative (la longueur du véhicule sert de règle)
+    enabled: true
+    window_s: 0.8
+    smoothing: 9
+    horizontal_ratio: 2.0    # seulement si le véhicule traverse l'image de côté (|dx| >= 2 |dy|)…
+    max_size_change: 0.25    # … sans changer de taille (distance à peu près constante)…
+    min_box_frac: 0.07       # … et pas trop loin (boîte >= 7 % de la largeur de l'image) ; vue de dessus : toujours
+    lengths_m: {voiture: 4.5, moto: 2.1, bus: 12.0, camion: 8.0, triporteur: 3.0}
+
+aggregation:
+  interval_s: 900            # tranches de 15 min (unité des études de trafic)
+
+violations:
+  red_light:
+    enabled: true
+    grace_s: 0.5             # tolérance après le passage au rouge
+    heading_window_s: 0.6    # filtre de cap : déplacement mesuré sur cette fenêtre…
+    min_normal_ratio: 0.35   # …dont au moins 35 % doit traverser la ligne (écarte le trafic transversal)
+    clip_pre_s: 2.0
+    clip_post_s: 2.0
+  speeding:
+    enabled: true            # actif seulement si la scène définit speed_limit_kmh et une homographie
+    min_speed_samples: 5
+
+privacy:
+  blur_persons: true         # floute les personnes détectées dans la vidéo annotée et les clips
+
+output:
+  save_video: true
+  video_max_width: 1280
+  fallback_fps: 25.0
+
+baseline:                    # soustraction de fond MOG2
+  history: 500
+  var_threshold: 16
+  min_area_ratio: 0.002      # aire minimale d'un blob (fraction de l'image)
+  max_match_distance_ratio: 0.08
+  max_missed_frames: 8
+  warmup_frames: 25
+
+# Critère d'acceptation (section 5 de l'étude de conception)
+acceptance:
+  wape_max: 0.10             # WAPE de comptage, de jour
+  night_wape_max: 0.20       # WAPE de soirée / nuit (rapporté séparément)
+  f1_min: 0.90               # F1 des franchissements (contrôle des compensations)
+  baseline_ratio_min: 2.0    # WAPE baseline / WAPE système >= 2
+  fps_min: 25.0              # temps réel
+  redlight_precision_min: 0.90
+  redlight_recall_min: 0.70
+  speed_mae_max_kmh: 5.0
+  tolerance_s: 1.0           # tolérance d'appariement des événements

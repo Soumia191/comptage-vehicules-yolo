@@ -1,0 +1,115 @@
+@startuml cas_utilisation
+' Source PlantUML (mise en page automatique). Les images de référence sont cas_utilisation.png / .svg.
+' Diagramme de cas d'utilisation - interface web TrafficVision AI (Flask + SQLite)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam ArrowColor #3b4a63
+skinparam ActorBorderColor #0f2a55
+skinparam ActorBackgroundColor #ffffff
+skinparam usecase {
+  BackgroundColor #ffffff
+  BorderColor #0f2a55
+}
+skinparam rectangle {
+  BorderColor #0f2a55
+  BackgroundColor #f7f9fc
+}
+
+actor "Visiteur" as V
+actor "Utilisateur" as U
+actor "Administrateur" as A
+actor "Moteur d'analyse\n(pipeline YOLO26 + ByteTrack)" as M <<système>>
+actor "Modèle de langage\n(ChatGPT ou Ollama)" as L <<système>>
+
+U <|-- A
+
+rectangle "TrafficVision AI - application web" {
+  usecase "Consulter la page d'accueil" as UC_ACC
+  usecase "S'inscrire\n(compte à activer par l'admin)" as UC_INS
+  usecase "Se connecter" as UC_CON
+  usecase "Changer le mot de passe\nprovisoire" as UC_MDPF
+
+  usecase "Gérer son profil" as UC_PRO
+  usecase "Lancer une analyse vidéo" as UC_LAN
+  usecase "Importer une vidéo ou\nchoisir une démonstration" as UC_VID
+  usecase "Identifier la scène\nde la caméra" as UC_SCN
+  usecase "Forcer une autre scène" as UC_FOR
+  usecase "Suivre la progression" as UC_SUI
+  usecase "Consulter les résultats\n(comptages, graphiques)" as UC_RES
+  usecase "Visionner la vidéo annotée" as UC_VAN
+  usecase "Télécharger les CSV" as UC_CSV
+  usecase "Valider ou rejeter\nune alerte" as UC_ALE
+  usecase "Visionner le clip\nde l'alerte" as UC_CLIP
+  usecase "Relancer ou supprimer\nune analyse" as UC_REL
+
+  usecase "Exécuter l'analyse\nen arrière-plan" as UC_EXE
+  usecase "Compter en direct\n(webcam, vidéo rejouée)" as UC_LIV
+  usecase "Tracer la ligne de\ncomptage sur l'image" as UC_TRACE
+  usecase "Analyser le flux\nimage par image" as UC_FLUX
+  usecase "Utiliser une caméra IP\n(RTSP, HTTP)" as UC_IPC
+  usecase "Interroger l'assistant IA\n(RAG)" as UC_IA
+  usecase "Rechercher les passages\n(documentation, résultats)" as UC_RECH
+  usecase "Rédiger la réponse\nsourcée [n]" as UC_REDAC
+
+  usecase "Gérer les utilisateurs" as UC_GU
+  usecase "Activer / désactiver\nun compte" as UC_ACT
+  usecase "Créer un compte,\nchanger le rôle" as UC_ROL
+  usecase "Réinitialiser\nun mot de passe" as UC_RST
+  usecase "Gérer les scènes caméra" as UC_GS
+  usecase "Vérifier le fichier\nJSON de la scène" as UC_JSON
+  usecase "Consulter toutes les\nanalyses et alertes" as UC_ALL
+  usecase "Consulter les\nstatistiques globales" as UC_STA
+  usecase "Consulter le journal\nd'activité" as UC_LOG
+}
+
+V --> UC_ACC
+V --> UC_INS
+V --> UC_CON
+UC_MDPF .> UC_CON : <<extend>>
+
+U --> UC_PRO
+U --> UC_LAN
+U --> UC_SUI
+U --> UC_RES
+U --> UC_ALE
+U --> UC_REL
+U --> UC_LIV
+UC_LIV ..> UC_TRACE : <<include>>
+UC_LIV ..> UC_FLUX : <<include>>
+UC_FLUX <-- M
+U --> UC_IA
+UC_IA ..> UC_RECH : <<include>>
+UC_IA ..> UC_REDAC : <<include>>
+UC_REDAC <-- L
+
+UC_LAN ..> UC_VID : <<include>>
+UC_LAN ..> UC_SCN : <<include>>
+UC_FOR .> UC_SCN : <<extend>>
+UC_LAN ..> UC_EXE : <<include>>
+UC_VAN .> UC_RES : <<extend>>
+UC_CSV .> UC_RES : <<extend>>
+UC_ALE ..> UC_CLIP : <<include>>
+
+UC_EXE <-- M
+
+A --> UC_GU
+A --> UC_GS
+A --> UC_ALL
+A --> UC_STA
+A --> UC_LOG
+A --> UC_IPC
+UC_ACT .> UC_GU : <<extend>>
+UC_ROL .> UC_GU : <<extend>>
+UC_RST .> UC_GU : <<extend>>
+UC_GS ..> UC_JSON : <<include>>
+
+note bottom of UC_CON
+  Toutes les fonctions de l'utilisateur
+  et de l'administrateur exigent une
+  session ouverte (Flask-Login).
+end note
+@enduml

@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1730" viewBox="0 0 1720 1730" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<defs>
+  <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#33435c" stroke-width="1.4"/></marker>
+  <marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L17,9 L1,17 Z" fill="#ffffff" stroke="#33435c" stroke-width="1.4"/></marker>
+  <marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#33435c" stroke="#33435c" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="300" y="30" width="1110" height="1680" fill="#f8fafd" stroke="#1f3354" stroke-width="1.6"/>
+<text x="316.0" y="58.0" font-size="15" text-anchor="start" fill="#1d2738" font-weight="bold">TrafficVision AI — application web (Flask + SQLite)</text>
+<g fill="none" stroke="#1f3354" stroke-width="1.8" stroke-linecap="round"><circle cx="150" cy="120" r="13" fill="#ffffff"/><line x1="150" y1="133" x2="150" y2="172"/><line x1="126" y1="148" x2="174" y2="148"/><line x1="150" y1="172" x2="130" y2="202"/><line x1="150" y1="172" x2="170" y2="202"/></g>
+<text x="150.0" y="224.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">Visiteur</text>
+<g fill="none" stroke="#1f3354" stroke-width="1.8" stroke-linecap="round"><circle cx="150" cy="640" r="13" fill="#ffffff"/><line x1="150" y1="653" x2="150" y2="692"/><line x1="126" y1="668" x2="174" y2="668"/><line x1="150" y1="692" x2="130" y2="722"/><line x1="150" y1="692" x2="170" y2="722"/></g>
+<text x="150.0" y="744.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">Utilisateur</text>
+<g fill="none" stroke="#1f3354" stroke-width="1.8" stroke-linecap="round"><circle cx="150" cy="1350" r="13" fill="#ffffff"/><line x1="150" y1="1363" x2="150" y2="1402"/><line x1="126" y1="1378" x2="174" y2="1378"/><line x1="150" y1="1402" x2="130" y2="1432"/><line x1="150" y1="1402" x2="170" y2="1432"/></g>
+<text x="150.0" y="1454.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">Administrateur</text>
+<g fill="none" stroke="#1f3354" stroke-width="1.8" stroke-linecap="round"><circle cx="1575" cy="690" r="13" fill="#ffffff"/><line x1="1575" y1="703" x2="1575" y2="742"/><line x1="1551" y1="718" x2="1599" y2="718"/><line x1="1575" y1="742" x2="1555" y2="772"/><line x1="1575" y1="742" x2="1595" y2="772"/></g>
+<text x="1575.0" y="794.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">Moteur d&#x27;analyse</text>
+<text x="1575.0" y="811.0" font-size="14" text-anchor="middle" fill="#1d2738">(YOLO26 + ByteTrack)</text>
+<text x="1575.0" y="668.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«système»</text>
+<path d="M150.0,1335.0 L150.0,757.0" fill="none" stroke="#33435c" stroke-width="1.4" marker-end="url(#tri)"/>
+<ellipse cx="515.94921875" cy="90" rx="120.9" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="515.9" y="95.0" font-size="14" text-anchor="middle" fill="#1d2738">Consulter la page d&#x27;accueil</text>
+<ellipse cx="527.6640625" cy="170" rx="132.7" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="527.7" y="166.5" font-size="14" text-anchor="middle" fill="#1d2738">S&#x27;inscrire</text>
+<text x="527.7" y="183.5" font-size="14" text-anchor="middle" fill="#1d2738">(compte à activer par l&#x27;admin)</text>
+<ellipse cx="467.068359375" cy="255" rx="72.1" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="467.1" y="260.0" font-size="14" text-anchor="middle" fill="#1d2738">Se connecter</text>
+<ellipse cx="960" cy="255" rx="113.8" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="251.5" font-size="14" text-anchor="middle" fill="#1d2738">Changer le mot de passe</text>
+<text x="960.0" y="268.5" font-size="14" text-anchor="middle" fill="#1d2738">provisoire</text>
+<ellipse cx="475.263671875" cy="360" rx="80.3" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="475.3" y="365.0" font-size="14" text-anchor="middle" fill="#1d2738">Gérer son profil</text>
+<ellipse cx="510.6953125" cy="445" rx="115.7" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="510.7" y="450.0" font-size="14" text-anchor="middle" fill="#1d2738">Lancer une analyse vidéo</text>
+<ellipse cx="494.568359375" cy="530" rx="99.6" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="494.6" y="535.0" font-size="14" text-anchor="middle" fill="#1d2738">Suivre la progression</text>
+<ellipse cx="509.005859375" cy="620" rx="114.0" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="509.0" y="616.5" font-size="14" text-anchor="middle" fill="#1d2738">Consulter les résultats</text>
+<text x="509.0" y="633.5" font-size="14" text-anchor="middle" fill="#1d2738">(comptages, graphiques)</text>
+<ellipse cx="481.4375" cy="720" rx="86.4" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="481.4" y="716.5" font-size="14" text-anchor="middle" fill="#1d2738">Valider ou rejeter</text>
+<text x="481.4" y="733.5" font-size="14" text-anchor="middle" fill="#1d2738">une alerte</text>
+<ellipse cx="500.53125" cy="810" rx="105.5" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="500.5" y="806.5" font-size="14" text-anchor="middle" fill="#1d2738">Relancer ou supprimer</text>
+<text x="500.5" y="823.5" font-size="14" text-anchor="middle" fill="#1d2738">une analyse</text>
+<ellipse cx="507.998046875" cy="915" rx="113.0" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="508.0" y="911.5" font-size="14" text-anchor="middle" fill="#1d2738">Compter en direct</text>
+<text x="508.0" y="928.5" font-size="14" text-anchor="middle" fill="#1d2738">(webcam, vidéo rejouée)</text>
+<ellipse cx="502.505859375" cy="1030" rx="107.5" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="502.5" y="1026.5" font-size="14" text-anchor="middle" fill="#1d2738">Interroger l&#x27;assistant IA</text>
+<text x="502.5" y="1043.5" font-size="14" text-anchor="middle" fill="#1d2738">(RAG)</text>
+<ellipse cx="960" cy="360" rx="117.9" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="356.5" font-size="14" text-anchor="middle" fill="#1d2738">Importer une vidéo ou</text>
+<text x="960.0" y="373.5" font-size="14" text-anchor="middle" fill="#1d2738">choisir une démonstration</text>
+<ellipse cx="960" cy="445" rx="88.8" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="441.5" font-size="14" text-anchor="middle" fill="#1d2738">Identifier la scène</text>
+<text x="960.0" y="458.5" font-size="14" text-anchor="middle" fill="#1d2738">de la caméra</text>
+<ellipse cx="960" cy="530" rx="90.0" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="526.5" font-size="14" text-anchor="middle" fill="#1d2738">Exécuter l&#x27;analyse</text>
+<text x="960.0" y="543.5" font-size="14" text-anchor="middle" fill="#1d2738">en arrière-plan</text>
+<ellipse cx="960" cy="615" rx="119.3" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="620.0" font-size="14" text-anchor="middle" fill="#1d2738">Visionner la vidéo annotée</text>
+<ellipse cx="960" cy="680" rx="95.1" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="685.0" font-size="14" text-anchor="middle" fill="#1d2738">Télécharger les CSV</text>
+<ellipse cx="960" cy="760" rx="81.4" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="756.5" font-size="14" text-anchor="middle" fill="#1d2738">Visionner le clip</text>
+<text x="960.0" y="773.5" font-size="14" text-anchor="middle" fill="#1d2738">de l&#x27;alerte</text>
+<ellipse cx="960" cy="870" rx="102.3" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="866.5" font-size="14" text-anchor="middle" fill="#1d2738">Tracer la ligne de</text>
+<text x="960.0" y="883.5" font-size="14" text-anchor="middle" fill="#1d2738">comptage sur l&#x27;image</text>
+<ellipse cx="960" cy="960" rx="85.7" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="956.5" font-size="14" text-anchor="middle" fill="#1d2738">Analyser le flux</text>
+<text x="960.0" y="973.5" font-size="14" text-anchor="middle" fill="#1d2738">image par image</text>
+<ellipse cx="1265" cy="445" rx="106.7" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="1265.0" y="450.0" font-size="14" text-anchor="middle" fill="#1d2738">Forcer une autre scène</text>
+<ellipse cx="960" cy="1050" rx="119.4" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="1046.5" font-size="14" text-anchor="middle" fill="#1d2738">Rechercher les passages</text>
+<text x="960.0" y="1063.5" font-size="14" text-anchor="middle" fill="#1d2738">(documentation, résultats)</text>
+<ellipse cx="960" cy="1135" rx="91.7" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="1131.5" font-size="14" text-anchor="middle" fill="#1d2738">Rédiger la réponse</text>
+<text x="960.0" y="1148.5" font-size="14" text-anchor="middle" fill="#1d2738">sourcée [n]</text>
+<g fill="none" stroke="#1f3354" stroke-width="1.8" stroke-linecap="round"><circle cx="1575" cy="1080" r="13" fill="#ffffff"/><line x1="1575" y1="1093" x2="1575" y2="1132"/><line x1="1551" y1="1108" x2="1599" y2="1108"/><line x1="1575" y1="1132" x2="1555" y2="1162"/><line x1="1575" y1="1132" x2="1595" y2="1162"/></g>
+<text x="1575.0" y="1184.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">Modèle de langage</text>
+<text x="1575.0" y="1201.0" font-size="14" text-anchor="middle" fill="#1d2738">(ChatGPT ou Ollama)</text>
+<text x="1575.0" y="1058.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«système»</text>
+<ellipse cx="509.455078125" cy="1185" rx="114.5" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="509.5" y="1181.5" font-size="14" text-anchor="middle" fill="#1d2738">Consulter les statistiques</text>
+<text x="509.5" y="1198.5" font-size="14" text-anchor="middle" fill="#1d2738">globales</text>
+<ellipse cx="491.078125" cy="1265" rx="96.1" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="491.1" y="1261.5" font-size="14" text-anchor="middle" fill="#1d2738">Consulter toutes les</text>
+<text x="491.1" y="1278.5" font-size="14" text-anchor="middle" fill="#1d2738">analyses et alertes</text>
+<ellipse cx="489.36328125" cy="1345" rx="94.4" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="489.4" y="1341.5" font-size="14" text-anchor="middle" fill="#1d2738">Consulter le journal</text>
+<text x="489.4" y="1358.5" font-size="14" text-anchor="middle" fill="#1d2738">d&#x27;activité</text>
+<ellipse cx="498.107421875" cy="1425" rx="103.1" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="498.1" y="1421.5" font-size="14" text-anchor="middle" fill="#1d2738">Utiliser une caméra IP</text>
+<text x="498.1" y="1438.5" font-size="14" text-anchor="middle" fill="#1d2738">(RTSP, HTTP)</text>
+<ellipse cx="493.955078125" cy="1515" rx="99.0" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="494.0" y="1520.0" font-size="14" text-anchor="middle" fill="#1d2738">Gérer les utilisateurs</text>
+<ellipse cx="507.837890625" cy="1625" rx="112.8" ry="22.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="507.8" y="1630.0" font-size="14" text-anchor="middle" fill="#1d2738">Gérer les scènes caméra</text>
+<ellipse cx="960" cy="1445" rx="93.9" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="1441.5" font-size="14" text-anchor="middle" fill="#1d2738">Activer / désactiver</text>
+<text x="960.0" y="1458.5" font-size="14" text-anchor="middle" fill="#1d2738">un compte</text>
+<ellipse cx="960" cy="1515" rx="87.1" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="1511.5" font-size="14" text-anchor="middle" fill="#1d2738">Créer un compte,</text>
+<text x="960.0" y="1528.5" font-size="14" text-anchor="middle" fill="#1d2738">changer le rôle</text>
+<ellipse cx="960" cy="1585" rx="84.5" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="960.0" y="1581.5" font-size="14" text-anchor="middle" fill="#1d2738">Réinitialiser</text>
+<text x="960.0" y="1598.5" font-size="14" text-anchor="middle" fill="#1d2738">un mot de passe</text>
+<ellipse cx="1265" cy="1625" rx="103.0" ry="31.0" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<text x="1265.0" y="1621.5" font-size="14" text-anchor="middle" fill="#1d2738">Vérifier le fichier JSON</text>
+<text x="1265.0" y="1638.5" font-size="14" text-anchor="middle" fill="#1d2738">de la scène</text>
+<path d="M180.0,150.0 L395.0,90.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,150.0 L395.0,170.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,150.0 L395.0,255.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,670.0 L395.0,360.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,670.0 L395.0,445.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,670.0 L395.0,530.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,670.0 L395.0,620.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,670.0 L395.0,720.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,670.0 L395.0,810.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,670.0 L395.0,915.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,670.0 L395.0,1030.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,1380.0 L395.0,1185.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,1380.0 L395.0,1265.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,1380.0 L395.0,1345.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,1380.0 L395.0,1425.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,1380.0 L395.0,1515.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M180.0,1380.0 L395.0,1625.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M1545.0,720.0 L1050.0,530.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M1545.0,720.0 L1045.7,960.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M1545.0,1110.0 L1051.7,1135.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<path d="M846.2,255.0 L539.1,255.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="661.6" y="238.0" width="62.3" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="692.7" y="249.0" font-size="12" text-anchor="middle" fill="#3b4a63">«extend»</text>
+<path d="M592.7,429.5 L864.3,378.1" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="696.4" y="384.8" width="64.2" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="728.5" y="395.8" font-size="12" text-anchor="middle" fill="#3b4a63">«include»</text>
+<path d="M626.4,445.0 L871.2,445.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="716.7" y="428.0" width="64.2" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="748.8" y="439.0" font-size="12" text-anchor="middle" fill="#3b4a63">«include»</text>
+<path d="M592.7,460.5 L881.1,515.1" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="704.8" y="490.8" width="64.2" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="736.9" y="501.8" font-size="12" text-anchor="middle" fill="#3b4a63">«include»</text>
+<path d="M1158.3,445.0 L1048.8,445.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="1072.4" y="428.0" width="62.3" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="1103.5" y="439.0" font-size="12" text-anchor="middle" fill="#3b4a63">«extend»</text>
+<path d="M840.9,616.3 L622.9,618.7" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="700.8" y="600.5" width="62.3" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="731.9" y="611.5" font-size="12" text-anchor="middle" fill="#3b4a63">«extend»</text>
+<path d="M877.6,669.0 L611.4,633.6" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="713.4" y="654.3" width="62.3" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="744.5" y="665.3" font-size="12" text-anchor="middle" fill="#3b4a63">«extend»</text>
+<path d="M565.6,727.0 L880.5,753.4" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="691.0" y="723.2" width="64.2" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="723.1" y="734.2" font-size="12" text-anchor="middle" fill="#3b4a63">«include»</text>
+<path d="M614.2,904.4 L862.8,879.7" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="706.4" y="873.0" width="64.2" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="738.5" y="884.0" font-size="12" text-anchor="middle" fill="#3b4a63">«include»</text>
+<path d="M614.2,925.6 L877.4,951.8" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="713.7" y="943.7" width="64.2" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="745.8" y="954.7" font-size="12" text-anchor="middle" fill="#3b4a63">«include»</text>
+<path d="M608.8,1034.6 L842.2,1044.9" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="693.4" y="1020.7" width="64.2" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="725.5" y="1031.7" font-size="12" text-anchor="middle" fill="#3b4a63">«include»</text>
+<path d="M586.6,1049.3 L884.1,1117.6" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="703.3" y="1088.4" width="64.2" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="735.4" y="1099.4" font-size="12" text-anchor="middle" fill="#3b4a63">«include»</text>
+<path d="M874.5,1457.8 L576.0,1502.7" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="694.1" y="1461.3" width="62.3" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="725.2" y="1472.3" font-size="12" text-anchor="middle" fill="#3b4a63">«extend»</text>
+<path d="M872.9,1515.0 L592.9,1515.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="701.8" y="1498.0" width="62.3" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="732.9" y="1509.0" font-size="12" text-anchor="middle" fill="#3b4a63">«extend»</text>
+<path d="M881.8,1573.3 L576.0,1527.3" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="697.7" y="1553.3" width="62.3" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="728.9" y="1564.3" font-size="12" text-anchor="middle" fill="#3b4a63">«extend»</text>
+<path d="M620.7,1625.0 L1162.0,1625.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="859.3" y="1632.0" width="64.2" height="17.0" fill="#ffffff" opacity="0.92"/>
+<text x="891.3" y="1643.0" font-size="12" text-anchor="middle" fill="#3b4a63">«include»</text>
+<path d="M1450,40 L1686,40 L1700,54 L1700,132 L1450,132 Z" fill="#fffbe6" stroke="#8a7a3a" stroke-width="1.1"/><path d="M1686,40 L1686,54 L1700,54" fill="none" stroke="#8a7a3a" stroke-width="1.1"/>
+<text x="1462.0" y="64.0" font-size="12.5" text-anchor="start" fill="#1d2738">Hors inscription et connexion,</text>
+<text x="1462.0" y="81.0" font-size="12.5" text-anchor="start" fill="#1d2738">chaque cas d&#x27;utilisation exige</text>
+<text x="1462.0" y="98.0" font-size="12.5" text-anchor="start" fill="#1d2738">une session ouverte</text>
+<text x="1462.0" y="115.0" font-size="12.5" text-anchor="start" fill="#1d2738">(Flask-Login, rôle vérifié).</text>
+</svg>

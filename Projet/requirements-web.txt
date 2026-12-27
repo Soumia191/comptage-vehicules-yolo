@@ -1,0 +1,5 @@
+# Interface web Flask (en plus de requirements.txt)
+-r requirements.txt
+Flask>=3.1,<4
+Flask-SQLAlchemy>=3.1,<4
+Flask-Login>=0.6.3,<0.7

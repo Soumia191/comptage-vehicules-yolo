@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrafficVision AI : comptage de véhicules par caméra</title>
+  <meta name="description" content="Comptage des véhicules par classe et par sens, vitesses et feu rouge, à partir d'une vidéo ou d'une caméra en direct.">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="preload" href="{{ url_for('static', filename='vendor/barlow/barlow-condensed-latin-700-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="site-head">
+  <a class="tv-brand" href="{{ url_for('main.home') }}">
+    <span class="tv-brand-mark"><i class="bi bi-stoplights"></i></span>
+    <span><span class="tv-brand-name d-block">TrafficVision AI</span><span class="tv-brand-sub">Comptage et sécurité routière</span></span>
+  </a>
+  <nav aria-label="Navigation principale">
+    <a class="link" href="#fonctions">Fonctions</a>
+    <a class="link" href="#etapes">Comment ça marche</a>
+    <a class="btn btn-light" href="{{ url_for('auth.login') }}">Se connecter</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Comptez le trafic à partir de vos caméras.</h1>
+      <div class="lane-rule"></div>
+      <p>TrafficVision AI détecte, suit et compte les véhicules dans une vidéo de carrefour ou dans le flux
+        d'une caméra en direct, puis vous laisse valider les infractions repérées.</p>
+      <div class="cta">
+        <a class="btn btn-marking btn-lg" href="{{ url_for('auth.login') }}">Se connecter</a>
+        <a class="btn btn-outline-light btn-lg" href="{{ url_for('auth.register') }}">Créer un compte</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>Voitures, motos, bus, camions</b>Détection YOLO26 et suivi ByteTrack</div>
+        <div><b>Tranches de 15 minutes</b>Le format des études de trafic, en CSV</div>
+        <div><b>Vidéo ou direct</b>Fichier importé, webcam ou caméra IP</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fonctions" style="background: var(--surface)">
+    <div class="section-inner">
+      <h2>Ce que fait l'application</h2>
+      <p class="lead-text">Un outil pour les bureaux d'études et les services de voirie : il remplace le comptage
+        manuel au bord de la route par l'analyse de la vidéo d'une caméra fixe.</p>
+      <div class="feature-list">
+        <article>
+          <i class="bi bi-car-front" aria-hidden="true"></i>
+          <h3>Compter par classe et par sens</h3>
+          <p>Chaque véhicule qui franchit une ligne est compté une seule fois, avec sa classe, son sens
+            et l'heure du passage.</p>
+        </article>
+        <article>
+          <i class="bi bi-stoplights" aria-hidden="true"></i>
+          <h3>Mesurer la vitesse, repérer le feu rouge</h3>
+          <p>Sur une scène calibrée, la vitesse est estimée en km/h. Un passage au rouge produit une alerte
+            avec un clip de quatre secondes.</p>
+        </article>
+        <article>
+          <i class="bi bi-webcam" aria-hidden="true"></i>
+          <h3>Suivre une caméra en direct</h3>
+          <p>Branchez une webcam ou une caméra IP, tracez la ligne de comptage sur l'image et lisez les
+            compteurs pendant que la circulation passe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="etapes">
+    <div class="section-inner">
+      <h2>Comment ça marche</h2>
+      <p class="lead-text">Trois étapes, de la vidéo aux chiffres.</p>
+      <ol class="steps">
+        <li>
+          <h3>Choisir la source</h3>
+          <p>Une vidéo de carrefour à importer, une démonstration fournie, ou une caméra branchée au PC.</p>
+        </li>
+        <li>
+          <h3>Placer la ligne de comptage</h3>
+          <p>La scène de la caméra est reconnue automatiquement, ou vous tracez la ligne en deux clics sur l'image.</p>
+        </li>
+        <li>
+          <h3>Lire et valider</h3>
+          <p>Comptages, graphiques et fichiers CSV. Chaque alerte se confirme ou se rejette au vu de son clip.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band-dark">
+    <div class="section-inner d-flex flex-wrap justify-content-between align-items-end gap-4">
+      <div>
+        <h2>Deux rôles, un seul outil</h2>
+        <p class="lead-text mb-0">Les utilisateurs lancent leurs analyses et valident leurs alertes. L'administrateur
+          active les comptes, gère les scènes caméra et suit l'activité de toute l'équipe.</p>
+      </div>
+      <a class="btn btn-marking btn-lg" href="{{ url_for('auth.register') }}">Créer un compte</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="section-inner">
+    <span><b>TrafficVision AI</b>, projet EMSI Casablanca 2026-2027</span>
+    <span>Soumia Abbassi, Salma Hmid, Amal Dalouch et Badre Elmouden, encadrés par Fouad Agramelal</span>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

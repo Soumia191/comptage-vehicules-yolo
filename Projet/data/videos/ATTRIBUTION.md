@@ -11,13 +11,3 @@ La phase de feu rouge de la scène `config/scenes/demo_parking.json` est **simul
 il n'y a pas de feu dans cette vidéo.
 
 Placez vos propres vidéos (carrefour filmé par l'équipe) dans ce dossier.
-
-## Autres vidéos publiées
-
-| Fichier | Source | Licence |
-|---|---|---|
-| `demo_carrefour_feu.mp4` | Pexels, vidéo 3777654 (German Korb) | Licence Pexels |
-| `demo_autoroute.mp4` | Pexels, vidéo 2103099 (MikeBird) | Licence Pexels |
-
-Les autres vidéos utilisées pendant le projet (enregistrement d'écran de nuit, vidéo YouTube
-« Road traffic video for object recognition ») ne sont pas publiées : leur licence ne le permet pas.
