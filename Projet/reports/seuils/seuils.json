@@ -1,0 +1,130 @@
+{
+  "seuils_confiance": [
+    {
+      "conf": 0.05,
+      "manques": 0,
+      "en_trop": 0,
+      "cout_comptage": 0,
+      "wape": 0.0,
+      "f1": 1.0,
+      "fausses_alertes": 0,
+      "alertes_manquees": 0,
+      "images_par_s": 14.640293264090424,
+      "cout_total": 0,
+      "run_mlflow": "792d66d6c27c4ee598be93ce65a3abbb"
+    },
+    {
+      "conf": 0.1,
+      "manques": 0,
+      "en_trop": 0,
+      "cout_comptage": 0,
+      "wape": 0.0,
+      "f1": 1.0,
+      "fausses_alertes": 0,
+      "alertes_manquees": 0,
+      "images_par_s": 15.136202131859454,
+      "cout_total": 0,
+      "run_mlflow": "b45e87c3e2e246439a414da3f2028c7d"
+    },
+    {
+      "conf": 0.25,
+      "manques": 0,
+      "en_trop": 0,
+      "cout_comptage": 0,
+      "wape": 0.0,
+      "f1": 1.0,
+      "fausses_alertes": 0,
+      "alertes_manquees": 1,
+      "images_par_s": 14.634704939308342,
+      "cout_total": 1,
+      "run_mlflow": "fac5606529134b5aa64f173edb2d03b4"
+    },
+    {
+      "conf": 0.4,
+      "manques": 0,
+      "en_trop": 0,
+      "cout_comptage": 0,
+      "wape": 0.0,
+      "f1": 1.0,
+      "fausses_alertes": 0,
+      "alertes_manquees": 1,
+      "images_par_s": 14.463558171118153,
+      "cout_total": 1,
+      "run_mlflow": "643d167516ea4417b822082cbbaf3e24"
+    },
+    {
+      "conf": 0.55,
+      "manques": 0,
+      "en_trop": 0,
+      "cout_comptage": 0,
+      "wape": 0.0,
+      "f1": 1.0,
+      "fausses_alertes": 0,
+      "alertes_manquees": 1,
+      "images_par_s": 17.068827352862613,
+      "cout_total": 1,
+      "run_mlflow": "d7f818b1b8f24b48950112ed4bf3aa3f"
+    }
+  ],
+  "conf_retenu": 0.1,
+  "delais": [
+    {
+      "delai_s": 0.0,
+      "alertes": 2,
+      "vraies": 2,
+      "fausses": 0,
+      "manquees": 0,
+      "cout": 0
+    },
+    {
+      "delai_s": 0.25,
+      "alertes": 2,
+      "vraies": 2,
+      "fausses": 0,
+      "manquees": 0,
+      "cout": 0
+    },
+    {
+      "delai_s": 0.5,
+      "alertes": 2,
+      "vraies": 2,
+      "fausses": 0,
+      "manquees": 0,
+      "cout": 0
+    },
+    {
+      "delai_s": 0.75,
+      "alertes": 2,
+      "vraies": 2,
+      "fausses": 0,
+      "manquees": 0,
+      "cout": 0
+    },
+    {
+      "delai_s": 1.0,
+      "alertes": 2,
+      "vraies": 2,
+      "fausses": 0,
+      "manquees": 0,
+      "cout": 0
+    },
+    {
+      "delai_s": 1.5,
+      "alertes": 2,
+      "vraies": 2,
+      "fausses": 0,
+      "manquees": 0,
+      "cout": 0
+    }
+  ],
+  "delai_retenu": 0.5,
+  "temps_depuis_rouge_des_franchissements": [
+    2.24,
+    15.95
+  ],
+  "couts": {
+    "fausse_alerte": 5,
+    "infraction_manquee": 1
+  },
+  "pas": 2
+}

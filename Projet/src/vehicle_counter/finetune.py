@@ -134,7 +134,7 @@ def read_names_file(root: Path) -> list[str] | None:
             return [str(n) for n in names]
     for fname in NAMES_FILES:
         for p in sorted(root.rglob(fname)):
-            lines = [l.strip() for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+            lines = [ln.strip() for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
             if lines:
                 return lines
     return None
@@ -201,8 +201,8 @@ def read_ua_detrac(xml_dir: str | Path, images_root: str | Path, mapper: ClassMa
         reg = tree.find("ignored_region")
         if reg is not None:
             for b in reg.findall("box"):
-                l, t = float(b.get("left")), float(b.get("top"))
-                ignore.append((l, t, l + float(b.get("width")), t + float(b.get("height"))))
+                x0, t = float(b.get("left")), float(b.get("top"))
+                ignore.append((x0, t, x0 + float(b.get("width")), t + float(b.get("height"))))
         size = None
         for frame in tree.findall("frame"):
             num = int(frame.get("num"))
@@ -222,8 +222,8 @@ def read_ua_detrac(xml_dir: str | Path, images_root: str | Path, mapper: ClassMa
                 cid = mapper(a.get("vehicle_type", "car") if a is not None else "car")
                 if cid is None:
                     continue
-                l, tp, bw, bh = (float(b.get(k)) for k in ("left", "top", "width", "height"))
-                boxes.append((cid, (l + bw / 2) / W, (tp + bh / 2) / H, bw / W, bh / H))
+                x0, tp, bw, bh = (float(b.get(k)) for k in ("left", "top", "width", "height"))
+                boxes.append((cid, (x0 + bw / 2) / W, (tp + bh / 2) / H, bw / W, bh / H))
             samples.append(Sample(image=img, boxes=boxes, group=slug(seq), source=source, ignore_regions=ignore))
     return samples
 
@@ -286,15 +286,15 @@ def read_visdrone(root: str | Path, mapper: ClassMapper, split: str | None = "au
             parts = [p for p in line.strip().split(",") if p != ""]
             if len(parts) < 6:
                 continue
-            l, t, w, h = (float(v) for v in parts[:4])
+            x0, t, w, h = (float(v) for v in parts[:4])
             score, cat = int(float(parts[4])), int(float(parts[5]))
             if cat not in VISDRONE_CLASSES or score == 0:  # zone ignorée, « others » : ni objet, ni fond
-                ignore.append((l, t, l + w, t + h))
+                ignore.append((x0, t, x0 + w, t + h))
                 continue
             cid = mapper(VISDRONE_CLASSES[cat])
             if cid is None or w <= 0 or h <= 0:
                 continue
-            boxes.append((cid, (l + w / 2) / W, (t + h / 2) / H, w / W, h / H))
+            boxes.append((cid, (x0 + w / 2) / W, (t + h / 2) / H, w / W, h / H))
         samples.append(Sample(image=img, boxes=boxes, group=f"vd_{ann.stem.split('_')[0]}", source=source,
                               ignore_regions=ignore, split=split))
     return samples

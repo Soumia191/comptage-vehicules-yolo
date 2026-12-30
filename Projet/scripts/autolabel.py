@@ -19,8 +19,7 @@ from pathlib import Path
 import _bootstrap  # noqa: F401
 
 from vehicle_counter.config import ROOT
-from vehicle_counter.finetune import (IMAGE_EXT, ClassMapper, autolabel, export_cvat_yolo_zip,
-                                      load_finetune_config)
+from vehicle_counter.finetune import IMAGE_EXT, ClassMapper, autolabel, export_cvat_yolo_zip, load_finetune_config
 
 
 def main() -> int:

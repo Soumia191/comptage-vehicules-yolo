@@ -54,6 +54,7 @@ def machine_label(device: str | None) -> str:
 def export_openvino(weights: str) -> str | None:
     try:
         from ultralytics import YOLO
+
         from vehicle_counter.detector import resolve_weights
         out = YOLO(resolve_weights(weights)).export(format="openvino", imgsz=640, verbose=False)
         return str(out)

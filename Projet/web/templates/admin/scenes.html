@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import empty, csrf %}
+{% block title %}Scènes caméra{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-xl-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center"><span>Scènes <span class="sub ms-1">une scène décrit une caméra : lignes, ligne d'arrêt, feu, calibration</span></span>
+        <form method="post" action="{{ url_for('admin.scenes_sync') }}">{{ csrf() }}<button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-arrow-clockwise me-1"></i>Recharger</button></form></div>
+      {% if scenes %}
+      <div class="table-responsive"><table class="table table-hover">
+        <thead><tr><th>Scène</th><th>Contenu</th><th>Modèle conseillé</th><th class="text-end">Analyses</th><th>État</th><th></th></tr></thead>
+        <tbody>
+        {% for s in scenes %}
+          <tr class="{{ 'text-muted' if not s.is_enabled }}">
+            <td><div class="fw-semibold">{{ s.name }}</div><div class="small text-muted" style="max-width:340px">{{ s.description|truncate(100) }}</div></td>
+            <td class="small">{{ s.n_lines }} ligne(s){% if s.has_stop_line %}, feu rouge{% endif %}{% if s.has_homography %}, vitesse{% endif %}</td>
+            <td class="small">{{ s.recommended_weights or 'par défaut' }}</td>
+            <td class="text-end">{{ usage.get(s.id, 0) }}</td>
+            <td>{% if s.is_enabled %}<span class="badge badge-status st-terminee">Active</span>{% else %}<span class="badge badge-status st-en_attente">Désactivée</span>{% endif %}</td>
+            <td class="text-end"><form method="post" action="{{ url_for('admin.scene_toggle', scene_id=s.id) }}">{{ csrf() }}
+              <button class="btn btn-sm btn-light" type="submit">{{ 'Désactiver' if s.is_enabled else 'Activer' }}</button></form></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% else %}<div class="card-body">{{ empty('bounding-box', 'Aucune scène.') }}</div>{% endif %}
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="card">
+      <div class="card-header">Ajouter une scène</div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">{{ csrf() }}
+          <label class="form-label" for="scene">Fichier JSON</label>
+          <input class="form-control mb-2" type="file" id="scene" name="scene" accept=".json,application/json" required>
+          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="remplacer" name="remplacer" value="1"><label class="form-check-label" for="remplacer">Remplacer si elle existe déjà</label></div>
+          <button class="btn btn-primary w-100" type="submit"><i class="bi bi-upload me-1"></i>Importer</button>
+        </form>
+        <p class="small text-muted mt-3 mb-0">Le fichier est vérifié avec le même code que le pipeline, puis enregistré dans
+          <code>config/scenes/</code>. Il se crée avec <code>scripts/calibrate_scene.py</code> ; ajoutez le champ
+          <code>"videos"</code> pour que la scène soit retrouvée automatiquement.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

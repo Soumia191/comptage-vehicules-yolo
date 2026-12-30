@@ -1,0 +1,38 @@
+# docker compose up -d --build    puis http://localhost:5000 (application) et http://localhost:8000/docs (API)
+# Avant : copier .env.example en .env (clés), mettre les poids YOLO dans models/ (sinon téléchargés au
+# premier lancement) et les vidéos de démonstration dans data/videos/.
+services:
+  web:
+    build: .
+    image: trafficvision:local
+    command: ["python", "run_web.py", "--host", "0.0.0.0", "--port", "5000"]
+    ports:
+      - "5000:5000"
+    env_file: .env
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+    volumes:
+      - ./instance:/app/instance            # base SQLite, vidéos importées, résultats
+      - ./data/videos:/app/data/videos:ro    # vidéos de démonstration
+      - ./models:/app/models:ro              # poids YOLO (hors de l'image, ADR 005)
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: trafficvision:local
+    command: ["uvicorn", "vehicle_counter.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+    volumes:
+      - ./models:/app/models:ro
+      - ./logs:/app/logs                     # journal des relevés, pour la dérive
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped

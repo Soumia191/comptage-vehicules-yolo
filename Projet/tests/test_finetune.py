@@ -9,9 +9,22 @@ import pytest
 import yaml
 
 from vehicle_counter.detector import resolve_classes
-from vehicle_counter.finetune import (ClassMapper, Sample, build_dataset, export_cvat_yolo_zip, extract_frames,
-                                      group_from_stem, load_finetune_config, norm_name, read_manifest_test_groups,
-                                      read_mio_tcd, read_ua_detrac, read_yolo_dir, slug, split_groups)
+from vehicle_counter.finetune import (
+    ClassMapper,
+    Sample,
+    build_dataset,
+    export_cvat_yolo_zip,
+    extract_frames,
+    group_from_stem,
+    load_finetune_config,
+    norm_name,
+    read_manifest_test_groups,
+    read_mio_tcd,
+    read_ua_detrac,
+    read_yolo_dir,
+    slug,
+    split_groups,
+)
 
 CLASSES = ["voiture", "moto", "bus", "camion", "triporteur"]
 

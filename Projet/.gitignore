@@ -6,6 +6,7 @@ venv/
 outputs/*
 !outputs/.gitkeep
 reports/*
+!reports/seuils/
 !reports/demo/
 models/*.pt
 models/*_openvino_model/
@@ -19,3 +20,25 @@ runs/
 # secrets : clé API OpenAI (ne jamais versionner)
 .streamlit/secrets.toml
 .env
+# interface web Flask : base SQLite, clé de session, vidéos importées et résultats
+instance/
+# poids des modèles (téléchargés automatiquement par Ultralytics)
+*.pt
+# vidéos non publiables (droits) et fichiers audio
+data/videos/road_traffic.mp4
+*.mp3
+# ancienne version de l'interface
+_sauvegarde_ancien_design/
+# suivi des expériences (MLflow), journaux de l'API, cache DVC
+mlflow.db
+mlruns/
+logs/
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+dist/
+build/
+*.egg-info/
+
+# sorties intermédiaires de scripts/seuils.py (vidéos annotées, clips)
+reports/seuils/*/

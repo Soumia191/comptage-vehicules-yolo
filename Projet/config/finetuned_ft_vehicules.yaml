@@ -1,0 +1,59 @@
+# Généré par scripts/train_finetune.py : modèle fine-tuné.
+# Utilisation : python scripts/run.py --config config/finetuned_ft_vehicules.yaml --name yolo_finetune ...
+model:
+  weights: models/ft_vehicules.pt
+  imgsz: 640
+  conf: 0.1
+  iou: 0.5
+  device: null
+  tracker: bytetrack.yaml
+classes:
+  0: voiture
+  1: moto
+  2: bus
+  3: camion
+  4: triporteur
+counting:
+  min_track_hits: 3
+  forget_after_s: 10.0
+  duplicate_iou: 0.7
+  duplicate_containment: 0.8
+speed:
+  window_s: 0.6
+  smoothing: 7
+aggregation:
+  interval_s: 900
+violations:
+  red_light:
+    enabled: true
+    grace_s: 0.5
+    clip_pre_s: 2.0
+    clip_post_s: 2.0
+    heading_window_s: 0.6
+    min_normal_ratio: 0.35
+  speeding:
+    enabled: true
+    min_speed_samples: 5
+privacy:
+  blur_persons: true
+output:
+  save_video: true
+  video_max_width: 1280
+  fallback_fps: 25.0
+baseline:
+  history: 500
+  var_threshold: 16
+  min_area_ratio: 0.002
+  max_match_distance_ratio: 0.08
+  max_missed_frames: 8
+  warmup_frames: 25
+acceptance:
+  wape_max: 0.1
+  night_wape_max: 0.2
+  f1_min: 0.9
+  baseline_ratio_min: 2.0
+  fps_min: 25.0
+  redlight_precision_min: 0.9
+  redlight_recall_min: 0.7
+  speed_mae_max_kmh: 5.0
+  tolerance_s: 1.0

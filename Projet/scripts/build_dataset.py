@@ -27,8 +27,16 @@ from pathlib import Path
 import _bootstrap  # noqa: F401
 
 from vehicle_counter.config import ROOT
-from vehicle_counter.finetune import (ClassMapper, build_dataset, load_finetune_config, read_manifest_test_groups,
-                                      read_mio_tcd, read_ua_detrac, read_visdrone, read_yolo_dir)
+from vehicle_counter.finetune import (
+    ClassMapper,
+    build_dataset,
+    load_finetune_config,
+    read_manifest_test_groups,
+    read_mio_tcd,
+    read_ua_detrac,
+    read_visdrone,
+    read_yolo_dir,
+)
 
 
 def main() -> int:

@@ -181,7 +181,7 @@ class SceneConfig:
     @classmethod
     def from_dict(cls, d: dict) -> "SceneConfig":
         lines = [LineSpec.from_dict(x) for x in d.get("counting_lines", [])]
-        ids = [l.id for l in lines]
+        ids = [ln.id for ln in lines]
         if len(ids) != len(set(ids)):
             raise ValueError(f"Identifiants de lignes dupliqués : {ids}")
         anchor = d.get("anchor", "bottom_center")
@@ -216,6 +216,11 @@ class SceneConfig:
 
 # ----------------------------------------------------------------------------- vidéo ↔ scène
 SCENES_DIR = ROOT / "config" / "scenes"
+GENERIC_SCENE = "image_entiere"      # scène sans ligne, utilisable pour n'importe quelle vidéo
+
+
+def generic_scene_path(scenes_dir: str | Path = SCENES_DIR) -> Path:
+    return Path(scenes_dir) / f"{GENERIC_SCENE}.json"
 
 
 def _norm_name(text: str) -> str:
@@ -250,9 +255,11 @@ def find_scene_for_video(video: str | Path, scenes_dir: str | Path = SCENES_DIR)
     loaded = []
     for p in scenes:
         try:
-            loaded.append((p, json.loads(p.read_text(encoding="utf-8"))))
+            d = json.loads(p.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
+        if isinstance(d, dict) and not d.get("generique"):   # la scène générique n'est jamais devinée
+            loaded.append((p, d))
     for p, d in loaded:
         if any(_norm_name(v) == stem for v in d.get("videos", [])):
             return p

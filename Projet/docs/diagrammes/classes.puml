@@ -1,0 +1,256 @@
+@startuml classes
+' Source PlantUML (mise en page automatique). Les images de référence sont classes.png / classes.svg.
+' Diagramme de classes - modèle de données (SQLAlchemy / SQLite) et services de l'interface web
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 11
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #3b4a63
+skinparam class {
+  BackgroundColor #ffffff
+  BorderColor #0f2a55
+  HeaderBackgroundColor #e8eef7
+}
+skinparam package {
+  BorderColor #8a97ab
+  BackgroundColor #fbfcfe
+}
+hide empty members
+
+package "Modèle de données (web/models.py, base SQLite)" {
+
+  class User <<table users>> {
+    - id : int
+    - username : str {unique}
+    - email : str {unique}
+    - full_name : str
+    - password_hash : str
+    - role : Role
+    - is_active_account : bool
+    - must_change_password : bool
+    - created_at : datetime
+    - last_login : datetime
+    --
+    + set_password(password : str)
+    + check_password(password : str) : bool
+    + is_admin() : bool
+    + is_active() : bool
+  }
+
+  enum Role {
+    ADMIN = "admin"
+    USER = "utilisateur"
+  }
+
+  class Video <<table videos>> {
+    - id : int
+    - original_name : str
+    - stored_path : str
+    - is_demo : bool
+    - size_bytes : int
+    - duration_s : float
+    - fps : float
+    - width : int
+    - height : int
+    - uploaded_at : datetime
+  }
+
+  class Scene <<table scenes>> {
+    - id : int
+    - key : str {unique}
+    - name : str
+    - description : str
+    - json_path : str
+    - n_lines : int
+    - has_stop_line : bool
+    - has_homography : bool
+    - recommended_weights : str
+    - is_enabled : bool
+    - created_at : datetime
+  }
+
+  class Analysis <<table analyses>> {
+    - id : int
+    - method : str
+    - weights : str
+    - stride : int
+    - save_video : bool
+    - status : AnalysisStatus
+    - progress : int
+    - out_dir : str
+    - n_events : int
+    - n_violations : int
+    - processing_fps : float
+    - error_message : str
+    - created_at : datetime
+    - started_at : datetime
+    - finished_at : datetime
+    --
+    + is_finished() : bool
+    + duration_s() : float
+    + can_be_viewed_by(user : User) : bool
+  }
+
+  enum AnalysisStatus {
+    EN_ATTENTE
+    EN_COURS
+    TERMINEE
+    ERREUR
+  }
+
+  class VehicleCount <<table vehicle_counts>> {
+    - id : int
+    - line_id : str
+    - direction : str
+    - class_name : str
+    - count : int
+  }
+
+  class Alert <<table alerts>> {
+    - id : int
+    - type : str
+    - timestamp_s : float
+    - track_id : int
+    - class_name : str
+    - speed_kmh : float
+    - clip_path : str
+    - note : str
+    - status : AlertStatus
+    - reviewed_at : datetime
+    - review_comment : str
+    --
+    + type_label() : str
+  }
+
+  enum AlertStatus {
+    A_VERIFIER
+    CONFIRMEE
+    REJETEE
+  }
+
+  class LiveSession <<table live_sessions>> {
+    - id : int
+    - source_kind : str
+    - source_label : str
+    - scene_name : str
+    - weights : str
+    - status : str
+    - started_at : datetime
+    - ended_at : datetime
+    - frames : int
+    - avg_fps : float
+    - n_events : int
+    - counts_json : str
+    - out_dir : str
+    - error_message : str
+    --
+    + counts() : dict
+    + duration_s() : float
+  }
+
+  class ActivityLog <<table activity_logs>> {
+    - id : int
+    - action : str
+    - details : str
+    - ip_address : str
+    - created_at : datetime
+  }
+}
+
+package "Services (web/services)" {
+  class AnalysisRunner <<service>> {
+    - queue : Queue
+    - thread : Thread
+    --
+    + init_app(app)
+    + submit(analysis_id : int)
+    + run_analysis(analysis_id : int)
+    + import_results(analysis, out_dir, meta)
+  }
+}
+
+package "Service caméra en direct (web/services/live.py)" {
+  class LiveEngine <<service>> {
+    - state : dict
+    - jpeg : bytes
+    --
+    + start(session, source, scene, cfg)
+    + stop()
+    + mjpeg() : flux MJPEG
+    + status() : dict
+  }
+  class LiveSource {
+    + kind : str
+    + value : str
+    + label : str
+    + parse_source(texte) : LiveSource
+  }
+}
+
+package "Assistant IA (src/vehicle_counter/rag.py)" {
+  class RagEngine <<service>> {
+    - chunks : list[Chunk]
+    - run_dir : Path
+    - embeddings : list
+    --
+    + retrieve(question, k) : list[Hit]
+    + build_messages(question, hits, history)
+    + extractive_answer(question, hits) : str
+  }
+  class BM25 {
+    - idf : dict
+    + scores(tokens) : list
+  }
+  class LLM <<externe>> {
+    ChatGPT (API OpenAI)
+    ou Ollama (local)
+  }
+}
+
+package "Pipeline existant (src/vehicle_counter)" {
+  class LineCounter {
+    + update(objets, image, t)
+    + totals_by_line() : dict
+  }
+  class SceneConfig {
+    + load(path) : SceneConfig
+    + from_dict(data) : SceneConfig
+  }
+  class RunResult {
+    + out_dir : Path
+    + events : DataFrame
+    + violations : DataFrame
+    + meta : dict
+  }
+  class "run_video()" as RunVideo <<fonction>> {
+    + run_video(video, scene, cfg, out_dir, ...) : RunResult
+  }
+}
+
+User "1" -- "0..*" Video : possède >
+User "1" -- "0..*" Analysis : lance >
+Video "1" -- "0..*" Analysis : analysée par >
+Scene "1" -- "0..*" Analysis : décrit la caméra de >
+User "0..1" -- "0..*" Scene : a ajouté >
+Analysis "1" *-- "0..*" VehicleCount : comptages
+Analysis "1" *-- "0..*" Alert : alertes
+User "0..1" -- "0..*" Alert : valide >
+User "0..1" -- "0..*" ActivityLog : auteur de >
+User "1" -- "0..*" LiveSession : démarre >
+LiveEngine ..> LiveSession : enregistre
+LiveEngine ..> LiveSource
+LiveEngine ..> SceneConfig
+LiveEngine ..> LineCounter : compte avec
+RunVideo ..> LineCounter
+RagEngine ..> BM25 : classe
+RagEngine ..> LLM : rédige
+User ..> Role
+Analysis ..> AnalysisStatus
+Alert ..> AlertStatus
+
+AnalysisRunner ..> Analysis : met à jour, crée comptages et alertes
+AnalysisRunner ..> RunVideo : appelle
+RunVideo ..> SceneConfig
+RunVideo ..> RunResult : produit
+Scene ..> SceneConfig : JSON validé par
+@enduml

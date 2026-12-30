@@ -77,7 +77,8 @@ def draw_frame(frame: np.ndarray, scene: SceneConfig, objects: list[TrackedObjec
                class_of, speed_of, counts_by_line: dict, totals_by_class: dict,
                light_state: LightState | None = None, light_roi_px=None,
                flagged_ids: set[int] | None = None, persons: list | None = None,
-               blur_persons: bool = False, t: float = 0.0, method: str = "") -> np.ndarray:
+               blur_persons: bool = False, t: float = 0.0, method: str = "",
+               approx_speed: bool = False) -> np.ndarray:
     img = frame.copy()
     if blur_persons and persons:
         blur_boxes(img, persons)
@@ -97,7 +98,7 @@ def draw_frame(frame: np.ndarray, scene: SceneConfig, objects: list[TrackedObjec
         label = f"#{obj.track_id} {cls}"
         v = speed_of(obj.track_id) if speed_of else None
         if v is not None:
-            label += f" {v:.0f} km/h"
+            label += f" {'~' if approx_speed else ''}{v:.0f} km/h"   # ~ : vitesse approximative (sans calibration)
         _text(img, label, (x1, max(15, y1 - 5)), 0.45, (255, 255, 255), 1, col)
 
     if light_roi_px is not None:
