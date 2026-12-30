@@ -1,0 +1,23 @@
+{% extends "auth/auth_base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<h1 class="mb-1">Connexion</h1>
+<p class="text-muted mb-4">Accédez à votre espace d'analyse.</p>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3">
+    <label class="form-label" for="identifiant">Identifiant ou e-mail</label>
+    <input class="form-control form-control-lg" id="identifiant" name="identifiant" autocomplete="username" required autofocus>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="mot_de_passe">Mot de passe</label>
+    <input class="form-control form-control-lg" id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" required>
+  </div>
+  <div class="form-check mb-4">
+    <input class="form-check-input" type="checkbox" id="se_souvenir" name="se_souvenir" value="1">
+    <label class="form-check-label" for="se_souvenir">Rester connecté</label>
+  </div>
+  <button class="btn btn-primary btn-lg w-100" type="submit">Se connecter</button>
+</form>
+<p class="text-center text-muted mt-4 mb-0">Pas encore de compte ? <a href="{{ url_for('auth.register') }}">Créer un compte</a></p>
+{% endblock %}

@@ -103,7 +103,7 @@ def main() -> int:
         t = idx / fps
         mine = counts[counts.video == name]
         txt = [f"{name}  image {idx}/{n_frames}  t={t:.2f}s  {'LECTURE' if playing else 'PAUSE'}  classe: {cls}",
-               "  ".join(f"{chr(key)}={l}:{d}" for key, (l, d) in keymap.items()),
+               "  ".join(f"{chr(key)}={lab}:{d}" for key, (lab, d) in keymap.items()),
                f"annotes: {len(mine)}  infractions: {len(viols[viols.video == name])}"]
         for r in mine.tail(3).itertuples():
             txt.append(f"  {r.timestamp_s:.2f}s {r.line_id} {r.direction} {r.class_name}")

@@ -1,0 +1,7 @@
+{
+  "name": "image_entiere",
+  "generique": true,
+  "description": "Scène générique pour n'importe quelle vidéo : pas de ligne de comptage. Chaque véhicule suivi et en mouvement est compté une fois sur toute l'image ; le sens est la direction du déplacement dans l'image. Ni vitesse ni feu rouge (pas de calibration).",
+  "anchor": "bottom_center",
+  "counting_lines": []
+}

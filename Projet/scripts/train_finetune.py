@@ -63,6 +63,16 @@ def main() -> int:
                                      "classes_absentes_en_validation")},
                      indent=2, ensure_ascii=False))
     print(f"\nPoids : {m['weights']}\nConfig : {m['config']}")
+    from vehicle_counter.tracking import log_run
+
+    images = list(data.parent.rglob("*.jpg")) + list(data.parent.rglob("*.txt"))   # images et étiquettes
+    run_id = log_run({**{k: v for k, v in t.items() if k != "device"}, "device": device, "nom": name,
+                      "classes": ",".join(classes)},
+                     {k: m[k] for k in ("map50", "map50_95", "precision", "recall") if k in m},
+                     data_files=images, artifacts=[m["weights"], m["config"]], run_name=name,
+                     tags={"type": "fine-tuning"})
+    if run_id:
+        print(f"Run MLflow : {run_id}")
     print("Étape suivante (sur les vidéos de TEST) :\n"
           f"    python scripts/run.py --video data/videos/<test>.mp4 --scene config/scenes/<test>.json "
           f"--config {m['config']} --name yolo_finetune\n"

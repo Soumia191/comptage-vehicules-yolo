@@ -1,0 +1,380 @@
+{
+  "system": {
+    "method": [
+      "yolo:yolo26n",
+      "yolo:yolo26s"
+    ],
+    "videos": [
+      "demo_carrefour_feu",
+      "demo_parking"
+    ],
+    "counts": {
+      "n_videos": 2,
+      "n_gt": 15,
+      "n_pred": 15,
+      "wape": 0.0,
+      "worst_direction_wape": 0.0,
+      "crossing": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "by_direction": [
+        {
+          "line_id": "L1",
+          "direction": "descendant",
+          "pred": 2,
+          "gt": 2,
+          "wape": 0.0
+        },
+        {
+          "line_id": "L1",
+          "direction": "montant",
+          "pred": 2,
+          "gt": 2,
+          "wape": 0.0
+        },
+        {
+          "line_id": "L1_approche",
+          "direction": "approche",
+          "pred": 7,
+          "gt": 7,
+          "wape": 0.0
+        },
+        {
+          "line_id": "L2_depart",
+          "direction": "depart",
+          "pred": 4,
+          "gt": 4,
+          "wape": 0.0
+        }
+      ],
+      "by_video": [
+        {
+          "video": "demo_carrefour_feu",
+          "pred": 11,
+          "gt": 11,
+          "wape": 0.0
+        },
+        {
+          "video": "demo_parking",
+          "pred": 4,
+          "gt": 4,
+          "wape": 0.0
+        }
+      ],
+      "interval_s": 900,
+      "tolerance_s": 1.0,
+      "by_class": false
+    },
+    "counts_by_condition": {
+      "jour": {
+        "n_videos": 2,
+        "n_gt": 15,
+        "n_pred": 15,
+        "wape": 0.0,
+        "worst_direction_wape": 0.0,
+        "crossing": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "by_direction": [
+          {
+            "line_id": "L1",
+            "direction": "descendant",
+            "pred": 2,
+            "gt": 2,
+            "wape": 0.0
+          },
+          {
+            "line_id": "L1",
+            "direction": "montant",
+            "pred": 2,
+            "gt": 2,
+            "wape": 0.0
+          },
+          {
+            "line_id": "L1_approche",
+            "direction": "approche",
+            "pred": 7,
+            "gt": 7,
+            "wape": 0.0
+          },
+          {
+            "line_id": "L2_depart",
+            "direction": "depart",
+            "pred": 4,
+            "gt": 4,
+            "wape": 0.0
+          }
+        ],
+        "by_video": [
+          {
+            "video": "demo_carrefour_feu",
+            "pred": 11,
+            "gt": 11,
+            "wape": 0.0
+          },
+          {
+            "video": "demo_parking",
+            "pred": 4,
+            "gt": 4,
+            "wape": 0.0
+          }
+        ],
+        "interval_s": 900,
+        "tolerance_s": 1.0,
+        "by_class": false
+      }
+    },
+    "fps": 10.485150139473829,
+    "video_fps": 21.235014985014985,
+    "violations": {
+      "feu_rouge": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "baseline": {
+    "method": [
+      "baseline:mog2"
+    ],
+    "videos": [
+      "demo_carrefour_feu",
+      "demo_parking"
+    ],
+    "counts": {
+      "n_videos": 2,
+      "n_gt": 15,
+      "n_pred": 20,
+      "wape": 0.3333333333333333,
+      "worst_direction_wape": 0.42857142857142855,
+      "crossing": {
+        "tp": 14,
+        "fp": 6,
+        "fn": 1,
+        "precision": 0.7,
+        "recall": 0.9333333333333333,
+        "f1": 0.8
+      },
+      "by_direction": [
+        {
+          "line_id": "L1",
+          "direction": "descendant",
+          "pred": 2,
+          "gt": 2,
+          "wape": 0.0
+        },
+        {
+          "line_id": "L1",
+          "direction": "montant",
+          "pred": 2,
+          "gt": 2,
+          "wape": 0.0
+        },
+        {
+          "line_id": "L1_approche",
+          "direction": "approche",
+          "pred": 10,
+          "gt": 7,
+          "wape": 0.42857142857142855
+        },
+        {
+          "line_id": "L1_approche",
+          "direction": "depart",
+          "pred": 1,
+          "gt": 0,
+          "wape": null
+        },
+        {
+          "line_id": "L2_depart",
+          "direction": "approche",
+          "pred": 1,
+          "gt": 0,
+          "wape": null
+        },
+        {
+          "line_id": "L2_depart",
+          "direction": "depart",
+          "pred": 4,
+          "gt": 4,
+          "wape": 0.0
+        }
+      ],
+      "by_video": [
+        {
+          "video": "demo_carrefour_feu",
+          "pred": 16,
+          "gt": 11,
+          "wape": 0.45454545454545453
+        },
+        {
+          "video": "demo_parking",
+          "pred": 4,
+          "gt": 4,
+          "wape": 0.0
+        }
+      ],
+      "interval_s": 900,
+      "tolerance_s": 1.0,
+      "by_class": false
+    },
+    "counts_by_condition": {
+      "jour": {
+        "n_videos": 2,
+        "n_gt": 15,
+        "n_pred": 20,
+        "wape": 0.3333333333333333,
+        "worst_direction_wape": 0.42857142857142855,
+        "crossing": {
+          "tp": 14,
+          "fp": 6,
+          "fn": 1,
+          "precision": 0.7,
+          "recall": 0.9333333333333333,
+          "f1": 0.8
+        },
+        "by_direction": [
+          {
+            "line_id": "L1",
+            "direction": "descendant",
+            "pred": 2,
+            "gt": 2,
+            "wape": 0.0
+          },
+          {
+            "line_id": "L1",
+            "direction": "montant",
+            "pred": 2,
+            "gt": 2,
+            "wape": 0.0
+          },
+          {
+            "line_id": "L1_approche",
+            "direction": "approche",
+            "pred": 10,
+            "gt": 7,
+            "wape": 0.42857142857142855
+          },
+          {
+            "line_id": "L1_approche",
+            "direction": "depart",
+            "pred": 1,
+            "gt": 0,
+            "wape": null
+          },
+          {
+            "line_id": "L2_depart",
+            "direction": "approche",
+            "pred": 1,
+            "gt": 0,
+            "wape": null
+          },
+          {
+            "line_id": "L2_depart",
+            "direction": "depart",
+            "pred": 4,
+            "gt": 4,
+            "wape": 0.0
+          }
+        ],
+        "by_video": [
+          {
+            "video": "demo_carrefour_feu",
+            "pred": 16,
+            "gt": 11,
+            "wape": 0.45454545454545453
+          },
+          {
+            "video": "demo_parking",
+            "pred": 4,
+            "gt": 4,
+            "wape": 0.0
+          }
+        ],
+        "interval_s": 900,
+        "tolerance_s": 1.0,
+        "by_class": false
+      }
+    },
+    "fps": 59.148410984264125,
+    "video_fps": 21.235014985014985,
+    "violations": {
+      "feu_rouge": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      }
+    }
+  },
+  "acceptance": [
+    {
+      "critere": "WAPE comptage (jour)",
+      "valeur": 0.0,
+      "condition": "<= 0.1",
+      "ok": true
+    },
+    {
+      "critere": "WAPE pire direction (jour)",
+      "valeur": 0.0,
+      "condition": "<= 0.1",
+      "ok": true
+    },
+    {
+      "critere": "F1 des franchissements",
+      "valeur": 1.0,
+      "condition": ">= 0.9",
+      "ok": true
+    },
+    {
+      "critere": "Gain vs baseline (WAPE baseline / WAPE système)",
+      "valeur": null,
+      "condition": ">= 2.0",
+      "ok": true
+    },
+    {
+      "critere": "Images/s de traitement",
+      "valeur": 10.485150139473829,
+      "condition": ">= 25.0",
+      "ok": false
+    },
+    {
+      "critere": "Précision alertes feu rouge",
+      "valeur": 1.0,
+      "condition": ">= 0.9",
+      "ok": true
+    },
+    {
+      "critere": "Rappel alertes feu rouge",
+      "valeur": 1.0,
+      "condition": ">= 0.7",
+      "ok": true
+    }
+  ],
+  "thresholds": {
+    "wape_max": 0.1,
+    "night_wape_max": 0.2,
+    "f1_min": 0.9,
+    "baseline_ratio_min": 2.0,
+    "fps_min": 25.0,
+    "redlight_precision_min": 0.9,
+    "redlight_recall_min": 0.7,
+    "speed_mae_max_kmh": 5.0,
+    "tolerance_s": 1.0
+  }
+}

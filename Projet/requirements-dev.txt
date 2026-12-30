@@ -1,0 +1,4 @@
+# Tout pour développer et lancer les tests : web, API, qualité du code
+-r requirements-web.txt
+-r requirements-api.txt
+ruff==0.17.8

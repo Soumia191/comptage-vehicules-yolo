@@ -1,7 +1,7 @@
 """Boucle principale : vidéo → suivi → comptage, vitesse, feu, infractions → fichiers de sortie.
 
 Sorties dans ``out_dir`` :
-* ``events.csv``        un franchissement de ligne par ligne ;
+* ``events.csv``        un franchissement de ligne par ligne (mode sans ligne : un véhicule par ligne) ;
 * ``counts_15min.csv``  comptages agrégés par tranche, ligne, sens et classe ;
 * ``violations.csv``    alertes (feu rouge, vitesse) avec le chemin du clip ;
 * ``clips/*.mp4``       clips des alertes (2 s avant / 2 s après) ;
@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Callable
@@ -23,10 +23,10 @@ import pandas as pd
 from .aggregation import EVENT_COLUMNS, VIOLATION_COLUMNS, aggregate_counts
 from .baseline import BackgroundSubtractionTracker
 from .config import SceneConfig
-from .counter import LineCounter
+from .counter import counting_mode, make_counter
 from .geometry import anchor_point
 from .objects import VehicleTracker
-from .speed import SpeedEstimator
+from .speed import make_speed_estimator, speed_mode
 from .traffic_light import LightState, TrafficLightMonitor
 from .video_io import open_writer, resize_max_width, video_info
 from .violations import ClipRecorder, RedLightDetector, SpeedingDetector
@@ -77,12 +77,11 @@ def run_video(video_path: str | Path, scene: SceneConfig, cfg: dict, out_dir: st
 
     tracker = build_tracker(method, cfg, w, h, stride)
     ccfg = cfg["counting"]
-    counter = LineCounter(scene.counting_lines, w, h, anchor=scene.anchor,
-                          min_track_hits=ccfg["min_track_hits"], forget_after_s=ccfg["forget_after_s"],
-                          video_name=video_name, duplicate_iou=ccfg.get("duplicate_iou", 0.7),
-                          duplicate_containment=ccfg.get("duplicate_containment", 0.8))
-    speed = SpeedEstimator(scene.homography, w, h, window_s=cfg["speed"]["window_s"],
-                           smoothing=cfg["speed"]["smoothing"])
+    mode = counting_mode(scene, ccfg)
+    counter = make_counter(scene, ccfg, w, h, video_name=video_name, mode=mode)
+    # en mode sans ligne, les lignes de la scène ne sont pas utilisées : on ne les dessine pas
+    draw_scene = replace(scene, counting_lines=[]) if mode == "tracks" else scene
+    speed = make_speed_estimator(scene, cfg, w, h)
     light = TrafficLightMonitor(scene.traffic_light, w, h)
 
     vcfg = cfg["violations"]
@@ -94,7 +93,7 @@ def run_video(video_path: str | Path, scene: SceneConfig, cfg: dict, out_dir: st
                                     heading_window_s=red_cfg.get("heading_window_s", 0.6),
                                     min_normal_ratio=red_cfg.get("min_normal_ratio", 0.35))
     speeding = None
-    if vcfg["speeding"].get("enabled") and scene.speed_limit_kmh and speed.enabled:
+    if vcfg["speeding"].get("enabled") and scene.speed_limit_kmh and speed.enabled and not speed.approximate:
         speeding = SpeedingDetector(scene.speed_limit_kmh, vcfg["speeding"]["min_speed_samples"], video_name)
     clips = ClipRecorder(out_dir / "clips", proc_fps, red_cfg["clip_pre_s"], red_cfg["clip_post_s"],
                          max_width=min(960, cfg["output"]["video_max_width"]))
@@ -127,7 +126,8 @@ def run_video(video_path: str | Path, scene: SceneConfig, cfg: dict, out_dir: st
             objects, persons = tracker.update(frame)
 
             for obj in objects:
-                speed.update(obj.track_id, anchor_point(obj.bbox, scene.anchor), t)
+                speed.update(obj.track_id, anchor_point(obj.bbox, scene.anchor), t, box=obj.bbox,
+                             class_name=obj.class_name)
                 last_seen[obj.track_id] = t
             counter.update(objects, frame_idx, t, speed_of=speed.get)
             state = light.update(frame, t)
@@ -144,11 +144,11 @@ def run_video(video_path: str | Path, scene: SceneConfig, cfg: dict, out_dir: st
                 flagged_until[v.track_id] = t + 2.0
 
             flagged = {tid for tid, until in flagged_until.items() if until >= t}
-            annotated = draw_frame(frame, scene, objects, counter.track_class, speed.get,
+            annotated = draw_frame(frame, draw_scene, objects, counter.track_class, speed.get,
                                    counter.totals_by_line(), counter.totals_by_class(),
                                    light_state=state if light.enabled else None, light_roi_px=light.roi_px,
                                    flagged_ids=flagged, persons=persons, blur_persons=blur, t=t,
-                                   method=tracker.name)
+                                   method=tracker.name, approx_speed=speed.approximate)
             for v in new_viol:
                 v.clip_path = clips.trigger(f"{v.type}_{video_name}_f{frame_idx:06d}_id{v.track_id}")
                 violations.append(v)
@@ -202,7 +202,10 @@ def run_video(video_path: str | Path, scene: SceneConfig, cfg: dict, out_dir: st
         "realtime_factor": round((frame_idx / elapsed) / fps, 2) if elapsed > 0 else None,
         "n_events": len(events_df),
         "n_violations": len(viol_df),
+        "counting_mode": mode,
+        "speed_mode": speed_mode(speed),
         "duplicates_suppressed": counter.suppressed_duplicates,
+        "tracks_relinked": getattr(counter, "relinked", 0),
         "alerts_rejected_heading": redlight.rejected_heading if redlight else 0,
         "start_datetime": start_datetime,
         "created_at": datetime.now().isoformat(timespec="seconds"),

@@ -1,0 +1,341 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1990" height="1390" viewBox="0 0 1990 1390" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<defs>
+  <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#33435c" stroke-width="1.4"/></marker>
+  <marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L17,9 L1,17 Z" fill="#ffffff" stroke="#33435c" stroke-width="1.4"/></marker>
+  <marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#33435c" stroke="#33435c" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M20,44 L20,20 L516.2,20 L526.2,44 Z" fill="#f3f5f9" stroke="#8a97ab" stroke-width="1.2"/>
+<rect x="20" y="44" width="1210" height="1331" fill="#fbfcfe" stroke="#8a97ab" stroke-width="1.2"/>
+<text x="29.0" y="37.0" font-size="13" text-anchor="start" fill="#2b3a52" font-weight="bold">Modèle de données — web/models.py (SQLAlchemy, base SQLite)</text>
+<path d="M1270,44 L1270,20 L1641.4,20 L1651.4,44 Z" fill="#f3f5f9" stroke="#8a97ab" stroke-width="1.2"/>
+<rect x="1270" y="44" width="700" height="306" fill="#fbfcfe" stroke="#8a97ab" stroke-width="1.2"/>
+<text x="1279.0" y="37.0" font-size="13" text-anchor="start" fill="#2b3a52" font-weight="bold">Service caméra en direct — web/services/live.py</text>
+<path d="M1270,414 L1270,390 L1575.2,390 L1585.2,414 Z" fill="#f3f5f9" stroke="#8a97ab" stroke-width="1.2"/>
+<rect x="1270" y="414" width="700" height="306" fill="#fbfcfe" stroke="#8a97ab" stroke-width="1.2"/>
+<text x="1279.0" y="407.0" font-size="13" text-anchor="start" fill="#2b3a52" font-weight="bold">Pipeline existant — src/vehicle_counter</text>
+<path d="M1270,784 L1270,760 L1674.4,760 L1684.4,784 Z" fill="#f3f5f9" stroke="#8a97ab" stroke-width="1.2"/>
+<rect x="1270" y="784" width="700" height="226" fill="#fbfcfe" stroke="#8a97ab" stroke-width="1.2"/>
+<text x="1279.0" y="777.0" font-size="13" text-anchor="start" fill="#2b3a52" font-weight="bold">Service d&#x27;analyse — web/services/analysis_runner.py</text>
+<path d="M1270,1074 L1270,1050 L1638.5,1050 L1648.5,1074 Z" fill="#f3f5f9" stroke="#8a97ab" stroke-width="1.2"/>
+<rect x="1270" y="1074" width="700" height="301" fill="#fbfcfe" stroke="#8a97ab" stroke-width="1.2"/>
+<text x="1279.0" y="1067.0" font-size="13" text-anchor="start" fill="#2b3a52" font-weight="bold">Assistant IA (RAG) — src/vehicle_counter/rag.py</text>
+<rect x="60" y="70" width="270.0" height="146" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="60.75" y="70.75" width="268.5" height="45.25" fill="#e9eef6"/>
+<line x1="60" y1="116" x2="330.0" y2="116" stroke="#1f3354" stroke-width="1.2"/>
+<text x="195.0" y="90.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«table activity_logs»</text>
+<text x="195.0" y="107.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">ActivityLog</text>
+<text x="71.0" y="135.0" font-size="13" text-anchor="start" fill="#1d2738">- id : int</text>
+<text x="71.0" y="153.0" font-size="13" text-anchor="start" fill="#1d2738">- action : str</text>
+<text x="71.0" y="171.0" font-size="13" text-anchor="start" fill="#1d2738">- details : str</text>
+<text x="71.0" y="189.0" font-size="13" text-anchor="start" fill="#1d2738">- ip_address : str</text>
+<text x="71.0" y="207.0" font-size="13" text-anchor="start" fill="#1d2738">- created_at : datetime</text>
+<rect x="60" y="430" width="270.0" height="236" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="60.75" y="430.75" width="268.5" height="45.25" fill="#e9eef6"/>
+<line x1="60" y1="476" x2="330.0" y2="476" stroke="#1f3354" stroke-width="1.2"/>
+<text x="195.0" y="450.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«table videos»</text>
+<text x="195.0" y="467.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">Video</text>
+<text x="71.0" y="495.0" font-size="13" text-anchor="start" fill="#1d2738">- id : int</text>
+<text x="71.0" y="513.0" font-size="13" text-anchor="start" fill="#1d2738">- original_name : str</text>
+<text x="71.0" y="531.0" font-size="13" text-anchor="start" fill="#1d2738">- stored_path : str</text>
+<text x="71.0" y="549.0" font-size="13" text-anchor="start" fill="#1d2738">- is_demo : bool</text>
+<text x="71.0" y="567.0" font-size="13" text-anchor="start" fill="#1d2738">- size_bytes : int</text>
+<text x="71.0" y="585.0" font-size="13" text-anchor="start" fill="#1d2738">- duration_s : float</text>
+<text x="71.0" y="603.0" font-size="13" text-anchor="start" fill="#1d2738">- fps : float</text>
+<text x="71.0" y="621.0" font-size="13" text-anchor="start" fill="#1d2738">- width : int</text>
+<text x="71.0" y="639.0" font-size="13" text-anchor="start" fill="#1d2738">- height : int</text>
+<text x="71.0" y="657.0" font-size="13" text-anchor="start" fill="#1d2738">- uploaded_at : datetime</text>
+<rect x="60" y="1060" width="150.0" height="110" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="60.75" y="1060.75" width="148.5" height="45.25" fill="#e9eef6"/>
+<line x1="60" y1="1106" x2="210.0" y2="1106" stroke="#1f3354" stroke-width="1.2"/>
+<text x="135.0" y="1080.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«enumeration»</text>
+<text x="135.0" y="1097.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">AlertStatus</text>
+<text x="71.0" y="1125.0" font-size="13" text-anchor="start" fill="#1d2738">A_VERIFIER</text>
+<text x="71.0" y="1143.0" font-size="13" text-anchor="start" fill="#1d2738">CONFIRMEE</text>
+<text x="71.0" y="1161.0" font-size="13" text-anchor="start" fill="#1d2738">REJETEE</text>
+<rect x="420" y="60" width="350.0" height="318" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="420.75" y="60.75" width="348.5" height="45.25" fill="#e9eef6"/>
+<line x1="420" y1="106" x2="770.0" y2="106" stroke="#1f3354" stroke-width="1.2"/>
+<text x="595.0" y="80.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«table users»</text>
+<text x="595.0" y="97.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">User</text>
+<text x="431.0" y="125.0" font-size="13" text-anchor="start" fill="#1d2738">- id : int</text>
+<text x="431.0" y="143.0" font-size="13" text-anchor="start" fill="#1d2738">- username : str {unique}</text>
+<text x="431.0" y="161.0" font-size="13" text-anchor="start" fill="#1d2738">- email : str {unique}</text>
+<text x="431.0" y="179.0" font-size="13" text-anchor="start" fill="#1d2738">- full_name : str</text>
+<text x="431.0" y="197.0" font-size="13" text-anchor="start" fill="#1d2738">- password_hash : str</text>
+<text x="431.0" y="215.0" font-size="13" text-anchor="start" fill="#1d2738">- role : str {admin | utilisateur}</text>
+<text x="431.0" y="233.0" font-size="13" text-anchor="start" fill="#1d2738">- is_active_account : bool</text>
+<text x="431.0" y="251.0" font-size="13" text-anchor="start" fill="#1d2738">- must_change_password : bool</text>
+<text x="431.0" y="269.0" font-size="13" text-anchor="start" fill="#1d2738">- created_at : datetime</text>
+<text x="431.0" y="287.0" font-size="13" text-anchor="start" fill="#1d2738">- last_login : datetime</text>
+<line x1="420" y1="296.0" x2="770.0" y2="296.0" stroke="#1f3354" stroke-width="1"/>
+<text x="431.0" y="315.0" font-size="13" text-anchor="start" fill="#1d2738">+ set_password(mdp : str)</text>
+<text x="431.0" y="333.0" font-size="13" text-anchor="start" fill="#1d2738">+ check_password(mdp : str) : bool</text>
+<text x="431.0" y="351.0" font-size="13" text-anchor="start" fill="#1d2738">+ is_admin() : bool</text>
+<text x="431.0" y="369.0" font-size="13" text-anchor="start" fill="#1d2738">+ is_active() : bool</text>
+<rect x="420" y="540" width="350.0" height="390" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="420.75" y="540.75" width="348.5" height="45.25" fill="#e9eef6"/>
+<line x1="420" y1="586" x2="770.0" y2="586" stroke="#1f3354" stroke-width="1.2"/>
+<text x="595.0" y="560.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«table analyses»</text>
+<text x="595.0" y="577.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">Analysis</text>
+<text x="431.0" y="605.0" font-size="13" text-anchor="start" fill="#1d2738">- id : int</text>
+<text x="431.0" y="623.0" font-size="13" text-anchor="start" fill="#1d2738">- method : str  (yolo | baseline)</text>
+<text x="431.0" y="641.0" font-size="13" text-anchor="start" fill="#1d2738">- weights : str</text>
+<text x="431.0" y="659.0" font-size="13" text-anchor="start" fill="#1d2738">- stride : int</text>
+<text x="431.0" y="677.0" font-size="13" text-anchor="start" fill="#1d2738">- save_video : bool</text>
+<text x="431.0" y="695.0" font-size="13" text-anchor="start" fill="#1d2738">- status : AnalysisStatus</text>
+<text x="431.0" y="713.0" font-size="13" text-anchor="start" fill="#1d2738">- progress : int</text>
+<text x="431.0" y="731.0" font-size="13" text-anchor="start" fill="#1d2738">- out_dir : str</text>
+<text x="431.0" y="749.0" font-size="13" text-anchor="start" fill="#1d2738">- n_events : int</text>
+<text x="431.0" y="767.0" font-size="13" text-anchor="start" fill="#1d2738">- n_violations : int</text>
+<text x="431.0" y="785.0" font-size="13" text-anchor="start" fill="#1d2738">- processing_fps : float</text>
+<text x="431.0" y="803.0" font-size="13" text-anchor="start" fill="#1d2738">- error_message : str</text>
+<text x="431.0" y="821.0" font-size="13" text-anchor="start" fill="#1d2738">- created_at : datetime</text>
+<text x="431.0" y="839.0" font-size="13" text-anchor="start" fill="#1d2738">- started_at : datetime</text>
+<text x="431.0" y="857.0" font-size="13" text-anchor="start" fill="#1d2738">- finished_at : datetime</text>
+<line x1="420" y1="866.0" x2="770.0" y2="866.0" stroke="#1f3354" stroke-width="1"/>
+<text x="431.0" y="885.0" font-size="13" text-anchor="start" fill="#1d2738">+ is_finished() : bool</text>
+<text x="431.0" y="903.0" font-size="13" text-anchor="start" fill="#1d2738">+ duration_s() : float</text>
+<text x="431.0" y="921.0" font-size="13" text-anchor="start" fill="#1d2738">+ can_be_viewed_by(user : User) : bool</text>
+<rect x="300" y="1060" width="330.0" height="282" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="300.75" y="1060.75" width="328.5" height="45.25" fill="#e9eef6"/>
+<line x1="300" y1="1106" x2="630.0" y2="1106" stroke="#1f3354" stroke-width="1.2"/>
+<text x="465.0" y="1080.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«table alerts»</text>
+<text x="465.0" y="1097.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">Alert</text>
+<text x="311.0" y="1125.0" font-size="13" text-anchor="start" fill="#1d2738">- id : int</text>
+<text x="311.0" y="1143.0" font-size="13" text-anchor="start" fill="#1d2738">- type : str  (feu_rouge | exces_vitesse)</text>
+<text x="311.0" y="1161.0" font-size="13" text-anchor="start" fill="#1d2738">- timestamp_s : float</text>
+<text x="311.0" y="1179.0" font-size="13" text-anchor="start" fill="#1d2738">- track_id : int</text>
+<text x="311.0" y="1197.0" font-size="13" text-anchor="start" fill="#1d2738">- class_name : str</text>
+<text x="311.0" y="1215.0" font-size="13" text-anchor="start" fill="#1d2738">- speed_kmh : float</text>
+<text x="311.0" y="1233.0" font-size="13" text-anchor="start" fill="#1d2738">- clip_path : str</text>
+<text x="311.0" y="1251.0" font-size="13" text-anchor="start" fill="#1d2738">- note : str</text>
+<text x="311.0" y="1269.0" font-size="13" text-anchor="start" fill="#1d2738">- status : AlertStatus</text>
+<text x="311.0" y="1287.0" font-size="13" text-anchor="start" fill="#1d2738">- reviewed_at : datetime</text>
+<text x="311.0" y="1305.0" font-size="13" text-anchor="start" fill="#1d2738">- review_comment : str</text>
+<line x1="300" y1="1314.0" x2="630.0" y2="1314.0" stroke="#1f3354" stroke-width="1"/>
+<text x="311.0" y="1333.0" font-size="13" text-anchor="start" fill="#1d2738">+ type_label() : str</text>
+<rect x="680" y="1060" width="250.0" height="146" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="680.75" y="1060.75" width="248.5" height="45.25" fill="#e9eef6"/>
+<line x1="680" y1="1106" x2="930.0" y2="1106" stroke="#1f3354" stroke-width="1.2"/>
+<text x="805.0" y="1080.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«table vehicle_counts»</text>
+<text x="805.0" y="1097.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">VehicleCount</text>
+<text x="691.0" y="1125.0" font-size="13" text-anchor="start" fill="#1d2738">- id : int</text>
+<text x="691.0" y="1143.0" font-size="13" text-anchor="start" fill="#1d2738">- line_id : str</text>
+<text x="691.0" y="1161.0" font-size="13" text-anchor="start" fill="#1d2738">- direction : str</text>
+<text x="691.0" y="1179.0" font-size="13" text-anchor="start" fill="#1d2738">- class_name : str</text>
+<text x="691.0" y="1197.0" font-size="13" text-anchor="start" fill="#1d2738">- count : int</text>
+<rect x="880" y="60" width="320.0" height="354" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="880.75" y="60.75" width="318.5" height="45.25" fill="#e9eef6"/>
+<line x1="880" y1="106" x2="1200.0" y2="106" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1040.0" y="80.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«table live_sessions»</text>
+<text x="1040.0" y="97.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">LiveSession</text>
+<text x="891.0" y="125.0" font-size="13" text-anchor="start" fill="#1d2738">- id : int</text>
+<text x="891.0" y="143.0" font-size="13" text-anchor="start" fill="#1d2738">- source_kind : str  (webcam | demo | url)</text>
+<text x="891.0" y="161.0" font-size="13" text-anchor="start" fill="#1d2738">- source_label : str</text>
+<text x="891.0" y="179.0" font-size="13" text-anchor="start" fill="#1d2738">- scene_name : str</text>
+<text x="891.0" y="197.0" font-size="13" text-anchor="start" fill="#1d2738">- weights : str</text>
+<text x="891.0" y="215.0" font-size="13" text-anchor="start" fill="#1d2738">- status : str</text>
+<text x="891.0" y="233.0" font-size="13" text-anchor="start" fill="#1d2738">- started_at : datetime</text>
+<text x="891.0" y="251.0" font-size="13" text-anchor="start" fill="#1d2738">- ended_at : datetime</text>
+<text x="891.0" y="269.0" font-size="13" text-anchor="start" fill="#1d2738">- frames : int</text>
+<text x="891.0" y="287.0" font-size="13" text-anchor="start" fill="#1d2738">- avg_fps : float</text>
+<text x="891.0" y="305.0" font-size="13" text-anchor="start" fill="#1d2738">- n_events : int</text>
+<text x="891.0" y="323.0" font-size="13" text-anchor="start" fill="#1d2738">- counts_json : str</text>
+<text x="891.0" y="341.0" font-size="13" text-anchor="start" fill="#1d2738">- out_dir : str</text>
+<text x="891.0" y="359.0" font-size="13" text-anchor="start" fill="#1d2738">- error_message : str</text>
+<line x1="880" y1="368.0" x2="1200.0" y2="368.0" stroke="#1f3354" stroke-width="1"/>
+<text x="891.0" y="387.0" font-size="13" text-anchor="start" fill="#1d2738">+ counts() : dict</text>
+<text x="891.0" y="405.0" font-size="13" text-anchor="start" fill="#1d2738">+ duration_s() : float</text>
+<rect x="880" y="490" width="290.0" height="236" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="880.75" y="490.75" width="288.5" height="45.25" fill="#e9eef6"/>
+<line x1="880" y1="536" x2="1170.0" y2="536" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1025.0" y="510.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«table scenes»</text>
+<text x="1025.0" y="527.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">Scene</text>
+<text x="891.0" y="555.0" font-size="13" text-anchor="start" fill="#1d2738">- id : int</text>
+<text x="891.0" y="573.0" font-size="13" text-anchor="start" fill="#1d2738">- key : str {unique}</text>
+<text x="891.0" y="591.0" font-size="13" text-anchor="start" fill="#1d2738">- name : str</text>
+<text x="891.0" y="609.0" font-size="13" text-anchor="start" fill="#1d2738">- description : str</text>
+<text x="891.0" y="627.0" font-size="13" text-anchor="start" fill="#1d2738">- json_path : str</text>
+<text x="891.0" y="645.0" font-size="13" text-anchor="start" fill="#1d2738">- n_lines : int</text>
+<text x="891.0" y="663.0" font-size="13" text-anchor="start" fill="#1d2738">- has_stop_line : bool</text>
+<text x="891.0" y="681.0" font-size="13" text-anchor="start" fill="#1d2738">- has_homography : bool</text>
+<text x="891.0" y="699.0" font-size="13" text-anchor="start" fill="#1d2738">- recommended_weights : str</text>
+<text x="891.0" y="717.0" font-size="13" text-anchor="start" fill="#1d2738">- is_enabled : bool</text>
+<rect x="980" y="1060" width="190.0" height="128" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="980.75" y="1060.75" width="188.5" height="45.25" fill="#e9eef6"/>
+<line x1="980" y1="1106" x2="1170.0" y2="1106" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1075.0" y="1080.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«enumeration»</text>
+<text x="1075.0" y="1097.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">AnalysisStatus</text>
+<text x="991.0" y="1125.0" font-size="13" text-anchor="start" fill="#1d2738">EN_ATTENTE</text>
+<text x="991.0" y="1143.0" font-size="13" text-anchor="start" fill="#1d2738">EN_COURS</text>
+<text x="991.0" y="1161.0" font-size="13" text-anchor="start" fill="#1d2738">TERMINEE</text>
+<text x="991.0" y="1179.0" font-size="13" text-anchor="start" fill="#1d2738">ERREUR</text>
+<rect x="1300" y="70" width="330.0" height="174" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1300.75" y="70.75" width="328.5" height="45.25" fill="#e9eef6"/>
+<line x1="1300" y1="116" x2="1630.0" y2="116" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1465.0" y="90.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«service»</text>
+<text x="1465.0" y="107.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">LiveEngine</text>
+<text x="1311.0" y="135.0" font-size="13" text-anchor="start" fill="#1d2738">- state : dict</text>
+<text x="1311.0" y="153.0" font-size="13" text-anchor="start" fill="#1d2738">- jpeg : bytes</text>
+<line x1="1300" y1="162.0" x2="1630.0" y2="162.0" stroke="#1f3354" stroke-width="1"/>
+<text x="1311.0" y="181.0" font-size="13" text-anchor="start" fill="#1d2738">+ start(session, source, scene, cfg)</text>
+<text x="1311.0" y="199.0" font-size="13" text-anchor="start" fill="#1d2738">+ stop()</text>
+<text x="1311.0" y="217.0" font-size="13" text-anchor="start" fill="#1d2738">+ mjpeg() : flux MJPEG</text>
+<text x="1311.0" y="235.0" font-size="13" text-anchor="start" fill="#1d2738">+ status() : dict</text>
+<rect x="1700" y="70" width="245.0" height="122" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1700.75" y="70.75" width="243.5" height="29.25" fill="#e9eef6"/>
+<line x1="1700" y1="100" x2="1945.0" y2="100" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1822.5" y="91.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">LiveSource</text>
+<text x="1711.0" y="119.0" font-size="13" text-anchor="start" fill="#1d2738">+ kind : str</text>
+<text x="1711.0" y="137.0" font-size="13" text-anchor="start" fill="#1d2738">+ value : str</text>
+<text x="1711.0" y="155.0" font-size="13" text-anchor="start" fill="#1d2738">+ label : str</text>
+<line x1="1700" y1="164.0" x2="1945.0" y2="164.0" stroke="#1f3354" stroke-width="1"/>
+<text x="1711.0" y="183.0" font-size="13" text-anchor="start" fill="#1d2738">+ parse_source(texte) : LiveSource</text>
+<rect x="1300" y="440" width="290.0" height="76" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1300.75" y="440.75" width="288.5" height="29.25" fill="#e9eef6"/>
+<line x1="1300" y1="470" x2="1590.0" y2="470" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1445.0" y="461.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">SceneConfig</text>
+<text x="1311.0" y="494.0" font-size="13" text-anchor="start" fill="#1d2738">+ load(path) : SceneConfig</text>
+<text x="1311.0" y="512.0" font-size="13" text-anchor="start" fill="#1d2738">+ from_dict(data) : SceneConfig</text>
+<rect x="1660" y="440" width="270.0" height="76" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1660.75" y="440.75" width="268.5" height="29.25" fill="#e9eef6"/>
+<line x1="1660" y1="470" x2="1930.0" y2="470" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1795.0" y="461.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">LineCounter</text>
+<text x="1671.0" y="494.0" font-size="13" text-anchor="start" fill="#1d2738">+ update(objets, image, t)</text>
+<text x="1671.0" y="512.0" font-size="13" text-anchor="start" fill="#1d2738">+ totals_by_line() : dict</text>
+<rect x="1300" y="600" width="330.0" height="74" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1300.75" y="600.75" width="328.5" height="45.25" fill="#e9eef6"/>
+<line x1="1300" y1="646" x2="1630.0" y2="646" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1465.0" y="620.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«fonction»</text>
+<text x="1465.0" y="637.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">run_video()</text>
+<text x="1311.0" y="670.0" font-size="13" text-anchor="start" fill="#1d2738">+ run_video(video, scene, cfg, …) : RunResult</text>
+<rect x="1700" y="580" width="230.0" height="94" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1700.75" y="580.75" width="228.5" height="29.25" fill="#e9eef6"/>
+<line x1="1700" y1="610" x2="1930.0" y2="610" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1815.0" y="601.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">RunResult</text>
+<text x="1711.0" y="629.0" font-size="13" text-anchor="start" fill="#1d2738">+ out_dir : Path</text>
+<text x="1711.0" y="647.0" font-size="13" text-anchor="start" fill="#1d2738">+ events : DataFrame</text>
+<text x="1711.0" y="665.0" font-size="13" text-anchor="start" fill="#1d2738">+ meta : dict</text>
+<rect x="1300" y="800" width="380.0" height="174" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1300.75" y="800.75" width="378.5" height="45.25" fill="#e9eef6"/>
+<line x1="1300" y1="846" x2="1680.0" y2="846" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1490.0" y="820.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«service»</text>
+<text x="1490.0" y="837.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">AnalysisRunner</text>
+<text x="1311.0" y="865.0" font-size="13" text-anchor="start" fill="#1d2738">- queue : Queue</text>
+<text x="1311.0" y="883.0" font-size="13" text-anchor="start" fill="#1d2738">- thread : Thread</text>
+<line x1="1300" y1="892.0" x2="1680.0" y2="892.0" stroke="#1f3354" stroke-width="1"/>
+<text x="1311.0" y="911.0" font-size="13" text-anchor="start" fill="#1d2738">+ init_app(app)</text>
+<text x="1311.0" y="929.0" font-size="13" text-anchor="start" fill="#1d2738">+ submit(analysis_id : int)</text>
+<text x="1311.0" y="947.0" font-size="13" text-anchor="start" fill="#1d2738">+ run_analysis(analysis_id : int)</text>
+<text x="1311.0" y="965.0" font-size="13" text-anchor="start" fill="#1d2738">+ import_results(analysis, out_dir, meta)</text>
+<rect x="1300" y="1100" width="390.0" height="174" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1300.75" y="1100.75" width="388.5" height="45.25" fill="#e9eef6"/>
+<line x1="1300" y1="1146" x2="1690.0" y2="1146" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1495.0" y="1120.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«service»</text>
+<text x="1495.0" y="1137.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">RagEngine</text>
+<text x="1311.0" y="1165.0" font-size="13" text-anchor="start" fill="#1d2738">- chunks : list[Chunk]</text>
+<text x="1311.0" y="1183.0" font-size="13" text-anchor="start" fill="#1d2738">- run_dir : Path  (Analysis ou LiveSession)</text>
+<text x="1311.0" y="1201.0" font-size="13" text-anchor="start" fill="#1d2738">- embeddings : list</text>
+<line x1="1300" y1="1210.0" x2="1690.0" y2="1210.0" stroke="#1f3354" stroke-width="1"/>
+<text x="1311.0" y="1229.0" font-size="13" text-anchor="start" fill="#1d2738">+ retrieve(question, k) : list[Hit]</text>
+<text x="1311.0" y="1247.0" font-size="13" text-anchor="start" fill="#1d2738">+ build_messages(question, hits, history)</text>
+<text x="1311.0" y="1265.0" font-size="13" text-anchor="start" fill="#1d2738">+ extractive_answer(question, hits) : str</text>
+<rect x="1745" y="1100" width="190.0" height="86" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1745.75" y="1100.75" width="188.5" height="29.25" fill="#e9eef6"/>
+<line x1="1745" y1="1130" x2="1935.0" y2="1130" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1840.0" y="1121.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">BM25</text>
+<text x="1756.0" y="1149.0" font-size="13" text-anchor="start" fill="#1d2738">- idf : dict</text>
+<line x1="1745" y1="1158.0" x2="1935.0" y2="1158.0" stroke="#1f3354" stroke-width="1"/>
+<text x="1756.0" y="1177.0" font-size="13" text-anchor="start" fill="#1d2738">+ scores(tokens) : list</text>
+<rect x="1745" y="1215" width="190.0" height="92" fill="#ffffff" stroke="#1f3354" stroke-width="1.5"/>
+<rect x="1745.75" y="1215.75" width="188.5" height="45.25" fill="#e9eef6"/>
+<line x1="1745" y1="1261" x2="1935.0" y2="1261" stroke="#1f3354" stroke-width="1.2"/>
+<text x="1840.0" y="1235.0" font-size="12" text-anchor="middle" fill="#3b4a63" font-style="italic">«externe»</text>
+<text x="1840.0" y="1252.0" font-size="14" text-anchor="middle" fill="#1d2738" font-weight="bold">LLM</text>
+<text x="1756.0" y="1285.0" font-size="13" text-anchor="start" fill="#1d2738">ChatGPT (API OpenAI)</text>
+<text x="1756.0" y="1303.0" font-size="13" text-anchor="start" fill="#1d2738">ou Ollama (local)</text>
+<path d="M420.0,130.0 L330.0,130.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<text x="412.0" y="124.0" font-size="12.5" text-anchor="end" fill="#1d2738">0..1</text>
+<text x="338.0" y="124.0" font-size="12.5" text-anchor="start" fill="#1d2738">0..*</text>
+<rect x="336.5" y="138.5" width="77.1" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="375.0" y="150.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">◂ auteur de</text>
+<path d="M420.0,322.0 L195.0,322.0 L195.0,430.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<text x="412.0" y="316.0" font-size="12.5" text-anchor="end" fill="#1d2738">1</text>
+<text x="201.0" y="422.0" font-size="12.5" text-anchor="start" fill="#1d2738">0..*</text>
+<rect x="265.9" y="302.5" width="68.2" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="300.0" y="314.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">◂ possède</text>
+<path d="M420.0,260.0 L36.0,260.0 L36.0,1310.0 L300.0,1310.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<text x="412.0" y="254.0" font-size="12.5" text-anchor="end" fill="#1d2738">0..1</text>
+<text x="292.0" y="1304.0" font-size="12.5" text-anchor="end" fill="#1d2738">0..*</text>
+<rect x="41.0" y="808.5" width="53.9" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="44.0" y="820.0" font-size="12.5" text-anchor="start" fill="#2b3a52" font-style="italic">valide ▾</text>
+<path d="M595.0,378.0 L595.0,540.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<text x="602.0" y="395.0" font-size="12.5" text-anchor="start" fill="#1d2738">1</text>
+<text x="602.0" y="532.0" font-size="12.5" text-anchor="start" fill="#1d2738">0..*</text>
+<rect x="626.0" y="451.5" width="49.9" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="629.0" y="463.0" font-size="12.5" text-anchor="start" fill="#2b3a52" font-style="italic">lance ▾</text>
+<path d="M770.0,170.0 L880.0,170.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<text x="778.0" y="164.0" font-size="12.5" text-anchor="start" fill="#1d2738">1</text>
+<text x="872.0" y="164.0" font-size="12.5" text-anchor="end" fill="#1d2738">0..*</text>
+<rect x="790.2" y="178.5" width="69.7" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="825.0" y="190.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">démarre ▸</text>
+<path d="M740.0,378.0 L740.0,520.0 L880.0,520.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<text x="747.0" y="395.0" font-size="12.5" text-anchor="start" fill="#1d2738">0..1</text>
+<text x="872.0" y="514.0" font-size="12.5" text-anchor="end" fill="#1d2738">0..*</text>
+<rect x="745.0" y="436.5" width="67.2" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="748.0" y="448.0" font-size="12.5" text-anchor="start" fill="#2b3a52" font-style="italic">a ajouté ▸</text>
+<path d="M330.0,650.0 L420.0,650.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<text x="337.0" y="644.0" font-size="12.5" text-anchor="start" fill="#1d2738">1</text>
+<text x="413.0" y="644.0" font-size="12.5" text-anchor="end" fill="#1d2738">0..*</text>
+<rect x="338.9" y="658.5" width="72.3" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="375.0" y="670.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">◂ analysée</text>
+<path d="M770.0,680.0 L880.0,680.0" fill="none" stroke="#33435c" stroke-width="1.3"/>
+<text x="777.0" y="674.0" font-size="12.5" text-anchor="start" fill="#1d2738">0..*</text>
+<text x="873.0" y="674.0" font-size="12.5" text-anchor="end" fill="#1d2738">1</text>
+<rect x="783.5" y="688.5" width="83.0" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="825.0" y="700.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">◂ caméra de</text>
+<path d="M530.0,930.0 L530.0,1060.0" fill="none" stroke="#33435c" stroke-width="1.3" marker-start="url(#diamond)"/>
+<text x="537.0" y="956.0" font-size="12.5" text-anchor="start" fill="#1d2738">1</text>
+<text x="537.0" y="1052.0" font-size="12.5" text-anchor="start" fill="#1d2738">0..*</text>
+<rect x="459.5" y="1014.5" width="49.1" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="484.0" y="1026.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">alertes</text>
+<path d="M710.0,930.0 L710.0,1060.0" fill="none" stroke="#33435c" stroke-width="1.3" marker-start="url(#diamond)"/>
+<text x="717.0" y="956.0" font-size="12.5" text-anchor="start" fill="#1d2738">1</text>
+<text x="717.0" y="1052.0" font-size="12.5" text-anchor="start" fill="#1d2738">0..*</text>
+<rect x="730.3" y="1014.5" width="75.3" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="768.0" y="1026.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">comptages</text>
+<path d="M300.0,1120.0 L210.0,1120.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<path d="M770.0,885.0 L1075.0,885.0 L1075.0,1060.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<path d="M1170.0,500.0 L1300.0,500.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="1183.4" y="480.5" width="103.1" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="1235.0" y="492.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">JSON validé par</text>
+<path d="M1300.0,130.0 L1200.0,130.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="1215.0" y="110.5" width="70.1" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="1250.0" y="122.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">enregistre</text>
+<path d="M1630.0,130.0 L1700.0,130.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<path d="M1390.0,244.0 L1390.0,440.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<path d="M1630.0,220.0 L1790.0,220.0 L1790.0,440.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="1795.0" y="350.5" width="86.8" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="1798.0" y="362.0" font-size="12.5" text-anchor="start" fill="#2b3a52" font-style="italic">compte avec</text>
+<path d="M1390.0,600.0 L1390.0,516.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<path d="M1620.0,600.0 L1620.0,510.0 L1660.0,510.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<path d="M1630.0,640.0 L1700.0,640.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="1639.5" y="620.5" width="51.0" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="1665.0" y="632.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">produit</text>
+<path d="M1430.0,800.0 L1430.0,674.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="1435.0" y="729.5" width="51.9" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="1438.0" y="741.0" font-size="12.5" text-anchor="start" fill="#2b3a52" font-style="italic">appelle</text>
+<path d="M1300.0,830.0 L770.0,830.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="869.2" y="810.5" width="241.7" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="990.0" y="822.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">met à jour, crée comptages et alertes</text>
+<path d="M1690.0,1160.0 L1745.0,1160.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="1695.1" y="1140.5" width="44.7" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="1717.5" y="1152.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">classe</text>
+<path d="M1690.0,1255.0 L1745.0,1255.0" fill="none" stroke="#33435c" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="1694.6" y="1235.5" width="45.9" height="17.5" fill="#ffffff" opacity="0.92"/>
+<text x="1717.5" y="1247.0" font-size="12.5" text-anchor="middle" fill="#2b3a52" font-style="italic">rédige</text>
+</svg>

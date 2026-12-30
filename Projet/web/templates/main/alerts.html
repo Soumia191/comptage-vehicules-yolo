@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import alert_badge, empty, csrf %}
+{% block title %}{{ 'Toutes les alertes' if scope == 'all' else 'Alertes à valider' }}{% endblock %}
+{% block content %}
+{% set ep = 'admin.alerts' if scope == 'all' else 'main.alerts' %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div class="btn-group">
+    {% for key, label in AlertStatus.LABELS.items() %}
+    <a class="btn btn-sm {{ 'btn-navy' if status == key else 'btn-outline-secondary' }}" href="{{ url_for(ep, statut=key) }}">{{ label }}</a>
+    {% endfor %}
+    <a class="btn btn-sm {{ 'btn-navy' if status == 'toutes' else 'btn-outline-secondary' }}" href="{{ url_for(ep, statut='toutes') }}">Toutes</a>
+  </div>
+  <div class="text-muted small">Chaque alerte se valide au vu de son clip. Une alerte confirmée n'est pas une sanction.</div>
+</div>
+<div class="card">
+  {% if alerts %}
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>#</th><th>Type</th><th>Analyse</th>{% if scope == 'all' %}<th>Utilisateur</th>{% endif %}<th>Instant</th><th>Véhicule</th><th>Statut</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+    {% for al in alerts %}
+      <tr>
+        <td class="text-muted">{{ al.id }}</td>
+        <td class="fw-semibold">{{ al.type_label }}</td>
+        <td><a href="{{ url_for('main.analysis_detail', analysis_id=al.analysis_id) }}#alertes">{{ al.analysis_id }} : {{ al.analysis.video.original_name|truncate(28, True) }}</a></td>
+        {% if scope == 'all' %}<td>{{ al.analysis.owner.full_name }}</td>{% endif %}
+        <td>{{ '%.1f'|format(al.timestamp_s) }} s</td>
+        <td>{{ al.class_name or '—' }}{% if al.speed_kmh %} <span class="text-muted small">{{ al.speed_kmh|round|int }} km/h</span>{% endif %}</td>
+        <td>{{ alert_badge(al) }}</td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-light" href="{{ url_for('main.analysis_detail', analysis_id=al.analysis_id) }}#alertes"><i class="bi bi-play-circle me-1"></i>Examiner</a>
+          {% if al.status == 'a_verifier' %}
+          <form method="post" action="{{ url_for('main.alert_decision', alert_id=al.id) }}" class="d-inline">{{ csrf() }}
+            <input type="hidden" name="retour" value="{{ request.full_path }}">
+            <button class="btn btn-sm btn-outline-danger" name="decision" value="confirmee" type="submit">Confirmer</button>
+            <button class="btn btn-sm btn-outline-secondary" name="decision" value="rejetee" type="submit">Rejeter</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="card-body">{{ empty('shield-check', 'Aucune alerte dans cette catégorie.') }}</div>
+  {% endif %}
+</div>
+{% endblock %}

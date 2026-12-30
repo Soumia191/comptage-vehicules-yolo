@@ -137,7 +137,7 @@ class ConditionSimulator:
         return _u8(f)
 
     def _brouillard(self, img, boxes, airlight=(0.82, 0.83, 0.84), base=0.0):
-        s, H, W = self.severity, img.shape[0], img.shape[1]
+        s, H = self.severity, img.shape[0]
         f = _f(img)
         depth = base + (1 - base) * (1 - np.linspace(0, 1, H, dtype=np.float32))  # haut de l'image = loin
         depth = (0.25 + depth)[:, None, None]

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import kpi, status_badge, empty, csrf %}
+{% block title %}Administration{% endblock %}
+{% block content %}
+<div class="kpi-strip mb-4">
+  {{ kpi('people', 'navy', overview.n_users, 'Comptes (' ~ overview.n_active ~ ' actifs)') }}
+  {{ kpi('collection-play', 'blue', overview.n_analyses, 'Analyses (' ~ overview.n_running ~ ' en file)') }}
+  {{ kpi('car-front', 'green', overview.vehicles|nombre, 'Véhicules comptés') }}
+  {{ kpi('exclamation-triangle', 'orange', overview.pending_alerts, 'Alertes à valider') }}
+</div>
+
+{% if pending_users %}
+<div class="card mb-4 border-warning-subtle">
+  <div class="card-header d-flex justify-content-between align-items-center"><span><i class="bi bi-person-exclamation text-warning me-1"></i>Comptes en attente d'activation</span><span class="badge text-bg-warning">{{ pending_users|length }}</span></div>
+  <ul class="list-group list-group-flush">
+    {% for u in pending_users %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div><span class="fw-semibold">{{ u.full_name }}</span> <span class="text-muted">({{ u.username }}, {{ u.email }})</span><div class="small text-muted">Inscrit le {{ u.created_at|dt }}</div></div>
+      <form method="post" action="{{ url_for('admin.user_toggle', user_id=u.id) }}">{{ csrf() }}
+        <input type="hidden" name="retour" value="{{ url_for('admin.dashboard') }}">
+        <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-check2 me-1"></i>Activer</button></form>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<div class="row g-4 mb-4">
+  <div class="col-xl-8"><div class="card h-100"><div class="card-header">Analyses lancées <span class="sub ms-1">14 derniers jours</span></div>
+    <div class="card-body"><div class="chart-box"><canvas data-chart="bar" data-label="Analyses" data-labels='{{ overview.per_day['labels']|tojson }}' data-values='{{ overview.per_day['values']|tojson }}'></canvas></div></div></div></div>
+  <div class="col-xl-4"><div class="card h-100"><div class="card-header">Véhicules par classe</div>
+    <div class="card-body"><div class="chart-box"><canvas data-chart="doughnut" data-labels='{{ overview.by_class['labels']|tojson }}' data-values='{{ overview.by_class['values']|tojson }}'></canvas></div></div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-xl-4"><div class="card h-100"><div class="card-header">Décisions sur les alertes</div>
+    <div class="card-body"><div class="chart-box sm"><canvas data-chart="doughnut" data-labels='{{ overview.alerts['labels']|tojson }}' data-values='{{ overview.alerts['values']|tojson }}'></canvas></div>
+      <div class="small text-muted mt-2">Taux de réussite des analyses : <strong>{{ (overview.success_rate ~ ' %') if overview.success_rate is not none else '—' }}</strong></div></div></div></div>
+  <div class="col-xl-4"><div class="card h-100"><div class="card-header d-flex justify-content-between"><span>File d'analyses</span><a class="small fw-normal" href="{{ url_for('admin.analyses') }}">Toutes</a></div>
+    <ul class="list-group list-group-flush">
+      {% for a in running %}
+      <li class="list-group-item">
+        <div class="d-flex justify-content-between"><a class="fw-semibold" href="{{ url_for('main.analysis_detail', analysis_id=a.id) }}">{{ a.video.original_name|truncate(30, True) }}</a>{{ status_badge(a) }}</div>
+        <div class="small text-muted">{{ a.owner.full_name }}</div>
+        {% if a.status == 'en_cours' %}<div class="progress mt-2"><div class="progress-bar" style="width: {{ a.progress }}%"></div></div>{% endif %}
+      </li>
+      {% else %}<li class="list-group-item">{{ empty('check2-circle', 'Aucune analyse en attente.') }}</li>{% endfor %}
+    </ul></div></div>
+  <div class="col-xl-4"><div class="card h-100"><div class="card-header d-flex justify-content-between"><span>Activité récente</span><a class="small fw-normal" href="{{ url_for('admin.logs') }}">Journal</a></div>
+    <ul class="list-group list-group-flush small">
+      {% for l in recent_logs %}
+      <li class="list-group-item"><div class="d-flex justify-content-between"><span class="fw-semibold">{{ l.action|action }}</span><span class="text-muted">{{ l.created_at|dt('%d/%m %H:%M') }}</span></div>
+        <div class="text-muted">{{ l.user.username if l.user else 'système' }}{% if l.details %} : {{ l.details|truncate(60) }}{% endif %}</div></li>
+      {% else %}<li class="list-group-item">{{ empty('journal', 'Aucune activité.') }}</li>{% endfor %}
+    </ul></div></div>
+</div>
+{% endblock %}

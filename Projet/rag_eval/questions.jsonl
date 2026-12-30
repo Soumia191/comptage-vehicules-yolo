@@ -1,0 +1,16 @@
+{"question": "Comment installer le projet sous Windows ?", "sources": ["README.md"]}
+{"question": "Quelle méthode simple sert de point de comparaison au détecteur ?", "sources": ["README.md", "src/vehicle_counter/baseline.py", "docs/etude_conception.md", "docs/adr/004-choix-du-modele.md"]}
+{"question": "Comment la vitesse d'un véhicule est-elle estimée ?", "sources": ["src/vehicle_counter/speed.py", "README.md", "docs/interface_flask.md"]}
+{"question": "Quand une alerte de feu rouge est-elle levée ?", "sources": ["src/vehicle_counter/violations.py", "config/default.yaml", "README.md"]}
+{"question": "Quels sont les rôles des comptes de l'application web ?", "sources": ["docs/interface_flask.md", "docs/adr/003-securite.md"]}
+{"question": "Comment démarrer le comptage avec une webcam ?", "sources": ["docs/interface_flask.md", "README.md"]}
+{"question": "Peut-on compter les véhicules sans dessiner de ligne ?", "sources": ["docs/interface_flask.md", "README.md", "src/vehicle_counter/counter.py"]}
+{"question": "Quel seuil de confiance utilise le détecteur ?", "sources": ["config/default.yaml", "README.md", "docs/adr/009-seuil-par-le-cout.md", "docs/model_card.md"]}
+{"question": "Comment calibrer la caméra pour mesurer en mètres ?", "sources": ["README.md", "docs/interface_flask.md", "src/vehicle_counter/speed.py"]}
+{"question": "Que fait le projet des visages et des plaques d'immatriculation ?", "sources": ["README.md", "config/default.yaml"]}
+{"question": "Pourquoi le traitement est-il lent sur un ordinateur sans carte graphique ?", "sources": ["README.md"]}
+{"question": "Quelles sont les limites connues du système ?", "sources": ["README.md", "docs/model_card.md"]}
+{"question": "Comment l'assistant retrouve-t-il les passages des documents ?", "sources": ["README.md", "docs/interface_flask.md", "docs/adr/007-taille-des-morceaux.md"]}
+{"question": "Comment le modèle est-il ré-entraîné sur nos propres images ?", "sources": ["README.md", "docs/fine_tuning.md", "src/vehicle_counter/finetune.py"]}
+{"question": "Comment l'état du feu est-il lu dans l'image ?", "sources": ["src/vehicle_counter/traffic_light.py", "config/default.yaml", "README.md"]}
+{"question": "Comment les mots de passe sont-ils protégés ?", "sources": ["docs/interface_flask.md", "docs/adr/003-securite.md", "docs/audit_securite.md"]}
