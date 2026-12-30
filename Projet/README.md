@@ -11,7 +11,14 @@ Système de vision qui, à partir de la vidéo d'une caméra fixe sur un carrefo
   de l'étude de conception (`docs/etude_conception.md`) ;
 - fournit une chaîne de **fine-tuning** complète (extraction d'images, pré-annotation, correction CVAT,
   jeux publics, entraînement, comparaison pré-entraîné / fine-tuné), avec une classe locale `triporteur`
-  (section 12 et `docs/fine_tuning.md`).
+  (section 12 et `docs/fine_tuning.md`) ;
+- s'utilise par une **application web** (Flask : comptes et rôles, analyses, caméra en direct,
+  assistant IA) et par une **API REST** (FastAPI, clé API) pour d'autres programmes ;
+- se livre en **image Docker** construite et publiée par l'intégration continue, avec le suivi des
+  essais (MLflow), des gros fichiers (DVC) et de la dérive des images.
+
+**Version 1.0.0.** Documents : étude de conception (`docs/etude_conception.md`), fiche du modèle
+(`docs/model_card.md`), décisions (`docs/adr/`), déploiement (`docs/deploiement.md`).
 
 Projet EMSI — 5e année IA & Data Science, équipe de 4.
 
@@ -32,12 +39,27 @@ Projet EMSI — 5e année IA & Data Science, équipe de 4.
 11. [Licences et données personnelles](#11-licences-et-données-personnelles)
 12. [Fine-tuning du modèle](#12-fine-tuning-du-modèle)
 13. [Assistant IA (RAG)](#13-assistant-ia-rag)
+14. [Application web](#14-application-web)
+15. [API REST](#15-api-rest)
+16. [Docker, intégration continue, livraison](#16-docker-intégration-continue-livraison)
+17. [Suivi des essais, des données et de la dérive](#17-suivi-des-essais-des-données-et-de-la-dérive)
+18. [Décisions et documents](#18-décisions-et-documents)
 
 ---
 
 ## 1. Installation
 
-Python 3.10 ou plus récent (développé et testé avec Python 3.13).
+Python 3.11 ou plus récent (développé avec Python 3.13 et 3.14). Les versions des bibliothèques sont
+figées dans les fichiers `requirements*.txt` :
+
+| Fichier | Pour |
+|---|---|
+| `requirements.txt` | le pipeline, le tableau de bord Streamlit, les tests |
+| `requirements-web.txt` | + l'application web Flask |
+| `requirements-api.txt` | l'API FastAPI |
+| `requirements-dev.txt` | tout ce qu'il faut pour développer et lancer tous les tests, + ruff |
+| `requirements-mlops.txt` | MLflow et DVC |
+| `requirements-docker.txt` | ce qui entre dans l'image Docker |
 
 ```bash
 python -m venv .venv
@@ -46,19 +68,27 @@ python -m venv .venv
 # Linux / macOS
 source .venv/bin/activate
 
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
+pip install -e .
 ```
+
+`pip install -e .` installe aussi les commandes `trafficvision-count`, `trafficvision-api`,
+`trafficvision-drift` et `trafficvision-rag-eval`.
 
 > **Sous Linux sans GPU NVIDIA**, installez d'abord PyTorch en version CPU, sinon pip télécharge
 > plusieurs Go de bibliothèques CUDA inutiles :
-> `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu`
+> `pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu`
 > Sous Windows, la version PyPI par défaut est déjà la version CPU.
 
 Vérification :
 
 ```bash
-python -m pytest -q          # 54 tests, sans GPU ni téléchargement
+python -m pytest -q
+ruff check .
 ```
+
+186 tests, sans GPU ; quelques-uns téléchargent `yolo26n.pt` la première fois (réseau requis). Le test de
+l'intégration continue est sauté hors du dépôt du groupe (il cherche `../.github/workflows/projet.yml`).
 
 Les poids YOLO (`yolo26n.pt`, `yolo26s.pt`…) sont téléchargés automatiquement au premier lancement.
 
@@ -344,7 +374,14 @@ comptage-vehicules-yolo/
 │   ├── default.yaml              Modèle, seuils, critère d'acceptation
 │   ├── finetune.yaml             Classes du modèle fine-tuné, correspondance des jeux publics, entraînement
 │   └── scenes/*.json             Lignes, ligne d'arrêt, feu, homographie (coordonnées 0–1), une par caméra
+├── web/                          Application web Flask (comptes, analyses, caméra, assistant, administration)
+├── run_web.py                    Lancement de l'application web (port 5000)
 ├── src/vehicle_counter/
+│   ├── api/                      API REST FastAPI : réglages, clé et rôles, schémas, surveillance
+│   ├── cli.py                    Commande trafficvision-count
+│   ├── drift.py                  Surveillance de la dérive des images (trafficvision-drift)
+│   ├── tracking.py               Runs MLflow (paramètres, métriques, data_md5)
+│   ├── rag.py, rag_eval.py       Assistant (recherche, seuil, citations) et son évaluation hit@k
 │   ├── config.py                 Chargement YAML / JSON (LineSpec, SceneConfig…)
 │   ├── detector.py               YOLO pré-entraîné COCO + ByteTrack
 │   ├── baseline.py               MOG2 + contours + suivi par centroïdes (algorithme hongrois)
@@ -365,11 +402,19 @@ comptage-vehicules-yolo/
 │                                 extract_frames, autolabel, build_dataset, train_finetune, compare
 ├── annotations/                  Vérité terrain de la démo, manifeste, modèle pour les vitesses
 ├── data/videos/                  Vidéos (démo fournie)
-├── docs/etude_conception.md      Grille, sections 1 à 5
+├── docs/etude_conception.md      Étude de conception, version finale (sections 1 à 9)
+├── docs/model_card.md            Fiche du modèle
+├── docs/adr/                     Décisions d'architecture (ADR 001 à 011)
+├── docs/deploiement.md, mlops.md Docker, publication, retour arrière ; MLflow, DVC, dérive
+├── docs/audit_securite.md        Audit de sécurité (réservé aux administrateurs)
+├── rag_eval/                     Questions de test de l'assistant (hit@k, hors corpus, attaques)
+├── reports/seuils/               Choix des seuils par le coût (scripts/seuils.py)
+├── Dockerfile, compose.yaml      Image et lancement des deux services
+├── deploy/                       Déploiement depuis l'image publiée
 ├── docs/fine_tuning.md           Protocole de fine-tuning, jeux de données, CVAT, GPU
 ├── docs/protocole_jeu_de_test.md Agrandir le jeu de test (tournage, annotation, nuit, feu rouge)
 ├── reports/demo/                 Rapport d'évaluation de la démo
-└── tests/                        38 tests pytest
+└── tests/                        186 tests pytest
 ```
 
 Chaîne de traitement, pour chaque image :
@@ -478,6 +523,13 @@ résultats d'une analyse ─► fiches texte chiffrées ┘─► embeddings Oll
 - **ChatGPT ou 100 % local** : génération par l'API OpenAI, ou par Ollama sans qu'aucune donnée ne quitte la machine (loi 09-08, section 11).
 - **Mode dégradé** : sans Ollama, l'assistant renvoie les phrases les plus pertinentes des passages
   (réponse extractive), la page reste utilisable.
+- **Garde-fous** (ADR 007, 008) : si aucun passage n'est assez proche de la question, l'assistant répond
+  « Je ne trouve pas la réponse dans les documents. » sans appeler le LLM ; une citation `[n]` qui ne
+  correspond à aucun passage fourni est retirée ; les phrases des documents qui donnent des ordres au
+  modèle sont retirées à l'indexation ; les documents marqués
+  `<!-- acces: admin -->` ne sont jamais montrés à un compte utilisateur.
+- **Évaluation** : `trafficvision-rag-eval` mesure hit@1, hit@3 et hit@5 sur `rag_eval/questions.jsonl`
+  et vérifie que les questions hors corpus sont écartées.
 
 ### Moteur de génération : ChatGPT (par défaut si une clé est configurée) ou Ollama (local)
 
@@ -515,3 +567,85 @@ Le modèle se choisit dans la page Assistant IA. Sans ChatGPT ni Ollama, l'assis
 extractif (les phrases les plus pertinentes des passages). Variables : `OLLAMA_HOST`,
 `RAG_CHAT_MODEL` (défaut `qwen3.5:9b`), `RAG_EMBED_MODEL` (défaut `nomic-embed-text`).
 Aucune dépendance Python supplémentaire. Tests : `tests/test_rag.py`.
+
+## 14. Application web
+
+L'interface des personnes : comptes et rôles (administrateur, utilisateur), import d'une vidéo et suivi
+de l'analyse, validation des alertes, caméra en direct (webcam, caméra IP ou vidéo rejouée),
+calibration en 4 clics, assistant IA, administration. Guide complet : `docs/interface_flask.md`.
+
+```cmd
+copy .env.example .env
+python run_web.py
+```
+
+Puis http://127.0.0.1:5000. Le premier compte administrateur prend le mot de passe
+`TRAFFICVISION_ADMIN_PASSWORD` du `.env` ; s'il manque, un mot de passe est tiré au hasard et affiché
+une seule fois dans la console. Il doit être changé à la première connexion. Après 5 échecs de
+connexion en 10 minutes depuis la même adresse, la connexion est bloquée 10 minutes.
+
+## 15. API REST
+
+Pour les programmes : un tableau de bord municipal, un script, un autre service. Les deux interfaces
+appellent le même code (ADR 010).
+
+```cmd
+trafficvision-api
+```
+
+Puis http://127.0.0.1:8000/docs. Réglages dans `.env` : `TRAFFICVISION_API_KEY` (clients),
+`TRAFFICVISION_ADMIN_API_KEY` (réindexation), `TRAFFICVISION_CORS_ORIGINS`, `TRAFFICVISION_LLM`
+(`aucun`, `openai` ou `ollama:<modèle>`).
+
+| Route | Clé | Rôle |
+|---|---|---|
+| `GET /health` | non | version, modèle et index chargés |
+| `GET /stats` | non | requêtes par route et par code, durée moyenne |
+| `GET /v1/scenes` | oui | scènes disponibles |
+| `POST /v1/detect` | oui | une image JPEG ou PNG : véhicules détectés |
+| `POST /v1/count` | oui | une vidéo : comptage par sens, alertes, vitesse |
+| `POST /v1/question` | oui | question à l'assistant : réponse et sources |
+| `POST /v1/reindex` | administration | reconstruit l'index de l'assistant |
+
+Codes : 401 sans clé ou clé fausse, 403 rôle insuffisant, 413 fichier trop gros (image 10 Mo, vidéo
+200 Mo), 415 mauvais format, 422 requête invalide, 429 plus de 120 requêtes par minute, 503 modèle ou
+index non chargé.
+
+```cmd
+curl -H "X-API-Key: votre-cle" -F "image=@docs/img/verif_feu_rouge_demo_carrefour.jpg" http://127.0.0.1:8000/v1/detect
+```
+
+## 16. Docker, intégration continue, livraison
+
+```cmd
+docker compose up -d --build
+```
+
+Lance l'application web (port 5000) et l'API (port 8000) depuis la même image. Les poids du modèle et
+les vidéos arrivent par des volumes, jamais dans l'image (ADR 005).
+
+L'intégration continue (`.github/workflows/projet.yml`, à la racine du dépôt) lance `ruff check .` et
+`pytest` sur une machine neuve à chaque pull request. Pour un tag `v*`, elle publie l'image sur
+`ghcr.io`. Déploiement sur une autre machine, retour à la version précédente, surveillance :
+`docs/deploiement.md`.
+
+## 17. Suivi des essais, des données et de la dérive
+
+- **MLflow** : `scripts/seuils.py`, `scripts/evaluate.py --mlflow` et `scripts/train_finetune.py`
+  écrivent un run (paramètres, métriques, `data_md5`) dans `mlflow.db`.
+- **DVC** : le jeu de fine-tuning (4,2 Go) et les poids fine-tunés restent hors de Git.
+- **Dérive** : `trafficvision-drift` compare la luminosité et le contraste des images reçues par l'API à
+  ceux du jeu de test.
+
+Procédures : `docs/mlops.md`. Seuils choisis par le coût des erreurs : `reports/seuils/seuils.md`.
+
+## 18. Décisions et documents
+
+| Document | Contenu |
+|---|---|
+| `docs/etude_conception.md` | étude de conception, version finale (utilisateur, coût des erreurs, données, critère, architecture, choix, risques, limites) |
+| `docs/model_card.md` | fiche du modèle : usage prévu, données, résultats, limites |
+| `docs/adr/` | une décision par fichier, de 001 (approche) à 011 (Git, DVC, MLflow) |
+| `docs/deploiement.md` | Docker, publication, déploiement, retour arrière |
+| `docs/mlops.md` | MLflow, DVC, dérive |
+| `docs/audit_securite.md` | audit de sécurité, réservé aux administrateurs |

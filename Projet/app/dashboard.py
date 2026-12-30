@@ -24,11 +24,10 @@ sys.path.insert(0, str(ROOT / "app"))
 import altair as alt  # noqa: E402
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
-
 import ui  # noqa: E402
+
 from vehicle_counter import rag  # noqa: E402
-from vehicle_counter.config import (SceneConfig, find_scene_for_video, load_config,  # noqa: E402
-                                    scene_matches_video)
+from vehicle_counter.config import SceneConfig, find_scene_for_video, load_config, scene_matches_video  # noqa: E402
 from vehicle_counter.evaluation import acceptance, full_report, load_csv, report_markdown  # noqa: E402
 from vehicle_counter.video_io import to_browser_mp4  # noqa: E402
 

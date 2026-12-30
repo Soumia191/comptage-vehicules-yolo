@@ -181,7 +181,7 @@ class SceneConfig:
     @classmethod
     def from_dict(cls, d: dict) -> "SceneConfig":
         lines = [LineSpec.from_dict(x) for x in d.get("counting_lines", [])]
-        ids = [l.id for l in lines]
+        ids = [ln.id for ln in lines]
         if len(ids) != len(set(ids)):
             raise ValueError(f"Identifiants de lignes dupliqués : {ids}")
         anchor = d.get("anchor", "bottom_center")

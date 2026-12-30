@@ -11,8 +11,7 @@ from flask_login import current_user
 from sqlalchemy import or_
 
 from ..extensions import db
-from ..models import (ActivityLog, Alert, AlertStatus, Analysis, AnalysisStatus, Role, Scene, User,
-                      log_activity)
+from ..models import ActivityLog, Alert, AlertStatus, Analysis, AnalysisStatus, Role, Scene, User, log_activity
 from ..security import admin_required, client_ip, password_problem, safe_back
 from ..services import stats
 from ..services.scenes import scene_summary, sync_scenes, validate_scene_json

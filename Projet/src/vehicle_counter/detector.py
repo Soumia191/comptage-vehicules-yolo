@@ -95,3 +95,30 @@ class YoloTracker:
             vehicles.append(TrackedObject(track_id=int(ids[i]), bbox=bbox,
                                           class_name=self.classes[c], confidence=float(confs[i])))
         return vehicles, persons
+
+
+class YoloImageDetector:
+    """Détection sur une seule image, sans suivi : utilisée par l'API (POST /v1/detect)."""
+
+    def __init__(self, weights: str, classes: dict[int, str] | str, conf: float = 0.1, iou: float = 0.5,
+                 imgsz: int = 640, device: str | None = None):
+        from ultralytics import YOLO
+
+        self.weights = resolve_weights(weights)
+        self.model = YOLO(self.weights)
+        self.classes = resolve_classes(self.model.names, classes)
+        self.kwargs = dict(conf=conf, iou=iou, imgsz=imgsz, classes=sorted(self.classes), verbose=False)
+        if device not in (None, "", "auto"):
+            self.kwargs["device"] = device
+        self.name = Path(self.weights).stem
+
+    def detect(self, image: np.ndarray) -> list[dict]:
+        boxes = self.model.predict(image, **self.kwargs)[0].boxes
+        if boxes is None or len(boxes) == 0:
+            return []
+        xyxy = boxes.xyxy.cpu().numpy()
+        cls = boxes.cls.int().cpu().numpy()
+        confs = boxes.conf.cpu().numpy()
+        return [{"class_name": self.classes[int(c)], "confidence": round(float(s), 3),
+                 "bbox": [round(float(v), 1) for v in b]}
+                for b, c, s in zip(xyxy, cls, confs) if int(c) in self.classes]

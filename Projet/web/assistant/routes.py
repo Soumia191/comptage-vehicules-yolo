@@ -41,7 +41,8 @@ def _root() -> Path:
 
 
 def _fingerprint(root: Path, run: Path | None) -> tuple:
-    files = list(root.glob("README.md")) + list(root.glob("docs/*.md")) + list(root.glob("reports/**/*.md"))
+    files = list(root.glob("README.md")) + list(root.glob("docs/*.md")) + list(root.glob("docs/adr/*.md")) \
+        + list(root.glob("reports/**/*.md"))
     if run:
         files += list(run.glob("*.csv")) + list(run.glob("*.json"))
     return tuple(sorted((str(f), f.stat().st_mtime) for f in files if f.exists()))
@@ -152,8 +153,17 @@ def question():
         n_doc = sum(1 for c in engine.chunks if c.kind != "run")
         n_run = sum(1 for c in engine.chunks if c.kind == "run")
         yield json.dumps({"type": "meta", "mode": engine.mode, "n_doc": n_doc, "n_run": n_run}) + "\n"
-        hits = engine.retrieve(q, k=k)
+        role = "admin" if current_user.is_admin else "utilisateur"
+        hits = engine.retrieve(q, k=k, role=role)
         answered = False
+        if not engine.is_relevant(hits):
+            # rien d'assez proche : on ne demande rien au modèle (il inventerait), réponse fixe
+            yield json.dumps({"type": "token", "text": rag.PAS_TROUVE}) + "\n"
+            yield json.dumps({"type": "sources", "items": [],
+                              "meta": f"aucun passage pertinent, recherche {engine.mode}, "
+                                      f"{time.time() - t0:.1f} s"}) + "\n"
+            return
+        full: list[str] = []
         if model != EXTRACTIVE:
             try:
                 msgs = engine.build_messages(q, hits, history)
@@ -167,7 +177,13 @@ def question():
                     raise RuntimeError("modèle inconnu")
                 for piece in stream:
                     answered = True
+                    full.append(piece)
                     yield json.dumps({"type": "token", "text": piece}) + "\n"
+                valides = {h.rank for h in hits} | ({0} if engine.pinned else set())
+                _, _, retirees = rag.verifier_citations("".join(full), valides)
+                if retirees:
+                    yield json.dumps({"type": "notice", "text": "Citations sans passage correspondant, à ignorer : "
+                                      + ", ".join(f"[{n}]" for n in retirees)}) + "\n"
             except Exception as exc:                     # clé invalide, quota, Ollama arrêté, modèle absent…
                 if not answered:
                     yield json.dumps({"type": "notice",

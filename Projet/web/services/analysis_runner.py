@@ -80,6 +80,7 @@ def _resolve_weights(weights: str, root: Path) -> str:
 def run_analysis(analysis_id: int, run_video=None) -> None:
     """Lance le pipeline sur la vidéo de l'analyse, puis importe les résultats."""
     from flask import current_app
+
     from vehicle_counter.config import SceneConfig, load_config
 
     if run_video is None:

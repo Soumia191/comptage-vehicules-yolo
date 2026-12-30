@@ -18,7 +18,9 @@ Au premier démarrage, l'application crée `instance/trafficvision.db` et un com
 
 | Identifiant | Mot de passe | Remarque |
 |---|---|---|
-| `admin` | `Admin@2026` | nouveau mot de passe demandé à la première connexion |
+| `admin` | `TRAFFICVISION_ADMIN_PASSWORD` du fichier `.env`, sinon tiré au hasard et affiché une fois dans la console | nouveau mot de passe demandé à la première connexion |
+
+Le mot de passe initial n'est écrit ni dans le code ni dans Git (audit de sécurité, `docs/audit_securite.md`).
 
 Options : `python run_web.py --port 8080`, `--host 0.0.0.0` pour un accès depuis le réseau local.
 Variables d'environnement facultatives : `TRAFFICVISION_SECRET_KEY`, `TRAFFICVISION_ADMIN_USER`,
@@ -181,6 +183,7 @@ flask --app web sync-scenes
 
 - Mots de passe hachés (Werkzeug, PBKDF2) ; 8 caractères minimum avec une lettre et un chiffre.
 - Jeton CSRF sur tous les formulaires ; déconnexion en POST.
+- Après 5 échecs de connexion en 10 minutes depuis la même adresse, la page de connexion répond 429.
 - Chaque utilisateur ne voit que ses analyses ; les pages d'administration renvoient 403 aux autres.
 - Les vidéos importées sont enregistrées sous un nom aléatoire ; un fichier illisible est refusé.
 - `instance/` (base, clé de session, vidéos, résultats) est exclu du dépôt Git.

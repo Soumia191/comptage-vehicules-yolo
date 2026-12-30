@@ -192,18 +192,6 @@ class SpeedingDetector:
         self.video_name = video_name
         self._flagged: set[int] = set()
         self.violations: list[ViolationEvent] = []
-        # raccordement de pistes coupées par une occultation
-        self.stitch_max_gap_s = stitch_max_gap_s
-        diag = float(np.hypot(frame_width, frame_height))
-        self._stitch_max_dist_px = stitch_max_dist * diag
-        self._near_line_px = stitch_near_line * diag
-        self._a, self._b = a, b
-        self.stitch_size_ratio = stitch_size_ratio
-        self._last: dict[int, tuple] = {}   # tid -> (t, point, côté, largeur de boîte)
-        self._first_side: dict[int, int] = {}
-        self._lost: dict[int, tuple] = {}
-        self._crossed: set[int] = set()
-        self.stitched = 0
 
     def update(self, objects: list[TrackedObject], frame_idx: int, t: float,
                class_of: Callable[[int], str], speed_of: Callable[[int], float | None],

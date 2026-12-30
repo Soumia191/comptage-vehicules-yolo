@@ -16,7 +16,6 @@ import logging
 import platform
 import threading
 import time
-from collections import deque
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -256,6 +255,8 @@ class LiveEngine:
             self._state.update(kw)
 
     def _run(self, session_id, source, scene_dict, cfg, method, realtime, max_frames, out_dir):
+        import pandas as pd
+
         from vehicle_counter.aggregation import EVENT_COLUMNS, aggregate_counts
         from vehicle_counter.config import SceneConfig
         from vehicle_counter.counter import make_counter
@@ -263,8 +264,6 @@ class LiveEngine:
         from vehicle_counter.pipeline import build_tracker
         from vehicle_counter.speed import make_speed_estimator, speed_mode
         from vehicle_counter.visualization import draw_frame
-
-        import pandas as pd
 
         cap = None
         reader = None
@@ -365,8 +364,8 @@ class LiveEngine:
                     st["frames"] = n_frames
                     st["fps"] = round(fps_ema, 1)
                     st["total"] = len(counter.events)
-                    st["by_line"] = [{"line": l, "direction": d, "count": c}
-                                     for (l, d), c in sorted(counter.totals_by_line().items())]
+                    st["by_line"] = [{"line": ln, "direction": d, "count": c}
+                                     for (ln, d), c in sorted(counter.totals_by_line().items())]
                     st["by_class"] = dict(sorted(counter.totals_by_class().items(), key=lambda kv: -kv[1]))
                     for ev in new:
                         st["recent"].insert(0, {
@@ -393,8 +392,8 @@ class LiveEngine:
             events_df = pd.DataFrame([e.to_row() for e in (counter.events if counter else [])],
                                      columns=EVENT_COLUMNS)
             counts = {
-                "par_sens": [{"ligne": l, "sens": d, "nombre": c}
-                             for (l, d), c in sorted((counter.totals_by_line() if counter else {}).items())],
+                "par_sens": [{"ligne": ln, "sens": d, "nombre": c}
+                             for (ln, d), c in sorted((counter.totals_by_line() if counter else {}).items())],
                 "par_classe": dict(sorted((counter.totals_by_class() if counter else {}).items(),
                                           key=lambda kv: -kv[1])),
             }

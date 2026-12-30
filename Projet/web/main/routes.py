@@ -4,20 +4,37 @@ from __future__ import annotations
 import uuid
 from pathlib import Path
 
-from flask import (Blueprint, abort, current_app, flash, jsonify, make_response, redirect, render_template,
-                   request, send_file, url_for)
+from flask import (
+    Blueprint,
+    abort,
+    current_app,
+    flash,
+    jsonify,
+    make_response,
+    redirect,
+    render_template,
+    request,
+    send_file,
+    url_for,
+)
 from flask_login import current_user, login_required
 from werkzeug.utils import secure_filename
 
+from vehicle_counter.config import GENERIC_SCENE
+
 from ..extensions import db
-from ..models import (Alert, AlertStatus, Analysis, AnalysisStatus, Scene, Video, log_activity, now)
+from ..models import Alert, AlertStatus, Analysis, AnalysisStatus, Scene, Video, log_activity, now
 from ..security import client_ip, safe_back
 from ..services import stats
 from ..services.analysis_runner import browser_version, runner
-from ..services.calibration import (calibration_frame, delete_video_calibration, load_video_calibration,
-                                    parse_calibration, save_video_calibration)
+from ..services.calibration import (
+    calibration_frame,
+    delete_video_calibration,
+    load_video_calibration,
+    parse_calibration,
+    save_video_calibration,
+)
 from ..services.scenes import detect_scene, scene_mismatch
-from vehicle_counter.config import GENERIC_SCENE
 
 bp = Blueprint("main", __name__)
 RESULT_FILES = {"evenements": "events.csv", "comptages": "counts_15min.csv", "alertes": "violations.csv"}

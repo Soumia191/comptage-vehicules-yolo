@@ -36,6 +36,8 @@ def main() -> int:
     ap.add_argument("--by-class", action="store_true", help="Compter aussi par classe (inutile pour la baseline)")
     ap.add_argument("--out", default=str(ROOT / "reports"))
     ap.add_argument("--strict", action="store_true", help="Code de sortie 1 si le critère n'est pas atteint")
+    ap.add_argument("--mlflow", action="store_true", help="Enregistrer l'évaluation comme un run MLflow")
+    ap.add_argument("--run-name", help="Nom du run MLflow (défaut : le dossier --out)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -64,6 +66,20 @@ def main() -> int:
                   f, indent=2, ensure_ascii=False)
     print(md)
     print(f"\nRapport écrit dans {out}")
+    if args.mlflow:
+        from vehicle_counter.evaluation import load_metas
+        from vehicle_counter.tracking import evaluation_metrics, log_run
+
+        metas = load_metas(args.pred)
+        model = (metas[0].get("config", {}) if metas else {}).get("model", {})
+        params = {"methode": ",".join(system["method"]), "poids": model.get("weights"), "conf": model.get("conf"),
+                  "imgsz": model.get("imgsz"), "pas": metas[0].get("stride", 1) if metas else 1,
+                  "videos": ",".join(system["videos"]), "split": args.split}
+        data = [args.gt, args.manifest, args.gt_violations, args.gt_speeds]
+        run_id = log_run(params, evaluation_metrics(system, crits), data_files=data,
+                         artifacts=[out / "evaluation_report.md", out / "evaluation_report.json"],
+                         run_name=args.run_name or out.name)
+        print(f"Run MLflow : {run_id}" if run_id else "MLflow n'est pas installé : pip install -e \".[mlops]\"")
     decided = [c["ok"] for c in crits if c["ok"] is not None]
     accepted = bool(decided) and all(decided)
     return 0 if accepted or not args.strict else 1

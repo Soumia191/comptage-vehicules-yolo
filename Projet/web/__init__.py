@@ -40,10 +40,10 @@ def create_app(config_object: type[Config] = Config, **overrides) -> Flask:
     login_manager.init_app(app)
 
     from .admin.routes import bp as admin_bp
-    from .auth.routes import bp as auth_bp
-    from .main.routes import bp as main_bp
-    from .camera.routes import bp as camera_bp
     from .assistant.routes import bp as assistant_bp
+    from .auth.routes import bp as auth_bp
+    from .camera.routes import bp as camera_bp
+    from .main.routes import bp as main_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(admin_bp, url_prefix="/admin")
@@ -90,15 +90,25 @@ def _ensure_admin(app: Flask) -> None:
     """Premier démarrage : crée un administrateur, qui devra changer son mot de passe."""
     if User.query.count():
         return
+    import secrets
+
+    from_env = bool(app.config.get("DEFAULT_ADMIN_PASSWORD"))
+    password = app.config.get("DEFAULT_ADMIN_PASSWORD") or secrets.token_urlsafe(9)
     admin = User(username=app.config["DEFAULT_ADMIN_USERNAME"], email="admin@trafficvision.local",
                  full_name="Administrateur", role=Role.ADMIN, must_change_password=True)
-    admin.set_password(app.config["DEFAULT_ADMIN_PASSWORD"])
+    admin.set_password(password)
     db.session.add(admin)
     log_activity(None, "initialisation", "Création du compte administrateur par défaut")
     db.session.commit()
-    if not app.testing:
+    if app.testing:
+        return
+    if from_env:
+        app.logger.warning("Compte administrateur créé : %s, mot de passe de TRAFFICVISION_ADMIN_PASSWORD "
+                           "(à changer à la première connexion)", admin.username)
+    else:
+        # tiré au hasard : affiché une seule fois, il doit être changé à la première connexion
         app.logger.warning("Compte administrateur créé : %s / %s (à changer à la première connexion)",
-                           admin.username, app.config["DEFAULT_ADMIN_PASSWORD"])
+                           admin.username, password)
 
 
 def _register_template_helpers(app: Flask) -> None:

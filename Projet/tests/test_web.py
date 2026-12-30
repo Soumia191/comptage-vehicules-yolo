@@ -15,8 +15,17 @@ pytest.importorskip("flask_login")
 from web import create_app  # noqa: E402
 from web.config import TestConfig  # noqa: E402
 from web.extensions import db  # noqa: E402
-from web.models import (Alert, AlertStatus, Analysis, AnalysisStatus, Role, Scene, User,  # noqa: E402
-                        VehicleCount, Video)
+from web.models import (  # noqa: E402
+    Alert,
+    AlertStatus,
+    Analysis,
+    AnalysisStatus,
+    Role,
+    Scene,
+    User,
+    VehicleCount,
+    Video,
+)
 from web.services.analysis_runner import import_results, run_analysis  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -694,3 +703,11 @@ def test_live_session_with_calibration(app):
         assert s.status == "terminee", s.error_message
         meta = json.loads((Path(s.out_dir) / "run_meta.json").read_text(encoding="utf-8"))
         assert meta["speed_mode"] == "calibree" and meta["scene"]["homography"]["world_points"][2] == [3.5, 10.0]
+
+
+def test_trop_d_essais_de_connexion_bloques(app):
+    client = app.test_client()
+    for _ in range(5):
+        assert client.post("/connexion", data={"identifiant": "admin", "mot_de_passe": "faux"}).status_code == 200
+    r = client.post("/connexion", data={"identifiant": "admin", "mot_de_passe": "Admin@2026"})
+    assert r.status_code == 429 and "Trop d'essais" in text(r)

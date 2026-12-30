@@ -5,8 +5,19 @@ import json
 import shutil
 from pathlib import Path
 
-from flask import (Blueprint, Response, abort, current_app, jsonify, redirect, render_template, request,
-                   send_file, url_for, flash)
+from flask import (
+    Blueprint,
+    Response,
+    abort,
+    current_app,
+    flash,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    send_file,
+    url_for,
+)
 from flask_login import current_user, login_required
 
 from ..extensions import db
@@ -15,8 +26,16 @@ from ..models import LiveSession, Scene, log_activity
 from ..security import client_ip
 from ..services.analysis_runner import _resolve_weights
 from ..services.calibration import parse_calibration
-from ..services.live import (LiveSource, build_live_config, drawn_line_scene, engine, no_line_scene,
-                             parse_source, scene_for_live, snapshot)
+from ..services.live import (
+    LiveSource,
+    build_live_config,
+    drawn_line_scene,
+    engine,
+    no_line_scene,
+    parse_source,
+    scene_for_live,
+    snapshot,
+)
 from ..services.scenes import detect_scene
 
 bp = Blueprint("camera", __name__, url_prefix="/camera")
@@ -37,7 +56,7 @@ def _scene_lines(scene: Scene) -> list[dict]:
         data = json.loads(Path(scene.json_path).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    return [{"id": l.get("id"), "p1": l.get("p1"), "p2": l.get("p2")} for l in data.get("counting_lines", [])]
+    return [{"id": ln.get("id"), "p1": ln.get("p1"), "p2": ln.get("p2")} for ln in data.get("counting_lines", [])]
 
 
 def _session_or_403(session_id: int) -> LiveSession:

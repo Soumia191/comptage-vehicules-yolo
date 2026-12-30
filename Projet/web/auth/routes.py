@@ -2,14 +2,17 @@
 from __future__ import annotations
 
 import re
+from datetime import timedelta
 from urllib.parse import urlparse
 
 from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
 from ..extensions import db
-from ..models import Role, User, log_activity, now
+from ..models import ActivityLog, Role, User, log_activity, now
 from ..security import client_ip, password_problem
+
+MAX_FAILED_LOGINS = 5
 
 bp = Blueprint("auth", __name__)
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -35,6 +38,13 @@ def login():
     if current_user.is_authenticated:
         return redirect(url_for("main.dashboard"))
     if request.method == "POST":
+        # limite les essais de mot de passe : 5 échecs en 10 minutes depuis la même adresse -> 429
+        recent = ActivityLog.query.filter(ActivityLog.action == "connexion_echouee",
+                                          ActivityLog.ip_address == client_ip(),
+                                          ActivityLog.created_at >= now() - timedelta(minutes=10)).count()
+        if recent >= MAX_FAILED_LOGINS:
+            flash("Trop d'essais de connexion depuis cette adresse : réessayez dans 10 minutes.", "danger")
+            return render_template("auth/login.html"), 429
         ident = request.form.get("identifiant", "").strip()
         password = request.form.get("mot_de_passe", "")
         user = User.query.filter((User.username == ident) | (User.email == ident.lower())).first()

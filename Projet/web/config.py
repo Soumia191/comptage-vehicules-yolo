@@ -5,13 +5,15 @@ import os
 import secrets
 from pathlib import Path
 
+from vehicle_counter.api.settings import secret_or_none
+
 ROOT = Path(__file__).resolve().parents[1]          # racine du projet comptage-vehicules-yolo
 INSTANCE_DIR = ROOT / "instance"                      # base SQLite, vidéos importées, résultats web
 
 
 def _secret_key() -> str:
     """Clé de session : variable d'environnement, sinon fichier local généré une fois (jamais versionné)."""
-    env = os.environ.get("TRAFFICVISION_SECRET_KEY")
+    env = secret_or_none(os.environ.get("TRAFFICVISION_SECRET_KEY"))
     if env:
         return env
     INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
@@ -41,7 +43,9 @@ class Config:
     REGISTRATION_REQUIRES_APPROVAL = True
     # Administrateur créé au premier démarrage s'il n'existe aucun compte
     DEFAULT_ADMIN_USERNAME = os.environ.get("TRAFFICVISION_ADMIN_USER", "admin")
-    DEFAULT_ADMIN_PASSWORD = os.environ.get("TRAFFICVISION_ADMIN_PASSWORD", "Admin@2026")
+    # mot de passe initial : variable d'environnement (.env), sinon tiré au hasard au premier démarrage
+    # et affiché une seule fois dans la console (jamais écrit dans le code ni dans Git)
+    DEFAULT_ADMIN_PASSWORD = secret_or_none(os.environ.get("TRAFFICVISION_ADMIN_PASSWORD"))
 
     # file d'analyses en arrière-plan : démarrée par create_web_app() (run_web.py, serveur WSGI),
     # pas par les commandes « flask ... » qui ne doivent pas reprendre les analyses en attente
@@ -58,3 +62,4 @@ class TestConfig(Config):
     START_WORKER = False
     WTF_CSRF_ENABLED = False
     SECRET_KEY = "test"
+    DEFAULT_ADMIN_PASSWORD = "Admin@2026"             # mot de passe connu des tests seulement

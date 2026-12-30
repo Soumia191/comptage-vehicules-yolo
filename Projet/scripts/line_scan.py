@@ -64,7 +64,7 @@ def main() -> int:
     fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
     w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     step = max(1, int(round(fps / PX_PER_S)))
-    lines = {l.id: l.to_pixels(w, h) for l in scene.counting_lines}
+    lines = {ln.id: ln.to_pixels(w, h) for ln in scene.counting_lines}
     lens = {k: int(max(60, min(400, np.linalg.norm(b - a)))) for k, (a, b) in lines.items()}
     cols: dict[str, list[np.ndarray]] = {k: [] for k in lines}
     i = 0

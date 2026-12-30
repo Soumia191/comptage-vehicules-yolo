@@ -20,7 +20,7 @@ from typing import Callable
 import numpy as np
 
 from .config import LineSpec
-from .geometry import anchor_point, box_containment, box_iou, path_crosses_segment, sign, side_of_line
+from .geometry import anchor_point, box_containment, box_iou, path_crosses_segment, side_of_line, sign
 from .objects import CrossingEvent, TrackedObject
 
 
@@ -53,9 +53,9 @@ class LineCounter:
         self.min_track_hits = max(1, int(min_track_hits))
         self.forget_after_s = forget_after_s
         self.video_name = video_name
-        self._px = {l.id: l.to_pixels(frame_width, frame_height) for l in lines}
+        self._px = {ln.id: ln.to_pixels(frame_width, frame_height) for ln in lines}
         self._tracks: dict[int, _TrackState] = defaultdict(_TrackState)
-        self._counted_ids: dict[str, set[int]] = {l.id: set() for l in lines}
+        self._counted_ids: dict[str, set[int]] = {ln.id: set() for ln in lines}
         self.events: list[CrossingEvent] = []
         # compteurs (line_id, direction, classe) -> nombre
         self.counts: Counter = Counter()
