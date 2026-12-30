@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import csrf %}
+{% block title %}Calibrer la vitesse{% endblock %}
+{% block breadcrumb %}<ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.analyses') }}">Mes analyses</a></li><li class="breadcrumb-item"><a href="{{ url_for('main.analysis_detail', analysis_id=analysis.id) }}">#{{ analysis.id }}</a></li><li class="breadcrumb-item active">Calibrer la vitesse</li></ol>{% endblock %}
+{% block heading %}Calibrer la vitesse{% endblock %}
+{% block content %}
+<p class="page-intro">Vidéo <strong>{{ analysis.video.original_name }}</strong>. Cliquez les 4 coins d'un rectangle
+  au sol, puis donnez ses dimensions : la vitesse de tous les véhicules est alors calculée exactement.</p>
+
+<div class="live-grid" id="calib-app">
+  <div class="card">
+    <div class="card-body">
+      <div class="live-stage drawing" id="calibStage">
+        <img id="calibImg" src="{{ url_for('main.calibration_image', analysis_id=analysis.id) }}" alt="Image de la vidéo">
+        <svg id="calibSvg" role="img" aria-label="Rectangle de calibration"></svg>
+      </div>
+      <div class="small text-muted mt-2" id="calibStatus">Point 1 sur 4 : cliquez le coin 1.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Rectangle au sol</div>
+    <div class="card-body">
+      <form method="post">
+        {{ csrf() }}
+        {% for i in range(1, 5) %}<input type="hidden" name="c_x{{ i }}" id="c_x{{ i }}"><input type="hidden" name="c_y{{ i }}" id="c_y{{ i }}">{% endfor %}
+        <ol class="small ps-3 mb-3">
+          <li>Choisissez un rectangle <strong>sur la chaussée</strong> dont vous connaissez les dimensions.</li>
+          <li>Cliquez ses 4 coins <strong>dans l'ordre, en faisant le tour</strong>.</li>
+          <li>Donnez la longueur du côté 1 → 2, puis du côté 2 → 3.</li>
+        </ol>
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label class="form-label" for="calibWidth">Côté 1 → 2 (m)</label>
+            <input class="form-control" type="number" step="0.1" min="0.5" max="500" name="c_largeur" id="calibWidth"
+                   value="{{ current.largeur_m if current else 3.5 }}" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label" for="calibLength">Côté 2 → 3 (m)</label>
+            <input class="form-control" type="number" step="0.1" min="0.5" max="500" name="c_longueur" id="calibLength"
+                   value="{{ current.longueur_m if current else 10 }}" required>
+          </div>
+        </div>
+        <div class="form-text mb-3">Repères courants : largeur d'une voie, environ 3,5 m ; place de parking, environ
+          5 m sur 2,5 m. Une mesure faite sur place est plus précise.</div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-outline-secondary btn-sm" type="button" id="calibUndo"><i class="bi bi-arrow-counterclockwise me-1"></i>Annuler le dernier point</button>
+          <button class="btn btn-outline-secondary btn-sm" type="button" id="calibReset">Recommencer</button>
+        </div>
+        <hr>
+        <button class="btn btn-primary w-100" type="submit" id="calibSubmit" disabled><i class="bi bi-rulers me-1"></i>Enregistrer et relancer l'analyse</button>
+        <div class="form-text">Une nouvelle analyse de la vidéo est lancée ; l'analyse actuelle est conservée.</div>
+      </form>
+      {% if current %}
+      <hr>
+      <div class="small mb-2"><i class="bi bi-check2-circle text-success me-1"></i>Cette vidéo a déjà une calibration :
+        {{ current.largeur_m }} m × {{ current.longueur_m }} m.</div>
+      <form method="post" action="{{ url_for('main.delete_calibration', analysis_id=analysis.id) }}" data-confirm="Supprimer la calibration de cette vidéo ?">
+        {{ csrf() }}<button class="btn btn-outline-danger btn-sm" type="submit">Supprimer la calibration</button></form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/calibration.js') }}"></script>{% endblock %}

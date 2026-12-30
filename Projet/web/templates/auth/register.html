@@ -1,0 +1,36 @@
+{% extends "auth/auth_base.html" %}
+{% block title %}Créer un compte{% endblock %}
+{% block content %}
+<h1 class="mb-1">Créer un compte</h1>
+<p class="text-muted mb-4">Le compte sera activé par un administrateur.</p>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3">
+    <label class="form-label" for="full_name">Nom complet</label>
+    <input class="form-control" id="full_name" name="full_name" value="{{ form.full_name }}" required>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm-6">
+      <label class="form-label" for="username">Identifiant</label>
+      <input class="form-control" id="username" name="username" value="{{ form.username }}" autocomplete="username" required>
+    </div>
+    <div class="col-sm-6">
+      <label class="form-label" for="email">E-mail</label>
+      <input class="form-control" id="email" name="email" type="email" value="{{ form.email }}" autocomplete="email" required>
+    </div>
+  </div>
+  <div class="row g-3 mb-1">
+    <div class="col-sm-6">
+      <label class="form-label" for="mot_de_passe">Mot de passe</label>
+      <input class="form-control" id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="new-password" required>
+    </div>
+    <div class="col-sm-6">
+      <label class="form-label" for="confirmation">Confirmation</label>
+      <input class="form-control" id="confirmation" name="confirmation" type="password" autocomplete="new-password" required>
+    </div>
+  </div>
+  <div class="form-text mb-4">Au moins 8 caractères, dont une lettre et un chiffre.</div>
+  <button class="btn btn-primary btn-lg w-100" type="submit">Créer le compte</button>
+</form>
+<p class="text-center text-muted mt-4 mb-0">Déjà inscrit ? <a href="{{ url_for('auth.login') }}">Se connecter</a></p>
+{% endblock %}

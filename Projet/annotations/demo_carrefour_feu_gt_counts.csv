@@ -1,0 +1,12 @@
+video,line_id,direction,class_name,timestamp_s
+demo_carrefour_feu,L1_approche,approche,voiture,2.90
+demo_carrefour_feu,L1_approche,approche,voiture,8.80
+demo_carrefour_feu,L2_depart,depart,camion,14.50
+demo_carrefour_feu,L2_depart,depart,voiture,22.80
+demo_carrefour_feu,L1_approche,approche,voiture,32.50
+demo_carrefour_feu,L1_approche,approche,voiture,34.90
+demo_carrefour_feu,L1_approche,approche,voiture,37.00
+demo_carrefour_feu,L1_approche,approche,voiture,38.50
+demo_carrefour_feu,L1_approche,approche,voiture,42.50
+demo_carrefour_feu,L2_depart,depart,voiture,45.60
+demo_carrefour_feu,L2_depart,depart,voiture,50.60

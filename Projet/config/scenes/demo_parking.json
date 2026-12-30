@@ -1,0 +1,84 @@
+{
+  "name": "demo_parking",
+  "description": "Vidéo de démonstration (vue de dessus d'un parking, Intel sample-videos, CC BY 4.0). La phase de feu rouge est SIMULÉE (intervalle 15-20 s) pour montrer le module d'infraction.",
+  "weights": "yolo26s.pt",
+  "weights_raison": "Vue de dessus, hors distribution pour COCO : yolo26n ne détecte presque aucune voiture (README, section 7).",
+  "anchor": "center",
+  "counting_lines": [
+    {
+      "id": "L1",
+      "p1": [
+        0.0,
+        0.5
+      ],
+      "p2": [
+        1.0,
+        0.5
+      ],
+      "pos_name": "descendant",
+      "neg_name": "montant"
+    }
+  ],
+  "stop_line": {
+    "id": "arret",
+    "p1": [
+      0.0,
+      0.42
+    ],
+    "p2": [
+      1.0,
+      0.42
+    ],
+    "pos_name": "descendant",
+    "neg_name": "montant",
+    "violation_direction": "neg"
+  },
+  "traffic_light": {
+    "mode": "intervals",
+    "red_intervals": [
+      [
+        15.0,
+        20.0
+      ]
+    ]
+  },
+  "homography": {
+    "image_points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "world_points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        13.5,
+        0.0
+      ],
+      [
+        13.5,
+        7.6
+      ],
+      [
+        0.0,
+        7.6
+      ]
+    ]
+  },
+  "speed_limit_kmh": null
+}

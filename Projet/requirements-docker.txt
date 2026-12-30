@@ -1,0 +1,18 @@
+# Image Docker : web + API, sans tableau de bord ni outils de test (PyTorch CPU installé avant, voir Dockerfile)
+ultralytics==8.4.231
+lap==0.5.14
+opencv-python==5.1.0.95
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+PyYAML==6.0.4
+imageio-ffmpeg==0.8.2
+Flask==3.1.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+SQLAlchemy==2.1.10
+Werkzeug==3.1.9
+fastapi==0.170.5
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+httpx==0.29.0

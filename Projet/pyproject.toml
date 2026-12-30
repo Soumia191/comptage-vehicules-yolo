@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vehicle-counter"
+version = "1.0.0"
+description = "TrafficVision AI : comptage de véhicules, vitesse et feu rouge par vidéo avec YOLO pré-entraîné (EMSI)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+# « au moins » : le package doit pouvoir s'installer à côté d'autres ;
+# les versions exactes qui ont produit nos résultats sont dans requirements.txt
+dependencies = [
+    "ultralytics>=8.4.0",
+    "lap>=0.5.12",
+    "opencv-python>=4.9",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "PyYAML>=6.0",
+    "imageio-ffmpeg>=0.5",
+]
+
+[project.optional-dependencies]
+web = ["Flask>=3.1,<4", "Flask-SQLAlchemy>=3.1,<4", "Flask-Login>=0.6.3,<0.7"]
+api = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "python-multipart>=0.0.9", "httpx>=0.27"]
+ui = ["streamlit>=1.50", "altair>=5.0"]
+mlops = ["mlflow>=3.0", "dvc>=3.50"]
+dev = ["pytest>=8.0", "ruff>=0.6", "httpx>=0.27"]
+
+[project.scripts]
+trafficvision-count = "vehicle_counter.cli:count_main"
+trafficvision-api = "vehicle_counter.api.main:run"
+trafficvision-drift = "vehicle_counter.drift:main"
+trafficvision-rag-eval = "vehicle_counter.rag_eval:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["instance", "outputs", "reports", "runs", "data"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]   # règles par défaut de ruff + tri des imports
+
+[tool.ruff.lint.isort]
+known-first-party = ["vehicle_counter", "web"]

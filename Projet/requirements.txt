@@ -1,0 +1,19 @@
+# Versions exactes de l'environnement qui a produit les résultats du rapport (Python 3.14).
+# « == » : un modèle et des résultats se reproduisent avec les versions qui les ont produits.
+# Les versions minimales (« >= ») pour installer le package à côté d'autres sont dans pyproject.toml.
+# PyTorch : installé par Ultralytics ; version CPU légère ou GPU, voir README (section Installation).
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.231
+lap==0.5.14
+opencv-python==5.1.0.95
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+PyYAML==6.0.4
+imageio-ffmpeg==0.8.2
+# Tableau de bord (premier prototype)
+streamlit==1.68.0
+altair==6.4.0
+# Tests
+pytest==9.2.0

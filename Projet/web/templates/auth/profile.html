@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Mon profil{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header">Informations du compte</div>
+      <div class="card-body">
+        <form method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Identifiant</label><input class="form-control" value="{{ current_user.username }}" disabled></div>
+            <div class="col-md-6"><label class="form-label">Rôle</label><input class="form-control" value="{{ current_user.role_label }}" disabled></div>
+            <div class="col-md-6"><label class="form-label" for="full_name">Nom complet</label><input class="form-control" id="full_name" name="full_name" value="{{ current_user.full_name }}" required></div>
+            <div class="col-md-6"><label class="form-label" for="email">E-mail</label><input class="form-control" id="email" name="email" type="email" value="{{ current_user.email }}" required></div>
+          </div>
+          <div class="mt-4 d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('auth.change_password') }}">Changer le mot de passe</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-header">Activité</div>
+      <div class="card-body">
+        <dl class="meta-list">
+          <dt>Compte créé le</dt><dd>{{ current_user.created_at|dt }}</dd>
+          <dt>Dernière connexion</dt><dd>{{ current_user.last_login|dt }}</dd>
+          <dt>Analyses lancées</dt><dd>{{ current_user.analyses|length }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{
+  "name": "demo_autoroute",
+  "description": "Voie rapide à 2x2 voies filmée depuis un pont (Pexels 2103099, MikeBird), trafic dense en accordéon. On compte la chaussée qui vient vers la caméra (2 voies + bande d'arrêt d'urgence). Homographie : voies de 3,65 m, pointillés de 9 m.",
+  "anchor": "bottom_center",
+  "counting_lines": [
+    {
+      "id": "L1",
+      "p1": [
+        0.1,
+        0.9
+      ],
+      "p2": [
+        0.97,
+        0.9
+      ],
+      "pos_name": "approche",
+      "neg_name": "depart"
+    }
+  ],
+  "stop_line": null,
+  "traffic_light": {
+    "mode": "none"
+  },
+  "homography": {
+    "image_points": [
+      [
+        0.234,
+        0.7074
+      ],
+      [
+        0.76,
+        0.7074
+      ],
+      [
+        0.84,
+        0.9509
+      ],
+      [
+        0.154,
+        0.9509
+      ]
+    ],
+    "world_points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        7.3,
+        0.0
+      ],
+      [
+        7.3,
+        45.0
+      ],
+      [
+        0.0,
+        45.0
+      ]
+    ]
+  },
+  "speed_limit_kmh": null
+}

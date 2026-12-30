@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import kpi, status_badge, progress_cell, empty %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <p class="page-intro mb-0">Bonjour <strong>{{ current_user.full_name.split()[0] if current_user.full_name else current_user.username }}</strong>.
+    Voici où en sont vos analyses et les alertes qui attendent votre décision.</p>
+  <div class="page-actions">
+    <a class="btn btn-outline-secondary" href="{{ url_for('camera.index') }}"><i class="bi bi-webcam me-1"></i>Caméra en direct</a>
+    <a class="btn btn-primary" href="{{ url_for('main.new_analysis') }}"><i class="bi bi-plus-lg me-1"></i>Nouvelle analyse</a>
+  </div>
+</div>
+
+<div class="kpi-strip mb-4">
+  {{ kpi('camera-video', 'blue', overview.n_analyses, 'Analyses lancées') }}
+  {{ kpi('car-front', 'green', overview.vehicles|nombre, 'Véhicules comptés') }}
+  {{ kpi('exclamation-triangle', 'orange', overview.pending_alerts, 'Alertes à valider') }}
+  {{ kpi('hourglass-split', 'navy', overview.running, 'En attente ou en cours') }}
+</div>
+
+<div class="row g-4">
+  <div class="col-xl-8">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Analyses récentes</span><a class="small fw-normal" href="{{ url_for('main.analyses') }}">Tout voir</a>
+      </div>
+      {% if recent %}
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead><tr><th>#</th><th>Vidéo</th><th>Statut</th><th class="text-end">Véhicules</th><th class="text-end">Alertes</th><th>Date</th></tr></thead>
+          <tbody>
+          {% for a in recent %}
+            <tr>
+              <td class="text-muted">{{ a.id }}</td>
+              <td><a href="{{ url_for('main.analysis_detail', analysis_id=a.id) }}" class="fw-semibold">{{ a.video.original_name|truncate(34, True) }}</a>
+                <span class="d-block small text-muted">Scène {{ a.scene.name }}</span></td>
+              <td>{{ status_badge(a) }}</td>
+              <td class="text-end">{{ a.n_events if a.status == 'terminee' else '—' }}</td>
+              <td class="text-end">{{ a.n_violations if a.status == 'terminee' else '—' }}</td>
+              <td class="text-muted small text-nowrap">{{ a.created_at|dt('%d/%m %H:%M') }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="card-body">{{ empty('camera-video', "Aucune analyse pour l'instant. Lancez la première depuis « Nouvelle analyse ».") }}</div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="card mb-4">
+      <div class="card-header">Véhicules par classe <span class="sub ms-1">toutes vos analyses</span></div>
+      <div class="card-body"><div class="chart-box sm">
+        <canvas data-chart="doughnut" data-labels='{{ overview.by_class['labels']|tojson }}' data-values='{{ overview.by_class['values']|tojson }}'></canvas>
+      </div></div>
+    </div>
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center"><span>Alertes à valider</span><a class="small fw-normal" href="{{ url_for('main.alerts') }}">Tout voir</a></div>
+      <ul class="list-group list-group-flush">
+        {% for al in pending %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div><div class="fw-semibold">{{ al.type_label }}, {{ al.class_name or 'véhicule' }}</div>
+            <div class="small text-muted">Analyse {{ al.analysis_id }}, à {{ '%.1f'|format(al.timestamp_s) }} s</div></div>
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('main.analysis_detail', analysis_id=al.analysis_id) }}#alertes">Examiner</a>
+        </li>
+        {% else %}
+        <li class="list-group-item">{{ empty('shield-check', 'Aucune alerte en attente.') }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

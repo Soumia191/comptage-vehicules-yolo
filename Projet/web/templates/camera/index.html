@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import empty, csrf %}
+{% block title %}Caméra en direct{% endblock %}
+{% block content %}
+<div id="camera-app"
+     data-csrf="{{ csrf_token() }}"
+     data-running="{{ '1' if state.running else '0' }}"
+     data-urls='{{ {"preview": url_for("camera.preview"), "start": url_for("camera.start"), "stop": url_for("camera.stop"),
+                    "stream": url_for("camera.stream"), "state": url_for("camera.state")}|tojson }}'
+     data-scene-lines='{{ scene_lines|tojson }}'
+     data-demo-scenes='{{ demo_scenes|tojson }}'>
+
+  <p class="page-intro">Choisissez une source et la façon de compter, puis démarrez. Avec une ligne, un
+    véhicule est compté quand il la franchit ; sans ligne, chaque véhicule en mouvement est compté une fois.</p>
+
+  <div class="alert alert-danger d-none" id="camError" role="alert"></div>
+  <div class="alert alert-info d-none" id="camBusy" role="status"></div>
+
+  <div class="live-grid">
+    <div>
+      <div class="live-stage" id="stage">
+        <img id="stageImg" alt="Image de la caméra" hidden>
+        <svg id="stageSvg" hidden aria-label="Ligne de comptage"></svg>
+        <div class="stage-empty" id="stageEmpty">
+          <i class="bi bi-webcam" aria-hidden="true"></i>
+          Choisissez une source, puis affichez l'image pour placer la ligne de comptage.
+        </div>
+        <div class="live-badge" id="liveBadge" hidden><span class="dot"></span><span id="liveBadgeText">En direct</span></div>
+        <div class="stage-hint" id="stageHint" hidden>Cliquez deux points sur l'image pour tracer la ligne</div>
+      </div>
+
+      <div class="card mt-3" id="setupCard">
+        <div class="card-body">
+          <fieldset id="setupFields">
+            <legend class="form-label mb-2">Source</legend>
+            <div class="row g-2 mb-3">
+              <div class="col-md-4">
+                <label class="source-option">
+                  <span class="d-flex gap-2 align-items-start">
+                    <input class="form-check-input mt-1" type="radio" name="kind" value="webcam" checked>
+                    <span><span class="fw-semibold d-block">Webcam</span><span class="small text-muted">Caméra branchée au PC</span></span>
+                  </span>
+                  <select class="form-select form-select-sm mt-2" id="webcamIndex" aria-label="Numéro de la webcam">
+                    <option value="0">Intégrée (0)</option>
+                    <option value="1">USB (1)</option>
+                    <option value="2">Caméra 2</option>
+                    <option value="3">Caméra 3</option>
+                  </select>
+                </label>
+              </div>
+              <div class="col-md-4">
+                <label class="source-option">
+                  <span class="d-flex gap-2 align-items-start">
+                    <input class="form-check-input mt-1" type="radio" name="kind" value="demo" {{ 'disabled' if not demos }}>
+                    <span><span class="fw-semibold d-block">Vidéo rejouée</span><span class="small text-muted">Une démonstration, comme une caméra</span></span>
+                  </span>
+                  <select class="form-select form-select-sm mt-2" id="demoName" aria-label="Vidéo de démonstration">
+                    {% for d in demos %}<option value="{{ d.name }}">{{ d.name }}</option>{% endfor %}
+                  </select>
+                </label>
+              </div>
+              <div class="col-md-4">
+                <label class="source-option">
+                  <span class="d-flex gap-2 align-items-start">
+                    <input class="form-check-input mt-1" type="radio" name="kind" value="url" {{ 'disabled' if not current_user.is_admin }}>
+                    <span><span class="fw-semibold d-block">Caméra IP</span><span class="small text-muted">{{ 'Adresse RTSP ou HTTP' if current_user.is_admin else 'Réservée aux administrateurs' }}</span></span>
+                  </span>
+                  <input class="form-control form-control-sm mt-2" id="cameraUrl" placeholder="rtsp://192.168.1.20:554/stream1"
+                         {{ 'disabled' if not current_user.is_admin }} aria-label="Adresse de la caméra IP">
+                </label>
+              </div>
+            </div>
+
+            <div class="control-row mb-3">
+              <div>
+                <label class="form-label" for="sceneChoice">Ligne de comptage</label>
+                <select class="form-select" id="sceneChoice">
+                  <option value="ligne">Ligne tracée sur l'image</option>
+                  <option value="sans_ligne">Sans ligne : tous les véhicules en mouvement</option>
+                  {% for s in scenes if not s.is_generic %}<option value="{{ s.id }}">Scène {{ s.name }}</option>{% endfor %}
+                </select>
+                <div class="form-text" id="sceneHelp">Deux clics sur l'image. La flèche indique le sens 1.</div>
+              </div>
+              <div>
+                <label class="form-label" for="modelChoice">Modèle de détection</label>
+                <select class="form-select" id="modelChoice">
+                  <option value="auto">Par défaut (rapide)</option>
+                  {% for w in weights %}<option value="{{ w }}">{{ w }}</option>{% endfor %}
+                </select>
+                <div class="form-text">yolo26n suit le temps réel sur processeur.</div>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-3 mb-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="countPersons">
+                <label class="form-check-label" for="countPersons">Compter aussi les personnes, pour essayer devant la webcam</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="topView">
+                <label class="form-check-label" for="topView">Caméra en vue de dessus</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="calibOn">
+                <label class="form-check-label" for="calibOn">Calibrer la vitesse : 4 clics sur un rectangle au sol</label>
+              </div>
+            </div>
+            <div class="mb-3" id="calibFields" hidden>
+              <div class="row g-2 align-items-end">
+                <div class="col-sm-4">
+                  <label class="form-label small" for="calibWidth">Côté 1 → 2 (m)</label>
+                  <input class="form-control form-control-sm" type="number" step="0.1" min="0.5" max="500" id="calibWidth" value="3.5">
+                </div>
+                <div class="col-sm-4">
+                  <label class="form-label small" for="calibLength">Côté 2 → 3 (m)</label>
+                  <input class="form-control form-control-sm" type="number" step="0.1" min="0.5" max="500" id="calibLength" value="10">
+                </div>
+                <div class="col-sm-4">
+                  <button class="btn btn-sm btn-outline-secondary w-100" type="button" id="calibReset">Recommencer les 4 coins</button>
+                </div>
+              </div>
+              <div class="form-text" id="calibHelp">Affichez l'image, puis cliquez les 4 coins dans l'ordre, en faisant le tour
+                (ex. largeur d'une voie : environ 3,5 m). Sans calibration, la vitesse est approximative et seulement
+                pour les véhicules vus de côté ou de dessus.</div>
+            </div>
+          </fieldset>
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            <button class="btn btn-outline-secondary" type="button" id="btnPreview"><i class="bi bi-image me-1"></i>Afficher l'image</button>
+            <button class="btn btn-outline-secondary" type="button" id="btnFlip" hidden><i class="bi bi-arrow-down-up me-1"></i>Inverser le sens</button>
+            <span class="flex-grow-1"></span>
+            <button class="btn btn-primary btn-lg" type="button" id="btnStart"><i class="bi bi-play-fill me-1"></i>Démarrer le comptage</button>
+            <button class="btn btn-danger btn-lg" type="button" id="btnStop" hidden><i class="bi bi-stop-fill me-1"></i>Arrêter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="vms" aria-live="polite">
+        <div class="vms-head"><span>Véhicules comptés</span><span id="vmsElapsed">arrêtée</span></div>
+        <div class="vms-total" id="vmsTotal">0</div>
+        <div class="vms-sub" id="vmsSub">Démarrez une caméra pour voir les compteurs.</div>
+        <div class="vms-rows" id="vmsRows"></div>
+        <div class="vms-meta">
+          <div>Images par seconde<b id="vmsFps">–</b></div>
+          <div>Images analysées<b id="vmsFrames">–</b></div>
+        </div>
+      </div>
+      <div class="card mt-3">
+        <div class="card-header">Derniers passages</div>
+        <ul class="feed" id="feed"><li class="text-muted" style="display:block">Aucun passage pour l'instant.</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-4">
+    <div class="card-header">Sessions précédentes{% if current_user.is_admin %} <span class="sub">de tous les utilisateurs</span>{% endif %}</div>
+    {% if sessions %}
+    <div class="table-responsive"><table class="table table-hover">
+      <thead><tr><th>Début</th><th>Source</th><th>Ligne de comptage</th>{% if current_user.is_admin %}<th>Utilisateur</th>{% endif %}
+        <th>Durée</th><th class="text-end">Véhicules</th><th class="text-end">Images/s</th><th>Statut</th><th class="text-end">Fichiers CSV</th></tr></thead>
+      <tbody>
+      {% for s in sessions %}
+        <tr>
+          <td class="text-nowrap">{{ s.started_at|dt }}</td>
+          <td><span class="d-flex gap-2"><i class="bi bi-{{ s.source_icon }} text-muted"></i><span>{{ s.source_label|truncate(48, True) }}
+            <span class="d-block small text-muted">{{ {'webcam': 'Webcam', 'demo': 'Vidéo rejouée', 'url': 'Caméra IP'}[s.source_kind] }}</span></span></span></td>
+          <td class="text-muted">{{ s.scene_name }}</td>
+          {% if current_user.is_admin %}<td>{{ s.owner.full_name }}</td>{% endif %}
+          <td>{{ s.duration_s|duree if s.duration_s else '–' }}</td>
+          <td class="text-end fw-semibold">{{ s.n_events if s.status != 'en_cours' else '…' }}</td>
+          <td class="text-end">{{ s.avg_fps or '–' }}</td>
+          <td>{% if s.status == 'terminee' %}<span class="badge badge-status st-terminee">Terminée</span>
+              {% elif s.status == 'erreur' %}<span class="badge badge-status st-erreur" title="{{ s.error_message }}">Erreur</span>
+              {% else %}<span class="badge badge-status st-en_cours">En direct</span>{% endif %}</td>
+          <td class="text-end text-nowrap">
+            {% if s.status != 'en_cours' %}
+            <a class="btn btn-sm btn-light" href="{{ url_for('camera.session_file', session_id=s.id, kind='evenements') }}" title="Un passage par ligne (CSV)"><i class="bi bi-download me-1"></i>Passages</a>
+            <a class="btn btn-sm btn-light" href="{{ url_for('camera.session_file', session_id=s.id, kind='comptages') }}" title="Comptages par tranche de 15 minutes (CSV)"><i class="bi bi-download me-1"></i>Comptages</a>
+            <form class="d-inline" method="post" action="{{ url_for('camera.session_delete', session_id=s.id) }}" data-confirm="Supprimer cette session et ses fichiers ?">{{ csrf() }}
+              <button class="btn btn-sm btn-light btn-icon text-danger" type="submit" title="Supprimer"><i class="bi bi-trash"></i></button></form>
+            {% endif %}
+          </td>
+        </tr>
+        {% if s.status == 'erreur' and s.error_message %}<tr><td colspan="9" class="small text-danger pt-0 border-top-0">{{ s.error_message }}</td></tr>{% endif %}
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}<div class="card-body">{{ empty('webcam', 'Aucune session pour l\'instant. Démarrez une caméra pour en créer une.') }}</div>{% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/calibration.js') }}"></script>
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>{% endblock %}

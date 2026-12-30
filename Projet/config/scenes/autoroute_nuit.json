@@ -1,0 +1,17 @@
+{
+  "name": "autoroute_nuit",
+  "videos": ["autoroute_nuit", "Enregistrement 2026-12-10 113722"],
+  "description": "Autoroute 2x4 voies filmée de nuit depuis un pont (enregistrement d'écran, chaîne « Traffic Heaven »). Chaussée de gauche : véhicules qui viennent vers la caméra (approche) ; chaussée de droite : véhicules qui s'éloignent (depart). Condition NUIT du critère d'acceptation. Homographie estimée sur le marquage américain (voie de 3,66 m, période tiret + intervalle de 12,19 m, soit 10 + 30 pieds) : vitesses approximatives, à vérifier avec un véhicule de référence.",
+  "anchor": "bottom_center",
+  "counting_lines": [
+    {"id": "L1_gauche", "p1": [0.0, 0.70], "p2": [0.47, 0.70], "pos_name": "approche", "neg_name": "depart"},
+    {"id": "L2_droite", "p1": [0.66, 0.70], "p2": [1.0, 0.70], "pos_name": "approche", "neg_name": "depart"}
+  ],
+  "stop_line": null,
+  "traffic_light": {"mode": "none"},
+  "homography": {
+    "image_points": [[0.7216, 0.6565], [0.7888, 0.6631], [0.8425, 0.7772], [0.7463, 0.7639]],
+    "world_points": [[0.0, 0.0], [3.66, 0.0], [3.66, 12.19], [0.0, 12.19]]
+  },
+  "speed_limit_kmh": null
+}

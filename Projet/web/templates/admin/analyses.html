@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import status_badge, progress_cell, pagination_nav, empty %}
+{% block title %}Toutes les analyses{% endblock %}
+{% block content %}
+<div class="card mb-3"><div class="card-body py-3">
+  <form class="row g-2 align-items-end" method="get">
+    <div class="col-md-4"><label class="form-label" for="utilisateur">Utilisateur</label><select class="form-select" id="utilisateur" name="utilisateur"><option value="">Tous</option>{% for u in users %}<option value="{{ u.id }}" {{ 'selected' if owner == u.id }}>{{ u.full_name }} ({{ u.username }})</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label" for="statut">Statut</label><select class="form-select" id="statut" name="statut"><option value="">Tous</option>{% for k, v in AnalysisStatus.LABELS.items() %}<option value="{{ k }}" {{ 'selected' if status == k }}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><button class="btn btn-navy w-100" type="submit"><i class="bi bi-funnel me-1"></i>Filtrer</button></div>
+  </form>
+</div></div>
+<div class="card">
+  {% if pagination.items %}
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>#</th><th>Vidéo</th><th>Utilisateur</th><th>Scène</th><th>Statut</th><th>Durée</th><th class="text-end">Véhicules</th><th class="text-end">Alertes</th><th>Créée le</th><th></th></tr></thead>
+    <tbody>
+    {% for a in pagination.items %}
+      <tr>
+        <td class="text-muted">{{ a.id }}</td>
+        <td><a class="fw-semibold" href="{{ url_for('main.analysis_detail', analysis_id=a.id) }}">{{ a.video.original_name|truncate(32, True) }}</a></td>
+        <td>{{ a.owner.full_name }}</td>
+        <td class="text-muted">{{ a.scene.name }}</td>
+        <td>{{ status_badge(a) }}</td>
+        <td>{{ progress_cell(a) }}</td>
+        <td class="text-end">{{ a.n_events if a.status == 'terminee' else '—' }}</td>
+        <td class="text-end">{{ a.n_violations if a.status == 'terminee' else '—' }}</td>
+        <td class="text-muted small">{{ a.created_at|dt }}</td>
+        <td class="text-end"><a class="btn btn-sm btn-light btn-icon" href="{{ url_for('main.analysis_detail', analysis_id=a.id) }}"><i class="bi bi-chevron-right"></i></a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {{ pagination_nav(pagination, 'admin.analyses', statut=status, utilisateur=owner) }}
+  {% else %}<div class="card-body">{{ empty('collection-play', 'Aucune analyse.') }}</div>{% endif %}
+</div>
+{% endblock %}

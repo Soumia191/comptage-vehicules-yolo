@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "partials/_macros.html" import pagination_nav, empty %}
+{% block title %}Journal d'activité{% endblock %}
+{% block content %}
+<div class="card mb-3"><div class="card-body py-3">
+  <form class="row g-2 align-items-end" method="get">
+    <div class="col-md-4"><label class="form-label" for="action">Action</label><select class="form-select" id="action" name="action"><option value="">Toutes</option>{% for a in actions %}<option value="{{ a }}" {{ 'selected' if action == a }}>{{ a|action }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><button class="btn btn-navy w-100" type="submit"><i class="bi bi-funnel me-1"></i>Filtrer</button></div>
+  </form>
+</div></div>
+<div class="card">
+  {% if pagination.items %}
+  <div class="table-responsive"><table class="table table-sm table-hover">
+    <thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Détails</th><th>Adresse IP</th></tr></thead>
+    <tbody>
+    {% for l in pagination.items %}
+      <tr><td class="text-nowrap small">{{ l.created_at|dt('%d/%m/%Y %H:%M:%S') }}</td><td>{{ l.user.username if l.user else '—' }}</td>
+        <td><span class="badge text-bg-light border">{{ l.action|action }}</span></td><td class="small">{{ l.details }}</td><td class="small text-muted">{{ l.ip_address or '' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {{ pagination_nav(pagination, 'admin.logs', action=action) }}
+  {% else %}<div class="card-body">{{ empty('journal-text', 'Journal vide.') }}</div>{% endif %}
+</div>
+{% endblock %}
